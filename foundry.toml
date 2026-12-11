@@ -9,6 +9,11 @@ optimizer_runs = 200
 via_ir = false
 fs_permissions = [{ access = "read", path = "node_modules/@offchainlabs/stablecoin-evm"}]
 
+[profile.default.coverage]
+report = ["summary", "lcov"]
+exclude_tests = true
+skip_files = ["contracts/tokenbridge/test/**"]
+
 [fmt]
 number_underscore = 'thousands'
 line_length = 100
