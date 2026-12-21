@@ -69,7 +69,9 @@ contract L2WethGateway is L2ArbitrumGateway {
      * @param l1ERC20 address of L1 token
      * @return L2 address of a bridged ERC20 token
      */
-    function calculateL2TokenAddress(address l1ERC20) public view override returns (address) {
+    function calculateL2TokenAddress(
+        address l1ERC20
+    ) public view override returns (address) {
         if (l1ERC20 != l1Weth) {
             // invalid L1 weth address
             return address(0);
@@ -82,7 +84,7 @@ contract L2WethGateway is L2ArbitrumGateway {
         address _dest,
         uint256 _amount
     ) internal override {
-        IWETH9(_l2TokenAddress).deposit{ value: _amount }();
+        IWETH9(_l2TokenAddress).deposit{value: _amount}();
         IERC20(_l2TokenAddress).safeTransfer(_dest, _amount);
     }
 
@@ -93,14 +95,13 @@ contract L2WethGateway is L2ArbitrumGateway {
     ) internal override returns (uint256) {
         // exitNum incremented after being included in _outboundCalldata
         exitNum++;
-        return
-            sendTxToL1(
-                // we send the amount of weth withdrawn as callvalue to the L1 gateway
-                _tokenAmount,
-                _from,
-                counterpartGateway,
-                _outboundCalldata
-            );
+        return sendTxToL1(
+            // we send the amount of weth withdrawn as callvalue to the L1 gateway
+            _tokenAmount,
+            _from,
+            counterpartGateway,
+            _outboundCalldata
+        );
     }
 
     receive() external payable {}

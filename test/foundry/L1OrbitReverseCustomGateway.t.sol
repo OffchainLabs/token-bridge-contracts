@@ -10,8 +10,9 @@ import {
     ERC20,
     ERC20PresetMinterPauser
 } from "./L1OrbitCustomGateway.t.sol";
-import {L1OrbitReverseCustomGateway} from
-    "contracts/tokenbridge/ethereum/gateway/L1OrbitReverseCustomGateway.sol";
+import {
+    L1OrbitReverseCustomGateway
+} from "contracts/tokenbridge/ethereum/gateway/L1OrbitReverseCustomGateway.sol";
 import {
     MintableTestCustomTokenL1,
     ReverseTestCustomTokenL1
@@ -64,9 +65,8 @@ contract L1OrbitReverseCustomGatewayTest is L1OrbitCustomGatewayTest {
 
         // trigger deposit
         vm.prank(address(IInbox(l1Gateway.inbox()).bridge()));
-        L1OrbitReverseCustomGateway(address(l1Gateway)).finalizeInboundTransfer(
-            address(bridgedToken), from, user, amount, data
-        );
+        L1OrbitReverseCustomGateway(address(l1Gateway))
+            .finalizeInboundTransfer(address(bridgedToken), from, user, amount, data);
 
         // check tokens are minted
         uint256 userBalanceAfter = bridgedToken.balanceOf(user);
@@ -88,9 +88,8 @@ contract L1OrbitReverseCustomGatewayTest is L1OrbitCustomGatewayTest {
         bytes memory routerEncodedData = buildRouterEncodedData(callHookData);
 
         // approve fees
-        ERC20PresetMinterPauser(address(nativeToken)).mint(
-            address(bridgedToken), nativeTokenTotalFee
-        );
+        ERC20PresetMinterPauser(address(nativeToken))
+            .mint(address(bridgedToken), nativeTokenTotalFee);
         vm.prank(address(bridgedToken));
         nativeToken.approve(address(l1Gateway), nativeTokenTotalFee);
 
@@ -102,14 +101,15 @@ contract L1OrbitReverseCustomGatewayTest is L1OrbitCustomGatewayTest {
         );
         vm.deal(address(bridgedToken), 100 ether);
         vm.prank(address(bridgedToken));
-        uint256 seqNum0 = L1OrbitReverseCustomGateway(address(l1Gateway)).registerTokenToL2(
-            makeAddr("tokenL2Address"),
-            maxGas,
-            gasPriceBid,
-            maxSubmissionCost,
-            creditBackAddress,
-            nativeTokenTotalFee
-        );
+        uint256 seqNum0 = L1OrbitReverseCustomGateway(address(l1Gateway))
+            .registerTokenToL2(
+                makeAddr("tokenL2Address"),
+                maxGas,
+                gasPriceBid,
+                maxSubmissionCost,
+                creditBackAddress,
+                nativeTokenTotalFee
+            );
 
         // approve token
         vm.prank(user);
@@ -142,9 +142,10 @@ contract L1OrbitReverseCustomGatewayTest is L1OrbitCustomGatewayTest {
 
         // trigger transfer
         vm.prank(router);
-        bytes memory seqNum1 = L1OrbitReverseCustomGateway(address(l1Gateway)).outboundTransfer(
-            address(bridgedToken), user, amount, maxGas, gasPriceBid, routerEncodedData
-        );
+        bytes memory seqNum1 = L1OrbitReverseCustomGateway(address(l1Gateway))
+            .outboundTransfer(
+                address(bridgedToken), user, amount, maxGas, gasPriceBid, routerEncodedData
+            );
 
         // check tokens are burned
         uint256 userBalanceAfter = bridgedToken.balanceOf(user);
@@ -169,9 +170,8 @@ contract L1OrbitReverseCustomGatewayTest is L1OrbitCustomGatewayTest {
         bytes memory routerEncodedData = buildRouterEncodedData(callHookData);
 
         // approve fees
-        ERC20PresetMinterPauser(address(nativeToken)).mint(
-            address(bridgedToken), nativeTokenTotalFee
-        );
+        ERC20PresetMinterPauser(address(nativeToken))
+            .mint(address(bridgedToken), nativeTokenTotalFee);
         vm.prank(address(bridgedToken));
         nativeToken.approve(address(l1Gateway), nativeTokenTotalFee);
 
@@ -183,14 +183,15 @@ contract L1OrbitReverseCustomGatewayTest is L1OrbitCustomGatewayTest {
         );
         vm.deal(address(bridgedToken), 100 ether);
         vm.prank(address(bridgedToken));
-        uint256 seqNum0 = L1OrbitReverseCustomGateway(address(l1Gateway)).registerTokenToL2(
-            makeAddr("tokenL2Address"),
-            maxGas,
-            gasPriceBid,
-            maxSubmissionCost,
-            creditBackAddress,
-            nativeTokenTotalFee
-        );
+        uint256 seqNum0 = L1OrbitReverseCustomGateway(address(l1Gateway))
+            .registerTokenToL2(
+                makeAddr("tokenL2Address"),
+                maxGas,
+                gasPriceBid,
+                maxSubmissionCost,
+                creditBackAddress,
+                nativeTokenTotalFee
+            );
 
         // approve token
         vm.prank(user);
@@ -225,14 +226,14 @@ contract L1OrbitReverseCustomGatewayTest is L1OrbitCustomGatewayTest {
         vm.prank(router);
         bytes memory seqNum1 = L1OrbitReverseCustomGateway(address(l1Gateway))
             .outboundTransferCustomRefund(
-            address(bridgedToken),
-            creditBackAddress,
-            user,
-            amount,
-            maxGas,
-            gasPriceBid,
-            routerEncodedData
-        );
+                address(bridgedToken),
+                creditBackAddress,
+                user,
+                amount,
+                maxGas,
+                gasPriceBid,
+                routerEncodedData
+            );
 
         // check tokens are escrowed
         uint256 userBalanceAfter = bridgedToken.balanceOf(user);
@@ -252,9 +253,8 @@ contract L1OrbitReverseCustomGatewayTest is L1OrbitCustomGatewayTest {
         uint256 tooManyTokens = 500 ether;
 
         // approve fees
-        ERC20PresetMinterPauser(address(nativeToken)).mint(
-            address(bridgedToken), nativeTokenTotalFee
-        );
+        ERC20PresetMinterPauser(address(nativeToken))
+            .mint(address(bridgedToken), nativeTokenTotalFee);
         vm.prank(address(bridgedToken));
         nativeToken.approve(address(l1Gateway), nativeTokenTotalFee);
 
@@ -266,14 +266,15 @@ contract L1OrbitReverseCustomGatewayTest is L1OrbitCustomGatewayTest {
         );
         vm.deal(address(bridgedToken), 100 ether);
         vm.prank(address(bridgedToken));
-        L1OrbitReverseCustomGateway(address(l1Gateway)).registerTokenToL2(
-            makeAddr("tokenL2Address"),
-            maxGas,
-            gasPriceBid,
-            maxSubmissionCost,
-            creditBackAddress,
-            nativeTokenTotalFee
-        );
+        L1OrbitReverseCustomGateway(address(l1Gateway))
+            .registerTokenToL2(
+                makeAddr("tokenL2Address"),
+                maxGas,
+                gasPriceBid,
+                maxSubmissionCost,
+                creditBackAddress,
+                nativeTokenTotalFee
+            );
 
         vm.prank(user);
         nativeToken.approve(address(l1Gateway), nativeTokenTotalFee);

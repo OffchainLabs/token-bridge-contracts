@@ -30,7 +30,9 @@ abstract contract WhitelistConsumer {
         _;
     }
 
-    function updateWhitelistSource(address newSource) external {
+    function updateWhitelistSource(
+        address newSource
+    ) external {
         require(msg.sender == whitelist, "NOT_FROM_LIST");
         whitelist = newSource;
         emit WhitelistSourceUpdated(newSource);
@@ -53,12 +55,17 @@ contract Whitelist {
         _;
     }
 
-    function setOwner(address newOwner) external onlyOwner {
+    function setOwner(
+        address newOwner
+    ) external onlyOwner {
         owner = newOwner;
         emit OwnerUpdated(newOwner);
     }
 
-    function setWhitelist(address[] memory user, bool[] memory val) external onlyOwner {
+    function setWhitelist(
+        address[] memory user,
+        bool[] memory val
+    ) external onlyOwner {
         require(user.length == val.length, "INVALID_INPUT");
 
         for (uint256 i = 0; i < user.length; i++) {
@@ -67,7 +74,10 @@ contract Whitelist {
     }
 
     // set new whitelist to address(0) to disable whitelist
-    function triggerConsumers(address newWhitelist, address[] memory targets) external onlyOwner {
+    function triggerConsumers(
+        address newWhitelist,
+        address[] memory targets
+    ) external onlyOwner {
         for (uint256 i = 0; i < targets.length; i++) {
             WhitelistConsumer(targets[i]).updateWhitelistSource(newWhitelist);
         }

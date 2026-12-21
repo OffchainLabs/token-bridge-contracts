@@ -23,18 +23,19 @@ contract L1OrbitYbbCustomGateway is L1OrbitCustomGateway, AbsYbbGateway {
         __AbsYbbGateway_init(_masterVaultFactory);
     }
 
-    function inboundEscrowTransfer(address _l1Token, address _dest, uint256 _amount)
-        internal
-        override(AbsYbbGateway, L1ArbitrumGateway)
-    {
+    function inboundEscrowTransfer(
+        address _l1Token,
+        address _dest,
+        uint256 _amount
+    ) internal override(AbsYbbGateway, L1ArbitrumGateway) {
         AbsYbbGateway.inboundEscrowTransfer(_l1Token, _dest, _amount);
     }
 
-    function outboundEscrowTransfer(address _l1Token, address _from, uint256 _amount)
-        internal
-        override(AbsYbbGateway, L1ArbitrumGateway)
-        returns (uint256 amountReceived)
-    {
+    function outboundEscrowTransfer(
+        address _l1Token,
+        address _from,
+        uint256 _amount
+    ) internal override(AbsYbbGateway, L1ArbitrumGateway) returns (uint256 amountReceived) {
         return AbsYbbGateway.outboundEscrowTransfer(_l1Token, _from, _amount);
     }
 
@@ -46,24 +47,19 @@ contract L1OrbitYbbCustomGateway is L1OrbitCustomGateway, AbsYbbGateway {
         uint256 _maxGas,
         uint256 _gasPriceBid,
         bytes calldata _data
-    ) internal override(AbsYbbGateway, L1ArbitrumGateway) returns (bytes memory res, uint256 amountOnL2) {
+    )
+        internal
+        override(AbsYbbGateway, L1ArbitrumGateway)
+        returns (bytes memory res, uint256 amountOnL2)
+    {
         return L1ArbitrumGateway._outboundTransferCustomRefund(
-            _l1Token,
-            _refundTo,
-            _to,
-            _amount,
-            _maxGas,
-            _gasPriceBid,
-            _data
+            _l1Token, _refundTo, _to, _amount, _maxGas, _gasPriceBid, _data
         );
     }
 
-    function supportsInterface(bytes4 interfaceId)
-        public
-        view
-        override(L1ArbitrumGateway, AbsYbbGateway)
-        returns (bool)
-    {
+    function supportsInterface(
+        bytes4 interfaceId
+    ) public view override(L1ArbitrumGateway, AbsYbbGateway) returns (bool) {
         return L1ArbitrumGateway.supportsInterface(interfaceId)
             || AbsYbbGateway.supportsInterface(interfaceId);
     }

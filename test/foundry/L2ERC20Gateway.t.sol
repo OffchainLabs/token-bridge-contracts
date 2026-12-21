@@ -181,12 +181,13 @@ contract L2ERC20GatewayTest is L2ArbitrumGatewayTest {
         bytes32 salt = keccak256(abi.encode(l1Token));
         vm.startPrank(address(l2Gateway));
         address l2Token = BeaconProxyFactory(l2BeaconProxyFactory).createProxy(salt);
-        StandardArbERC20(l2Token).bridgeInit(
-            l1Token,
-            abi.encode(
-                abi.encode(bytes("Name")), abi.encode(bytes("Symbol")), abi.encode(uint256(18))
-            )
-        );
+        StandardArbERC20(l2Token)
+            .bridgeInit(
+                l1Token,
+                abi.encode(
+                    abi.encode(bytes("Name")), abi.encode(bytes("Symbol")), abi.encode(uint256(18))
+                )
+            );
         vm.stopPrank();
 
         // mint token to user
@@ -216,12 +217,13 @@ contract L2ERC20GatewayTest is L2ArbitrumGatewayTest {
         bytes32 salt = keccak256(abi.encode(l1Token));
         vm.startPrank(address(l2Gateway));
         address l2Token = BeaconProxyFactory(l2BeaconProxyFactory).createProxy(salt);
-        StandardArbERC20(l2Token).bridgeInit(
-            l1Token,
-            abi.encode(
-                abi.encode(bytes("Name")), abi.encode(bytes("Symbol")), abi.encode(uint256(18))
-            )
-        );
+        StandardArbERC20(l2Token)
+            .bridgeInit(
+                l1Token,
+                abi.encode(
+                    abi.encode(bytes("Name")), abi.encode(bytes("Symbol")), abi.encode(uint256(18))
+                )
+            );
         vm.stopPrank();
 
         // mint token to user
@@ -251,12 +253,13 @@ contract L2ERC20GatewayTest is L2ArbitrumGatewayTest {
         bytes32 salt = keccak256(abi.encode(l1Token));
         vm.startPrank(address(l2Gateway));
         address l2Token = BeaconProxyFactory(l2BeaconProxyFactory).createProxy(salt);
-        StandardArbERC20(l2Token).bridgeInit(
-            l1Token,
-            abi.encode(
-                abi.encode(bytes("Name")), abi.encode(bytes("Symbol")), abi.encode(uint256(18))
-            )
-        );
+        StandardArbERC20(l2Token)
+            .bridgeInit(
+                l1Token,
+                abi.encode(
+                    abi.encode(bytes("Name")), abi.encode(bytes("Symbol")), abi.encode(uint256(18))
+                )
+            );
         vm.stopPrank();
 
         // mock invalid L1 token ref

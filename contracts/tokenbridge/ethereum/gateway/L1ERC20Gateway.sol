@@ -63,16 +63,9 @@ contract L1ERC20Gateway is L1ArbitrumExtendedGateway {
         uint256 _gasPriceBid,
         bytes calldata _data
     ) public payable virtual override nonReentrant returns (bytes memory res) {
-        return
-            super.outboundTransferCustomRefund(
-                _l1Token,
-                _refundTo,
-                _to,
-                _amount,
-                _maxGas,
-                _gasPriceBid,
-                _data
-            );
+        return super.outboundTransferCustomRefund(
+            _l1Token, _refundTo, _to, _amount, _maxGas, _gasPriceBid, _data
+        );
     }
 
     function finalizeInboundTransfer(
@@ -110,14 +103,11 @@ contract L1ERC20Gateway is L1ArbitrumExtendedGateway {
      * it is cheaper to have the L2 consumer identify and deal with this.
      * @return result bytes, even if the call failed.
      */
-    function callStatic(address targetContract, bytes4 targetFunction)
-        internal
-        virtual
-        view
-        returns (bytes memory)
-    {
-        (
-            ,
+    function callStatic(
+        address targetContract,
+        bytes4 targetFunction
+    ) internal view virtual returns (bytes memory) {
+        (,
             /* bool success */
             bytes memory res
         ) = targetContract.staticcall(abi.encodeWithSelector(targetFunction));
@@ -150,17 +140,16 @@ contract L1ERC20Gateway is L1ArbitrumExtendedGateway {
         return outboundCalldata;
     }
 
-    function calculateL2TokenAddress(address l1ERC20)
-        public
-        view
-        override(ITokenGateway, TokenGateway)
-        returns (address)
-    {
+    function calculateL2TokenAddress(
+        address l1ERC20
+    ) public view override(ITokenGateway, TokenGateway) returns (address) {
         bytes32 salt = getSalt(l1ERC20);
         return Create2.computeAddress(salt, cloneableProxyHash, l2BeaconProxyFactory);
     }
 
-    function getSalt(address l1ERC20) internal view returns (bytes32) {
+    function getSalt(
+        address l1ERC20
+    ) internal view returns (bytes32) {
         // TODO: use a library
         return keccak256(abi.encode(counterpartGateway, keccak256(abi.encode(l1ERC20))));
     }

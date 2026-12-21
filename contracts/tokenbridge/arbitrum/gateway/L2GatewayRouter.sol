@@ -36,14 +36,17 @@ contract L2GatewayRouter is GatewayRouter, L2ArbitrumMessenger {
         _;
     }
 
-    function initialize(address _counterpartGateway, address _defaultGateway) public {
+    function initialize(
+        address _counterpartGateway,
+        address _defaultGateway
+    ) public {
         GatewayRouter._initialize(_counterpartGateway, address(0), _defaultGateway);
     }
 
-    function setGateway(address[] memory _l1Token, address[] memory _gateway)
-        external
-        onlyCounterpartGateway
-    {
+    function setGateway(
+        address[] memory _l1Token,
+        address[] memory _gateway
+    ) external onlyCounterpartGateway {
         // counterpart gateway (L1 router) should never allow wrong lengths
         assert(_l1Token.length == _gateway.length);
 
@@ -62,7 +65,9 @@ contract L2GatewayRouter is GatewayRouter, L2ArbitrumMessenger {
         return outboundTransfer(_l1Token, _to, _amount, 0, 0, _data);
     }
 
-    function setDefaultGateway(address newL2DefaultGateway) external onlyCounterpartGateway {
+    function setDefaultGateway(
+        address newL2DefaultGateway
+    ) external onlyCounterpartGateway {
         defaultGateway = newL2DefaultGateway;
         emit DefaultGatewayUpdated(newL2DefaultGateway);
     }

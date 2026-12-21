@@ -117,7 +117,9 @@ contract L1USDCGateway is L1ArbitrumExtendedGateway {
     /**
      * @notice Owner sets a new burner.
      */
-    function setBurner(address newBurner) external onlyOwner {
+    function setBurner(
+        address newBurner
+    ) external onlyOwner {
         burner = newBurner;
         emit BurnerSet(newBurner);
     }
@@ -127,7 +129,9 @@ contract L1USDCGateway is L1ArbitrumExtendedGateway {
      * @dev    This amount should match the L2 supply of bridged USDC. But it's not enforced, so burner
      *         should verify that correct amount is set before proceeding with burning.
      */
-    function setBurnAmount(uint256 _burnAmount) external onlyOwner {
+    function setBurnAmount(
+        uint256 _burnAmount
+    ) external onlyOwner {
         burnAmount = _burnAmount;
         emit BurnAmountSet(_burnAmount);
     }
@@ -159,7 +163,9 @@ contract L1USDCGateway is L1ArbitrumExtendedGateway {
     /**
      * @notice Sets a new owner.
      */
-    function setOwner(address newOwner) external onlyOwner {
+    function setOwner(
+        address newOwner
+    ) external onlyOwner {
         if (newOwner == address(0)) {
             revert L1USDCGateway_InvalidOwner();
         }
@@ -189,12 +195,9 @@ contract L1USDCGateway is L1ArbitrumExtendedGateway {
     /**
      * @notice only parent chain - child chain USDC token pair is supported
      */
-    function calculateL2TokenAddress(address l1ERC20)
-        public
-        view
-        override(ITokenGateway, TokenGateway)
-        returns (address)
-    {
+    function calculateL2TokenAddress(
+        address l1ERC20
+    ) public view override(ITokenGateway, TokenGateway) returns (address) {
         if (l1ERC20 != l1USDC) {
             // invalid L1 USDC address
             return address(0);

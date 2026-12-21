@@ -109,9 +109,8 @@ abstract contract L1ArbitrumGateway is
         bytes calldata _data
     ) public payable virtual override onlyCounterpartGateway {
         // this function is marked as virtual so superclasses can override it to add modifiers
-        (uint256 exitNum, bytes memory callHookData) = GatewayMessageHandler.parseToL1GatewayMsg(
-            _data
-        );
+        (uint256 exitNum, bytes memory callHookData) =
+            GatewayMessageHandler.parseToL1GatewayMsg(_data);
 
         if (callHookData.length != 0) {
             // callHookData should always be 0 since inboundEscrowAndCall is disabled
@@ -119,7 +118,7 @@ abstract contract L1ArbitrumGateway is
         }
 
         // we ignore the returned data since the callHook feature is now disabled
-        (_to, ) = getExternalCall(exitNum, _to, callHookData);
+        (_to,) = getExternalCall(exitNum, _to, callHookData);
         inboundEscrowTransfer(_token, _to, _amount);
 
         emit WithdrawalFinalized(_token, _from, _to, exitNum, _amount);
@@ -162,21 +161,18 @@ abstract contract L1ArbitrumGateway is
 
         // msg.value is sent, but 0 is set to the L2 call value
         // the eth sent is used to pay for the tx's gas
-        return
-            sendTxToL2CustomRefund(
-                inbox,
-                counterpartGateway,
-                _refundTo,
-                _from,
-                msg.value, // we forward the L1 call value to the inbox
-                0, // l2 call value 0 by default
-                L2GasParams({
-                    _maxSubmissionCost: _maxSubmissionCost,
-                    _maxGas: _maxGas,
-                    _gasPriceBid: _gasPriceBid
-                }),
-                _outboundCalldata
-            );
+        return sendTxToL2CustomRefund(
+            inbox,
+            counterpartGateway,
+            _refundTo,
+            _from,
+            msg.value, // we forward the L1 call value to the inbox
+            0, // l2 call value 0 by default
+            L2GasParams({
+                _maxSubmissionCost: _maxSubmissionCost, _maxGas: _maxGas, _gasPriceBid: _gasPriceBid
+            }),
+            _outboundCalldata
+        );
     }
 
     /**
@@ -190,16 +186,9 @@ abstract contract L1ArbitrumGateway is
         uint256 _maxSubmissionCost,
         bytes memory _outboundCalldata
     ) internal returns (uint256) {
-        return
-            createOutboundTxCustomRefund(
-                _from,
-                _from,
-                _tokenAmount,
-                _maxGas,
-                _gasPriceBid,
-                _maxSubmissionCost,
-                _outboundCalldata
-            );
+        return createOutboundTxCustomRefund(
+            _from, _from, _tokenAmount, _maxGas, _gasPriceBid, _maxSubmissionCost, _outboundCalldata
+        );
     }
 
     /**
@@ -246,13 +235,7 @@ abstract contract L1ArbitrumGateway is
         bytes calldata _data
     ) public payable virtual override returns (bytes memory res) {
         (res,) = _outboundTransferCustomRefund(
-            _l1Token,
-            _refundTo,
-            _to,
-            _amount,
-            _maxGas,
-            _gasPriceBid,
-            _data
+            _l1Token, _refundTo, _to, _amount, _maxGas, _gasPriceBid, _data
         );
     }
 
@@ -282,7 +265,8 @@ abstract contract L1ArbitrumGateway is
                 uint256 tokenTotalFeeAmount;
                 (_from, extraData) = GatewayMessageHandler.parseFromRouterToGateway(_data);
                 // unpack user encoded data
-                (_maxSubmissionCost, extraData, tokenTotalFeeAmount) = _parseUserEncodedData(extraData);
+                (_maxSubmissionCost, extraData, tokenTotalFeeAmount) =
+                    _parseUserEncodedData(extraData);
 
                 // the inboundEscrowAndCall functionality has been disabled, so no data is allowed
                 require(extraData.length == 0, "EXTRA_DATA_DISABLED");
@@ -348,18 +332,13 @@ abstract contract L1ArbitrumGateway is
         return outboundCalldata;
     }
 
-    function supportsInterface(bytes4 interfaceId)
-        public
-        view
-        virtual
-        override(ERC165, IERC165)
-        returns (bool)
-    {
+    function supportsInterface(
+        bytes4 interfaceId
+    ) public view virtual override(ERC165, IERC165) returns (bool) {
         // registering interfaces that is added after arb-bridge-peripherals >1.0.11
         // using function selector instead of single function interfaces to reduce bloat
-        return
-            interfaceId == this.outboundTransferCustomRefund.selector ||
-            super.supportsInterface(interfaceId);
+        return interfaceId == this.outboundTransferCustomRefund.selector
+            || super.supportsInterface(interfaceId);
     }
 
     /**
@@ -376,15 +355,13 @@ abstract contract L1ArbitrumGateway is
      * @return callHookData Calldata for extra call in inboundEscrowAndCall on L2
      * @return tokenTotalFeeAmount Amount of fees to be deposited in native token to cover for retryable ticket cost (used only in ERC20-based rollups, otherwise 0)
      */
-    function _parseUserEncodedData(bytes memory data)
+    function _parseUserEncodedData(
+        bytes memory data
+    )
         internal
         pure
         virtual
-        returns (
-            uint256 maxSubmissionCost,
-            bytes memory callHookData,
-            uint256 tokenTotalFeeAmount
-        )
+        returns (uint256 maxSubmissionCost, bytes memory callHookData, uint256 tokenTotalFeeAmount)
     {
         (maxSubmissionCost, callHookData) = abi.decode(data, (uint256, bytes));
     }
@@ -410,15 +387,8 @@ abstract contract L1ArbitrumGateway is
         uint256, // tokenTotalFeeAmount - amount of fees to be deposited in native token to cover for retryable ticket cost (used only in ERC20-based rollups)
         bytes memory _data
     ) internal virtual returns (uint256) {
-        return
-            createOutboundTxCustomRefund(
-                _refundTo,
-                _from,
-                _amount,
-                _maxGas,
-                _gasPriceBid,
-                _maxSubmissionCost,
-                _data
-            );
+        return createOutboundTxCustomRefund(
+            _refundTo, _from, _amount, _maxGas, _gasPriceBid, _maxSubmissionCost, _data
+        );
     }
 }

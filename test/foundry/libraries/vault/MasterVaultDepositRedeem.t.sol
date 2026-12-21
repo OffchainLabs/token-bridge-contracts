@@ -3,9 +3,7 @@ pragma solidity ^0.8.0;
 
 import {MasterVaultCoreTest, MockGatewayRouter} from "./MasterVaultCore.t.sol";
 import {MasterVault} from "contracts/tokenbridge/libraries/vault/MasterVault.sol";
-import {
-    MasterVaultFactory
-} from "contracts/tokenbridge/libraries/vault/MasterVaultFactory.sol";
+import {MasterVaultFactory} from "contracts/tokenbridge/libraries/vault/MasterVaultFactory.sol";
 import {IGatewayRouter} from "contracts/tokenbridge/libraries/gateway/IGatewayRouter.sol";
 import {MockSubVault} from "contracts/tokenbridge/test/MockSubVault.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
@@ -18,15 +16,24 @@ contract FeeOnTransferToken is ERC20 {
 
     constructor() ERC20("FeeToken", "FEE") {}
 
-    function setFee(uint256 _flatFee) external {
+    function setFee(
+        uint256 _flatFee
+    ) external {
         flatFee = _flatFee;
     }
 
-    function mint(address to, uint256 amount) external {
+    function mint(
+        address to,
+        uint256 amount
+    ) external {
         _mint(to, amount);
     }
 
-    function transferFrom(address from, address to, uint256 amount) public override returns (bool) {
+    function transferFrom(
+        address from,
+        address to,
+        uint256 amount
+    ) public override returns (bool) {
         if (flatFee > 0) {
             super.transferFrom(from, address(0xdead), flatFee);
             return super.transferFrom(from, to, amount - flatFee);
@@ -39,7 +46,9 @@ contract MasterVaultFirstDepositTest is MasterVaultCoreTest {
     using Math for uint256;
 
     // first deposit
-    function test_deposit(uint96 _depositAmount) public {
+    function test_deposit(
+        uint96 _depositAmount
+    ) public {
         uint256 depositAmount = _depositAmount;
         vm.startPrank(user);
         token.mintAmount(depositAmount);
@@ -77,13 +86,18 @@ contract MasterVaultFirstDepositTest is MasterVaultCoreTest {
         vm.startPrank(user);
         fotToken.approve(address(v), amount);
         vm.expectRevert(
-            abi.encodeWithSelector(MasterVault.FeeOnTransferNotSupported.selector, amount, amount - fee)
+            abi.encodeWithSelector(
+                MasterVault.FeeOnTransferNotSupported.selector, amount, amount - fee
+            )
         );
         v.deposit(amount);
         vm.stopPrank();
     }
 
-    function test_redeem(uint96 _firstDeposit, uint96 _redeemAmount) public {
+    function test_redeem(
+        uint96 _firstDeposit,
+        uint96 _redeemAmount
+    ) public {
         uint256 firstDeposit = _firstDeposit;
         uint256 redeemAmount = _redeemAmount;
         vm.assume(redeemAmount <= firstDeposit);
@@ -122,7 +136,9 @@ contract MasterVaultTestWithSubvaultFresh is MasterVaultFirstDepositTest {
 }
 
 contract MasterVaultTestWithSubvaultHoldingAssets is MasterVaultFirstDepositTest {
-    function _setupSubvaultWithAssets(uint256 _initAmount) internal {
+    function _setupSubvaultWithAssets(
+        uint256 _initAmount
+    ) internal {
         MockSubVault _subvault = new MockSubVault(IERC20(address(token)), "TestSubvault", "TSV");
         token.mintAmount(_initAmount);
         token.approve(address(_subvault), _initAmount);
@@ -143,7 +159,10 @@ contract MasterVaultTestWithSubvaultHoldingAssets is MasterVaultFirstDepositTest
         vault.setSubVault(IERC4626(address(_subvault)));
     }
 
-    function test_deposit(uint96 _depositAmount, uint96 _initAmount) public {
+    function test_deposit(
+        uint96 _depositAmount,
+        uint96 _initAmount
+    ) public {
         uint256 depositAmount = _depositAmount;
         uint256 initAmount = _initAmount;
         _setupSubvaultWithAssets(initAmount);
@@ -168,7 +187,11 @@ contract MasterVaultTestWithSubvaultHoldingAssets is MasterVaultFirstDepositTest
         assertEq(shares, depositAmount, "shares mismatch deposit return value");
     }
 
-    function test_redeem(uint96 _firstDeposit, uint96 _redeemAmount, uint96 _initAmount) public {
+    function test_redeem(
+        uint96 _firstDeposit,
+        uint96 _redeemAmount,
+        uint96 _initAmount
+    ) public {
         uint256 firstDeposit = _firstDeposit;
         uint256 redeemAmount = _redeemAmount;
         vm.assume(redeemAmount <= firstDeposit);

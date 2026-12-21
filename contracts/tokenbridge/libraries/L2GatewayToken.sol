@@ -63,7 +63,10 @@ abstract contract L2GatewayToken is aeERC20, IArbToken {
      * @param account recipient of tokens
      * @param amount amount of tokens minted
      */
-    function bridgeMint(address account, uint256 amount) external virtual override onlyGateway {
+    function bridgeMint(
+        address account,
+        uint256 amount
+    ) external virtual override onlyGateway {
         _mint(account, amount);
     }
 
@@ -73,7 +76,10 @@ abstract contract L2GatewayToken is aeERC20, IArbToken {
      * @param account owner of tokens
      * @param amount amount of tokens burnt
      */
-    function bridgeBurn(address account, uint256 amount) external virtual override onlyGateway {
+    function bridgeBurn(
+        address account,
+        uint256 amount
+    ) external virtual override onlyGateway {
         _burn(account, amount);
     }
 }

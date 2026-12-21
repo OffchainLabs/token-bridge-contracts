@@ -70,7 +70,7 @@ abstract contract L1ArbitrumExtendedGateway is L1ArbitrumGateway {
     ) external {
         // the initial data doesn't make a difference when transfering you exit
         // since the L2 bridge gives a unique exit ID to each exit
-        (address expectedSender, ) = getExternalCall(_exitNum, _initialDestination, "");
+        (address expectedSender,) = getExternalCall(_exitNum, _initialDestination, "");
 
         // if you want to transfer your exit, you must be the current destination
         require(msg.sender == expectedSender, "NOT_EXPECTED_SENDER");
@@ -81,21 +81,13 @@ abstract contract L1ArbitrumExtendedGateway is L1ArbitrumGateway {
 
         if (_data.length > 0) {
             require(_newDestination.isContract(), "TO_NOT_CONTRACT");
-            bool success = ITradeableExitReceiver(_newDestination).onExitTransfer(
-                expectedSender,
-                _exitNum,
-                _data
-            );
+            bool success = ITradeableExitReceiver(_newDestination)
+                .onExitTransfer(expectedSender, _exitNum, _data);
             require(success, "TRANSFER_HOOK_FAIL");
         }
 
         emit WithdrawRedirected(
-            expectedSender,
-            _newDestination,
-            _exitNum,
-            _newData,
-            _data,
-            _data.length > 0
+            expectedSender, _newDestination, _exitNum, _newData, _data, _data.length > 0
         );
     }
 
@@ -129,11 +121,10 @@ abstract contract L1ArbitrumExtendedGateway is L1ArbitrumGateway {
         redirectedExits[withdrawData] = ExitData(true, _newDestination, _newData);
     }
 
-    function encodeWithdrawal(uint256 _exitNum, address _initialDestination)
-        public
-        pure
-        returns (bytes32)
-    {
+    function encodeWithdrawal(
+        uint256 _exitNum,
+        address _initialDestination
+    ) public pure returns (bytes32) {
         // here we assume the L2 bridge gives a unique exitNum to each exit
         return keccak256(abi.encode(_exitNum, _initialDestination));
     }

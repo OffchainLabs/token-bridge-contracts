@@ -137,10 +137,7 @@ const registerNetworks = async (
 async function main() {
   const { l2Network } = await createTokenBridgeOnTargetChain()
   const NETWORK_FILE = 'network.json'
-  fs.writeFileSync(
-    NETWORK_FILE,
-    JSON.stringify({ l2Network }, null, 2)
-  )
+  fs.writeFileSync(NETWORK_FILE, JSON.stringify({ l2Network }, null, 2))
   console.log(NETWORK_FILE + ' updated')
 }
 

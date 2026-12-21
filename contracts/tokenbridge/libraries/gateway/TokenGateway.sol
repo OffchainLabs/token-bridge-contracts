@@ -33,7 +33,10 @@ abstract contract TokenGateway is ITokenGateway {
     // prettier-ignore
     modifier onlyCounterpartGateway() virtual;
 
-    function _initialize(address _counterpartGateway, address _router) internal virtual {
+    function _initialize(
+        address _counterpartGateway,
+        address _router
+    ) internal virtual {
         // This initializes internal variables of the abstract contract it can be chained together with other functions.
         // It is virtual so subclasses can override or wrap around this logic.
         // An example where this is useful is different subclasses that validate the router address differently
@@ -43,7 +46,9 @@ abstract contract TokenGateway is ITokenGateway {
         router = _router;
     }
 
-    function isRouter(address _target) internal view returns (bool isTargetRouter) {
+    function isRouter(
+        address _target
+    ) internal view returns (bool isTargetRouter) {
         return _target == router;
     }
 
@@ -54,10 +59,7 @@ abstract contract TokenGateway is ITokenGateway {
      * @param l1ERC20 address of L1 token
      * @return L2 address of a bridged ERC20 token
      */
-    function calculateL2TokenAddress(address l1ERC20)
-        public
-        view
-        virtual
-        override
-        returns (address);
+    function calculateL2TokenAddress(
+        address l1ERC20
+    ) public view virtual override returns (address);
 }

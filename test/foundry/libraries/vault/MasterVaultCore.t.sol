@@ -3,9 +3,7 @@ pragma solidity ^0.8.0;
 
 import {Test} from "forge-std/Test.sol";
 import {MasterVault} from "contracts/tokenbridge/libraries/vault/MasterVault.sol";
-import {
-    MasterVaultFactory
-} from "contracts/tokenbridge/libraries/vault/MasterVaultFactory.sol";
+import {MasterVaultFactory} from "contracts/tokenbridge/libraries/vault/MasterVaultFactory.sol";
 import {TestERC20} from "contracts/tokenbridge/test/TestERC20.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {UpgradeableBeacon} from "@openzeppelin/contracts/proxy/beacon/UpgradeableBeacon.sol";
@@ -13,9 +11,7 @@ import {
     BeaconProxyFactory,
     ClonableBeaconProxy
 } from "contracts/tokenbridge/libraries/ClonableBeaconProxy.sol";
-import {
-    MasterVaultRoles
-} from "contracts/tokenbridge/libraries/vault/MasterVaultRoles.sol";
+import {MasterVaultRoles} from "contracts/tokenbridge/libraries/vault/MasterVaultRoles.sol";
 import {IAccessControl} from "@openzeppelin/contracts/access/IAccessControl.sol";
 import {console2} from "forge-std/console2.sol";
 import {IGatewayRouter} from "contracts/tokenbridge/libraries/gateway/IGatewayRouter.sol";
@@ -23,11 +19,15 @@ import {IGatewayRouter} from "contracts/tokenbridge/libraries/gateway/IGatewayRo
 contract MockGatewayRouter {
     address public gateway;
 
-    constructor(address _gateway) {
+    constructor(
+        address _gateway
+    ) {
         gateway = _gateway;
     }
 
-    function getGateway(address) external view returns (address) {
+    function getGateway(
+        address
+    ) external view returns (address) {
         return gateway;
     }
 }
@@ -84,7 +84,9 @@ contract MasterVaultCoreTest is Test {
         vault.setMinimumRebalanceAmount(1);
     }
 
-    function _checkState(State memory expectedState) internal {
+    function _checkState(
+        State memory expectedState
+    ) internal {
         assertEq(expectedState.userShares, vault.balanceOf(user), "userShares mismatch");
         assertEq(
             expectedState.masterVaultTotalAssets,
@@ -136,7 +138,10 @@ contract MasterVaultCoreTest is Test {
         });
     }
 
-    function _logState(string memory label, State memory state) internal view {
+    function _logState(
+        string memory label,
+        State memory state
+    ) internal view {
         console2.log(label);
         console2.log(" userShares:", state.userShares);
         console2.log(" masterVaultTotalAssets:", state.masterVaultTotalAssets);
@@ -148,7 +153,9 @@ contract MasterVaultCoreTest is Test {
         console2.log(" subVaultTokenBalance:", state.subVaultTokenBalance);
     }
 
-    function _depositAs(uint256 amount) internal returns (uint256) {
+    function _depositAs(
+        uint256 amount
+    ) internal returns (uint256) {
         vm.prank(user);
         token.mintAmount(amount);
         vm.startPrank(user);
@@ -158,7 +165,10 @@ contract MasterVaultCoreTest is Test {
         return shares;
     }
 
-    function _setupWithAllocation(uint256 depositAmount, uint64 allocationWad) internal {
+    function _setupWithAllocation(
+        uint256 depositAmount,
+        uint64 allocationWad
+    ) internal {
         _depositAs(depositAmount);
         vault.setTargetAllocationWad(allocationWad);
         vm.warp(block.timestamp + 2);

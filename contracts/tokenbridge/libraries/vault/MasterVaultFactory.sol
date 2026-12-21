@@ -14,28 +14,42 @@ import "../gateway/IGatewayRouter.sol";
 contract DefaultSubVault is ERC4626 {
     address public immutable masterVault;
 
-    constructor(address token, address _masterVault)
-        ERC4626(IERC20(token))
-        ERC20("Default SubVault", "DSV")
-    {
+    constructor(
+        address token,
+        address _masterVault
+    ) ERC4626(IERC20(token)) ERC20("Default SubVault", "DSV") {
         masterVault = _masterVault;
     }
 
-    function deposit(uint256 assets, address receiver) public override returns (uint256) {
+    function deposit(
+        uint256 assets,
+        address receiver
+    ) public override returns (uint256) {
         require(msg.sender == masterVault, "ONLY_MASTER_VAULT");
         return super.deposit(assets, receiver);
     }
 
-    function withdraw(uint256 assets, address receiver, address owner) public override returns (uint256) {
+    function withdraw(
+        uint256 assets,
+        address receiver,
+        address owner
+    ) public override returns (uint256) {
         require(msg.sender == masterVault, "ONLY_MASTER_VAULT");
         return super.withdraw(assets, receiver, owner);
     }
 
-    function mint(uint256, address) public pure override returns (uint256) {
+    function mint(
+        uint256,
+        address
+    ) public pure override returns (uint256) {
         revert("UNSUPPORTED");
     }
 
-    function redeem(uint256 shares, address receiver, address owner) public override returns (uint256) {
+    function redeem(
+        uint256 shares,
+        address receiver,
+        address owner
+    ) public override returns (uint256) {
         require(msg.sender == masterVault, "ONLY_MASTER_VAULT");
         return super.redeem(shares, receiver, owner);
     }
@@ -65,7 +79,9 @@ contract MasterVaultFactory is IMasterVaultFactory, Initializable {
         gatewayRouter = _gatewayRouter;
     }
 
-    function deployVault(address token) public returns (address vault) {
+    function deployVault(
+        address token
+    ) public returns (address vault) {
         bytes32 userSalt = _getUserSalt(token);
         vault = beaconProxyFactory.createProxy(userSalt);
 
@@ -80,16 +96,22 @@ contract MasterVaultFactory is IMasterVaultFactory, Initializable {
         emit VaultDeployed(token, vault);
     }
 
-    function _getUserSalt(address token) internal pure returns (bytes32) {
+    function _getUserSalt(
+        address token
+    ) internal pure returns (bytes32) {
         return keccak256(abi.encode(token));
     }
 
-    function calculateVaultAddress(address token) public view returns (address) {
+    function calculateVaultAddress(
+        address token
+    ) public view returns (address) {
         bytes32 userSalt = _getUserSalt(token);
         return beaconProxyFactory.calculateExpectedAddress(address(this), userSalt);
     }
 
-    function getVault(address token) external returns (address) {
+    function getVault(
+        address token
+    ) external returns (address) {
         address vault = calculateVaultAddress(token);
         if (vault.code.length == 0) {
             return deployVault(token);
@@ -97,7 +119,9 @@ contract MasterVaultFactory is IMasterVaultFactory, Initializable {
         return vault;
     }
 
-    function _tryGetTokenName(address token) internal view returns (string memory) {
+    function _tryGetTokenName(
+        address token
+    ) internal view returns (string memory) {
         try IERC20Metadata(token).name() returns (string memory name) {
             return name;
         } catch {
@@ -105,7 +129,9 @@ contract MasterVaultFactory is IMasterVaultFactory, Initializable {
         }
     }
 
-    function _tryGetTokenSymbol(address token) internal view returns (string memory) {
+    function _tryGetTokenSymbol(
+        address token
+    ) internal view returns (string memory) {
         try IERC20Metadata(token).symbol() returns (string memory symbol) {
             return symbol;
         } catch {

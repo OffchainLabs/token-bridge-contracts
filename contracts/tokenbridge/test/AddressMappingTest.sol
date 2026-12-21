@@ -22,7 +22,9 @@ import "../arbitrum/L2ArbitrumMessenger.sol";
 import "../libraries/AddressAliasHelper.sol";
 
 contract AddressMappingTest is L2ArbitrumMessenger {
-    function getL1AddressTest(address sender) external pure returns (address l1Address) {
+    function getL1AddressTest(
+        address sender
+    ) external pure returns (address l1Address) {
         return AddressAliasHelper.undoL1ToL2Alias(sender);
     }
 }

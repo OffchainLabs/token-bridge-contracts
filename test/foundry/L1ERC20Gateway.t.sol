@@ -16,9 +16,8 @@ contract L1ERC20GatewayTest is L1ArbitrumExtendedGatewayTest {
         inbox = address(new InboxMock());
 
         l1Gateway = new L1ERC20Gateway();
-        L1ERC20Gateway(address(l1Gateway)).initialize(
-            l2Gateway, router, inbox, cloneableProxyHash, l2BeaconProxyFactory
-        );
+        L1ERC20Gateway(address(l1Gateway))
+            .initialize(l2Gateway, router, inbox, cloneableProxyHash, l2BeaconProxyFactory);
 
         token = IERC20(address(new TestERC20()));
 
@@ -245,7 +244,9 @@ contract L1ERC20GatewayTest is L1ArbitrumExtendedGatewayTest {
         assertEq(outboundCalldata, expectedCalldata, "Invalid outboundCalldata");
     }
 
-    function test_calculateL2TokenAddress(address tokenAddress) public {
+    function test_calculateL2TokenAddress(
+        address tokenAddress
+    ) public {
         address l2TokenAddress = l1Gateway.calculateL2TokenAddress(tokenAddress);
 
         address expectedL2TokenAddress = Create2.computeAddress(

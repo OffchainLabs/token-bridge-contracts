@@ -24,33 +24,41 @@ contract BeaconProxyFactory is ProxySetter {
      */
     address public override beacon;
 
-    function initialize(address _beacon) external {
+    function initialize(
+        address _beacon
+    ) external {
         require(_beacon != address(0), "INVALID_BEACON");
         require(beacon == address(0), "ALREADY_INIT");
         beacon = _beacon;
     }
 
-    function getSalt(address user, bytes32 userSalt) public pure returns (bytes32) {
+    function getSalt(
+        address user,
+        bytes32 userSalt
+    ) public pure returns (bytes32) {
         return keccak256(abi.encode(user, userSalt));
     }
 
-    function createProxy(bytes32 userSalt) external returns (address) {
+    function createProxy(
+        bytes32 userSalt
+    ) external returns (address) {
         // deployment will fail and this function will revert if contract `salt` is not unique
         bytes32 salt = getSalt(msg.sender, userSalt);
-        address createdContract = address(new ClonableBeaconProxy{ salt: salt }());
+        address createdContract = address(new ClonableBeaconProxy{salt: salt}());
         return createdContract;
     }
 
-    function calculateExpectedAddress(address user, bytes32 userSalt)
-        public
-        view
-        returns (address)
-    {
+    function calculateExpectedAddress(
+        address user,
+        bytes32 userSalt
+    ) public view returns (address) {
         bytes32 salt = getSalt(user, userSalt);
         return Create2.computeAddress(salt, cloneableProxyHash, address(this));
     }
 
-    function calculateExpectedAddress(bytes32 salt) public view returns (address) {
+    function calculateExpectedAddress(
+        bytes32 salt
+    ) public view returns (address) {
         return Create2.computeAddress(salt, cloneableProxyHash, address(this));
     }
 }

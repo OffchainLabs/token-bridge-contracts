@@ -208,13 +208,9 @@ contract MasterVault is
     /// @dev    Can only be called by the token bridge gateway
     /// @param  assets The amount of underlying assets to deposit
     /// @return shares The amount of vault shares minted to the depositor
-    function deposit(uint256 assets)
-        external
-        whenNotPaused
-        nonReentrant
-        onlyGateway
-        returns (uint256 shares)
-    {
+    function deposit(
+        uint256 assets
+    ) external whenNotPaused nonReentrant onlyGateway returns (uint256 shares) {
         shares = _convertToSharesRoundDown(assets);
         _mint(msg.sender, shares);
         uint256 idleAssets = asset.balanceOf(address(this));
@@ -229,12 +225,10 @@ contract MasterVault is
     /// @param  shares The amount of vault shares to redeem
     /// @param  minAssets Minimum amount of assets to receive (slippage protection), 0 to skip check
     /// @return assets The amount of underlying assets transferred to the redeemer
-    function redeem(uint256 shares, uint256 minAssets)
-        external
-        whenNotPaused
-        nonReentrant
-        returns (uint256 assets)
-    {
+    function redeem(
+        uint256 shares,
+        uint256 minAssets
+    ) external whenNotPaused nonReentrant returns (uint256 assets) {
         assets = _convertToAssetsRoundDown(shares);
         if (minAssets > 0 && assets < minAssets) {
             revert InsufficientAssets(assets, minAssets);
@@ -261,7 +255,9 @@ contract MasterVault is
     ///                        Negative indicates a masterVault -> subVault deposit (negative deltaAssets),
     ///                        positive indicates a subVault -> masterVault withdraw (positive deltaAssets).
     // slither-disable-next-line reentrancy-no-eth
-    function rebalance(int256 minExchRateWad) external whenNotPaused nonReentrant onlyKeeper {
+    function rebalance(
+        int256 minExchRateWad
+    ) external whenNotPaused nonReentrant onlyKeeper {
         uint256 timeSinceLastRebalance = block.timestamp - lastRebalanceTime;
         if (timeSinceLastRebalance < rebalanceCooldown) {
             revert RebalanceCooldownNotMet(timeSinceLastRebalance, rebalanceCooldown);
@@ -277,7 +273,9 @@ contract MasterVault is
     }
 
     /// @dev 0% target: redeem all subvault shares. Bypasses minimumRebalanceAmount so dust can be swept.
-    function _rebalanceDrain(int256 minExchRateWad) private {
+    function _rebalanceDrain(
+        int256 minExchRateWad
+    ) private {
         uint256 subVaultShares = subVault.maxRedeem(address(this));
         if (subVaultShares == 0) revert TargetAllocationMet();
 
@@ -288,7 +286,9 @@ contract MasterVault is
     }
 
     /// @dev Deposit to or withdraw from the subvault to reach targetAllocationWad.
-    function _rebalanceToTarget(int256 minExchRateWad) private {
+    function _rebalanceToTarget(
+        int256 minExchRateWad
+    ) private {
         uint256 totalAssetsUp = _totalAssets(MathUpgradeable.Rounding.Up);
         uint256 totalAssetsDown = _totalAssets(MathUpgradeable.Rounding.Down);
         uint256 idleTargetUp =
@@ -346,7 +346,9 @@ contract MasterVault is
     /// @dev    Target allocation must be zero and there must be no existing subvault shares held.
     ///         The new subvault must be whitelisted and have the same asset as this MasterVault.
     /// @param  _subVault The subvault to set. Must be an ERC4626 vault with the same asset as this MasterVault.
-    function setSubVault(IERC4626 _subVault) external nonReentrant onlyRole(GENERAL_MANAGER_ROLE) {
+    function setSubVault(
+        IERC4626 _subVault
+    ) external nonReentrant onlyRole(GENERAL_MANAGER_ROLE) {
         if (!isSubVaultWhitelisted(address(_subVault))) {
             revert SubVaultNotWhitelisted(address(_subVault));
         }
@@ -369,11 +371,9 @@ contract MasterVault is
     /// @notice Set the target allocation of assets to keep in the subvault
     /// @dev    Target allocation must be between 0 and 1e18 (100%).
     /// @param  _targetAllocationWad The target allocation in wad (1e18 = 100%)
-    function setTargetAllocationWad(uint64 _targetAllocationWad)
-        external
-        nonReentrant
-        onlyRole(GENERAL_MANAGER_ROLE)
-    {
+    function setTargetAllocationWad(
+        uint64 _targetAllocationWad
+    ) external nonReentrant onlyRole(GENERAL_MANAGER_ROLE) {
         require(_targetAllocationWad <= 1e18, "Target allocation must be <= 100%");
         require(targetAllocationWad != _targetAllocationWad, "Allocation unchanged");
         uint256 oldAllocation = targetAllocationWad;
@@ -383,10 +383,9 @@ contract MasterVault is
 
     /// @notice Set the minimum amount of assets that must be deposited/withdrawn when rebalancing
     /// @param _minimumRebalanceAmount The minimum amount of assets for rebalancing
-    function setMinimumRebalanceAmount(uint120 _minimumRebalanceAmount)
-        external
-        onlyRole(GENERAL_MANAGER_ROLE)
-    {
+    function setMinimumRebalanceAmount(
+        uint120 _minimumRebalanceAmount
+    ) external onlyRole(GENERAL_MANAGER_ROLE) {
         uint256 oldAmount = minimumRebalanceAmount;
         minimumRebalanceAmount = _minimumRebalanceAmount;
         emit MinimumRebalanceAmountUpdated(oldAmount, _minimumRebalanceAmount);
@@ -394,10 +393,9 @@ contract MasterVault is
 
     /// @notice Set the rebalance cooldown period
     /// @param _rebalanceCooldown The minimum time in seconds that must pass between rebalances
-    function setRebalanceCooldown(uint32 _rebalanceCooldown)
-        external
-        onlyRole(GENERAL_MANAGER_ROLE)
-    {
+    function setRebalanceCooldown(
+        uint32 _rebalanceCooldown
+    ) external onlyRole(GENERAL_MANAGER_ROLE) {
         if (_rebalanceCooldown < MIN_REBALANCE_COOLDOWN) {
             revert RebalanceCooldownTooLow(_rebalanceCooldown, MIN_REBALANCE_COOLDOWN);
         }
@@ -408,7 +406,9 @@ contract MasterVault is
 
     /// @notice Set the beneficiary address for performance fees
     /// @param newBeneficiary Address to receive performance fees
-    function setBeneficiary(address newBeneficiary) external onlyRole(FEE_MANAGER_ROLE) {
+    function setBeneficiary(
+        address newBeneficiary
+    ) external onlyRole(FEE_MANAGER_ROLE) {
         address oldBeneficiary = beneficiary;
         beneficiary = newBeneficiary;
         emit BeneficiaryUpdated(oldBeneficiary, newBeneficiary);
@@ -418,17 +418,19 @@ contract MasterVault is
     ///         Malicious, misconfigured, or buggy subVaults may cause total loss of funds.
     /// @param _subVault The subvault address to update
     /// @param _whitelisted True to whitelist the subvault, false to remove it
-    function setSubVaultWhitelist(address _subVault, bool _whitelisted)
-        external
-        onlyRole(ADMIN_ROLE)
-    {
+    function setSubVaultWhitelist(
+        address _subVault,
+        bool _whitelisted
+    ) external onlyRole(ADMIN_ROLE) {
         _setSubVaultWhitelist(_subVault, _whitelisted);
     }
 
     /// @notice Check if a subvault is whitelisted
     /// @param _subVault The subvault address to check
     /// @return True if the subvault is whitelisted
-    function isSubVaultWhitelisted(address _subVault) public view returns (bool) {
+    function isSubVaultWhitelisted(
+        address _subVault
+    ) public view returns (bool) {
         return _whitelistedSubVaults.contains(_subVault);
     }
 
@@ -467,7 +469,10 @@ contract MasterVault is
     }
 
     /// @dev Overriden to check MasterVaultRoles registry in addition to local roles
-    function hasRole(bytes32 role, address account)
+    function hasRole(
+        bytes32 role,
+        address account
+    )
         public
         view
         virtual
@@ -512,14 +517,18 @@ contract MasterVault is
     /// @dev Internal total assets function supporting a specific rounding direction
     /// We add one as part of the first deposit mitigation.
     /// See for details: https://docs.openzeppelin.com/contracts/5.x/erc4626
-    function _totalAssets(MathUpgradeable.Rounding rounding) internal view returns (uint256) {
+    function _totalAssets(
+        MathUpgradeable.Rounding rounding
+    ) internal view returns (uint256) {
         return 1 + asset.balanceOf(address(this))
             + _subVaultSharesToAssets(subVault.balanceOf(address(this)), rounding);
     }
 
     /// @dev Converts assets to shares, rounding down.
     ///      Uses ideal ratio when solvent, standard formula when in loss.
-    function _convertToSharesRoundDown(uint256 assets) internal view returns (uint256 shares) {
+    function _convertToSharesRoundDown(
+        uint256 assets
+    ) internal view returns (uint256 shares) {
         // bias against the depositor by rounding DOWN totalAssets to more easily detect losses
         if (_haveLoss()) {
             // we have losses
@@ -535,7 +544,9 @@ contract MasterVault is
 
     /// @dev Converts shares to assets, rounding down.
     ///      Uses ideal ratio when solvent, standard formula when in loss.
-    function _convertToAssetsRoundDown(uint256 shares) internal view returns (uint256 assets) {
+    function _convertToAssetsRoundDown(
+        uint256 shares
+    ) internal view returns (uint256 assets) {
         // bias against the depositor by rounding DOWN totalAssets to more easily detect losses
         if (_haveLoss()) {
             // we have losses
@@ -556,11 +567,10 @@ contract MasterVault is
 
     /// @dev Converts subvault shares to assets using the subvault's preview functions
     ///      If rounding is Up, uses previewMint; if Down, uses previewRedeem
-    function _subVaultSharesToAssets(uint256 subShares, MathUpgradeable.Rounding rounding)
-        internal
-        view
-        returns (uint256 assets)
-    {
+    function _subVaultSharesToAssets(
+        uint256 subShares,
+        MathUpgradeable.Rounding rounding
+    ) internal view returns (uint256 assets) {
         return rounding == MathUpgradeable.Rounding.Up
             ? subVault.previewMint(subShares)
             : subVault.previewRedeem(subShares);
@@ -602,7 +612,10 @@ contract MasterVault is
     }
 
     /// @dev Helper to add/remove a subvault from the whitelist
-    function _setSubVaultWhitelist(address _subVault, bool _whitelisted) internal {
+    function _setSubVaultWhitelist(
+        address _subVault,
+        bool _whitelisted
+    ) internal {
         // slither-disable-next-line unused-return
         _whitelisted
             ? _whitelistedSubVaults.add(_subVault)

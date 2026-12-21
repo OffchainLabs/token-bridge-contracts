@@ -15,5 +15,6 @@ jobs:
       reviewer: yahgwai
       node-version: '18'
       fix-up: |
+        forge fmt
         yarn test:storage || true
         yarn test:signatures || true

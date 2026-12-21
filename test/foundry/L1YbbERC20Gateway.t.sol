@@ -178,7 +178,11 @@ contract L1YbbERC20GatewayTest is Test {
 
         uint256 sharesBefore = _vaultShares();
         _mintAndDepositWithSlippage(100e18, 200e18 - 1, "");
-        assertEq(_vaultShares(), sharesBefore + 200e18 - 1, "Should receive shares proportional to vault loss");
+        assertEq(
+            _vaultShares(),
+            sharesBefore + 200e18 - 1,
+            "Should receive shares proportional to vault loss"
+        );
     }
 
     function test_slippageTolerance_revert_exceedsActual_lossyVault() public {
@@ -188,9 +192,11 @@ contract L1YbbERC20GatewayTest is Test {
         _mintAndDepositWithSlippage(100e18, 200e18, "SLIPPAGE_EXCEEDED");
     }
 
-    function _depositWithSlippage(uint256 amount, uint256 minReceived, bytes memory revertReason)
-        internal
-    {
+    function _depositWithSlippage(
+        uint256 amount,
+        uint256 minReceived,
+        bytes memory revertReason
+    ) internal {
         vm.prank(user);
         token.approve(address(gateway), amount);
         uint256 retryableCost = maxSubmissionCost + maxGas * gasPriceBid;
@@ -198,8 +204,14 @@ contract L1YbbERC20GatewayTest is Test {
         if (revertReason.length > 0) vm.expectRevert(revertReason);
         vm.prank(address(router));
         gateway.outboundTransferCustomRefundWithSlippageTolerance{value: retryableCost}(
-            address(token), user, l2Dest, amount, maxGas, gasPriceBid,
-            abi.encode(user, abi.encode(maxSubmissionCost, "")), minReceived
+            address(token),
+            user,
+            l2Dest,
+            amount,
+            maxGas,
+            gasPriceBid,
+            abi.encode(user, abi.encode(maxSubmissionCost, "")),
+            minReceived
         );
     }
 
@@ -213,11 +225,17 @@ contract L1YbbERC20GatewayTest is Test {
         _depositWithSlippage(amount, minReceived, revertReason);
     }
 
-    function _simulateVaultLoss(uint256 lossAmount) internal {
+    function _simulateVaultLoss(
+        uint256 lossAmount
+    ) internal {
         address vaultAddr = factory.calculateVaultAddress(address(token));
         uint256 desiredBalance = token.balanceOf(vaultAddr) - lossAmount;
         deal(address(token), vaultAddr, desiredBalance);
-        assertEq(token.balanceOf(vaultAddr), desiredBalance, "Vault balance should reflect simulated loss");
+        assertEq(
+            token.balanceOf(vaultAddr),
+            desiredBalance,
+            "Vault balance should reflect simulated loss"
+        );
     }
 
     function _vaultShares() internal view returns (uint256) {
@@ -288,7 +306,9 @@ contract L1YbbERC20GatewayTest is Test {
             )
         );
 
-        assertEq(outboundCalldata, expectedCalldata, "Should apply prefix and suffix to name and symbol");
+        assertEq(
+            outboundCalldata, expectedCalldata, "Should apply prefix and suffix to name and symbol"
+        );
     }
 
     function test_setTokenPrefixSuffix_revertsForNonOwner() public {

@@ -10,9 +10,7 @@ import "contracts/tokenbridge/libraries/AddressAliasHelper.sol";
 import {L1ERC20Gateway} from "contracts/tokenbridge/ethereum/gateway/L1ERC20Gateway.sol";
 import {L1CustomGateway} from "contracts/tokenbridge/ethereum/gateway/L1CustomGateway.sol";
 import {L1WethGateway} from "contracts/tokenbridge/ethereum/gateway/L1WethGateway.sol";
-import {
-    L1OrbitERC20Gateway
-} from "contracts/tokenbridge/ethereum/gateway/L1OrbitERC20Gateway.sol";
+import {L1OrbitERC20Gateway} from "contracts/tokenbridge/ethereum/gateway/L1OrbitERC20Gateway.sol";
 import {
     L1OrbitCustomGateway
 } from "contracts/tokenbridge/ethereum/gateway/L1OrbitCustomGateway.sol";
@@ -56,12 +54,16 @@ contract MockInbox is Test {
     uint256 public immutable chainId;
     uint256 public mode;
 
-    constructor(uint256 _mode) {
+    constructor(
+        uint256 _mode
+    ) {
         chainId = block.chainid;
         mode = _mode;
     }
 
-    function setMode(uint256 _mode) external {
+    function setMode(
+        uint256 _mode
+    ) external {
         mode = _mode;
     }
 
@@ -77,7 +79,10 @@ contract MockInbox is Test {
         return address(this);
     }
 
-    function hasRole(bytes32, address) external view returns (bool) {
+    function hasRole(
+        bytes32,
+        address
+    ) external view returns (bool) {
         return true;
     }
 
@@ -85,7 +90,10 @@ contract MockInbox is Test {
         return address(this);
     }
 
-    function calculateRetryableSubmissionFee(uint256, uint256) external view returns (uint256) {
+    function calculateRetryableSubmissionFee(
+        uint256,
+        uint256
+    ) external view returns (uint256) {
         return 0;
     }
 
@@ -233,7 +241,9 @@ contract AtomicTokenBridgeCreatorTest is Test {
         _testDeployment(address(inbox));
     }
 
-    function _testDeployment(address inbox) internal {
+    function _testDeployment(
+        address inbox
+    ) internal {
         factory.createTokenBridge({
             inbox: address(inbox), rollupOwner: address(this), maxGasForContracts: 0, gasPriceBid: 0
         });

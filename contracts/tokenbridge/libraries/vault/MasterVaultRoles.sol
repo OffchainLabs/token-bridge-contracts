@@ -49,7 +49,9 @@ contract MasterVaultRoles is AccessControlEnumerableUpgradeable {
         _init_roles();
     }
 
-    function initialize(address admin) external initializer {
+    function initialize(
+        address admin
+    ) external initializer {
         _init_roles();
 
         // grant ADMIN_ROLE to admin

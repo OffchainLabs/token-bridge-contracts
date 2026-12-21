@@ -5,3 +5,5 @@ deployments
 dist
 lib
 out
+forge-cache
+slither.db.json

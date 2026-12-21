@@ -152,11 +152,9 @@ contract L1OrbitYbbCustomGatewayTest is Test {
             );
     }
 
-    function _buildRouterEncodedData(bytes memory callHookData)
-        internal
-        view
-        returns (bytes memory)
-    {
+    function _buildRouterEncodedData(
+        bytes memory callHookData
+    ) internal view returns (bytes memory) {
         bytes memory userEncodedData =
             abi.encode(maxSubmissionCost, callHookData, nativeTokenTotalFee);
         return abi.encode(user, userEncodedData);

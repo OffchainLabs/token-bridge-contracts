@@ -137,14 +137,18 @@ contract L1AtomicTokenBridgeCreator is Initializable, OwnableUpgradeable {
 
     // Creation code hashes computed during deployment to avoid embedding full creation bytecodes in the runtime bytecode.
     bytes32 public immutable proxyAdminCreationCodeHash = keccak256(type(ProxyAdmin).creationCode);
-    bytes32 public immutable beaconProxyFactoryCreationCodeHash = keccak256(type(BeaconProxyFactory).creationCode);
-    bytes32 public immutable clonableBeaconProxyCreationCodeHash = keccak256(type(ClonableBeaconProxy).creationCode);
+    bytes32 public immutable beaconProxyFactoryCreationCodeHash =
+        keccak256(type(BeaconProxyFactory).creationCode);
+    bytes32 public immutable clonableBeaconProxyCreationCodeHash =
+        keccak256(type(ClonableBeaconProxy).creationCode);
 
     constructor() {
         _disableInitializers();
     }
 
-    function initialize(L1TokenBridgeRetryableSender _retryableSender) public initializer {
+    function initialize(
+        L1TokenBridgeRetryableSender _retryableSender
+    ) public initializer {
         __Ownable_init();
 
         // store retryable sender and initialize it. This contract will be set as owner
@@ -200,7 +204,9 @@ contract L1AtomicTokenBridgeCreator is Initializable, OwnableUpgradeable {
     /**
      * @notice Set addresses of YBB L1 logic contracts (standard, custom, fee-token-based, and vault templates).
      */
-    function setYbbTemplates(YbbL1Templates calldata _ybbL1Templates) external onlyOwner {
+    function setYbbTemplates(
+        YbbL1Templates calldata _ybbL1Templates
+    ) external onlyOwner {
         ybbL1Templates = _ybbL1Templates;
         emit OrbitTokenBridgeTemplatesUpdated();
     }
@@ -251,12 +257,17 @@ contract L1AtomicTokenBridgeCreator is Initializable, OwnableUpgradeable {
     }
 
     // slither-disable-next-line out-of-order-retryable
-    function _createTokenBridge(CreateTokenBridgeArgs memory args) internal {
+    function _createTokenBridge(
+        CreateTokenBridgeArgs memory args
+    ) internal {
         // templates have to be in place
         if (address(l1Templates.routerTemplate) == address(0)) {
             revert L1AtomicTokenBridgeCreator_TemplatesNotSet();
         }
-        if (args.isYieldBearingBridge && address(ybbL1Templates.ybbStandardGatewayTemplate) == address(0)) {
+        if (
+            args.isYieldBearingBridge
+                && address(ybbL1Templates.ybbStandardGatewayTemplate) == address(0)
+        ) {
             revert L1AtomicTokenBridgeCreator_TemplatesNotSet();
         }
 
@@ -498,16 +509,15 @@ contract L1AtomicTokenBridgeCreator is Initializable, OwnableUpgradeable {
                 _getL1Salt(OrbitSalts.L1_STANDARD_GATEWAY, args.inbox), template, proxyAdmin
             );
 
-            L1YbbERC20Gateway(l1Deployment.standardGateway)
-                .initialize({
-                    _l2Counterpart: l2Deployment.standardGateway,
-                    _router: l1Deployment.router,
-                    _inbox: args.inbox,
-                    _cloneableProxyHash: clonableBeaconProxyCreationCodeHash,
-                    _l2BeaconProxyFactory: l2Deployment.beaconProxyFactory,
-                    _masterVaultFactory: masterVaultFactory,
-                    _owner: upgradeExecutor
-                });
+            L1YbbERC20Gateway(l1Deployment.standardGateway).initialize({
+                _l2Counterpart: l2Deployment.standardGateway,
+                _router: l1Deployment.router,
+                _inbox: args.inbox,
+                _cloneableProxyHash: clonableBeaconProxyCreationCodeHash,
+                _l2BeaconProxyFactory: l2Deployment.beaconProxyFactory,
+                _masterVaultFactory: masterVaultFactory,
+                _owner: upgradeExecutor
+            });
         }
 
         // ybb custom gateway
@@ -520,23 +530,21 @@ contract L1AtomicTokenBridgeCreator is Initializable, OwnableUpgradeable {
                 _getL1Salt(OrbitSalts.L1_CUSTOM_GATEWAY, args.inbox), template, proxyAdmin
             );
 
-            L1YbbCustomGateway(l1Deployment.customGateway)
-                .initialize({
-                    _l1Counterpart: l2Deployment.customGateway,
-                    _l1Router: l1Deployment.router,
-                    _inbox: args.inbox,
-                    _owner: upgradeExecutor,
-                    _masterVaultFactory: masterVaultFactory
-                });
+            L1YbbCustomGateway(l1Deployment.customGateway).initialize({
+                _l1Counterpart: l2Deployment.customGateway,
+                _l1Router: l1Deployment.router,
+                _inbox: args.inbox,
+                _owner: upgradeExecutor,
+                _masterVaultFactory: masterVaultFactory
+            });
         }
 
         // initialize master vault factory (after router is deployed)
-        IMasterVaultFactory(masterVaultFactory)
-            .initialize({
-                _masterVaultImplementation: ybbL1Templates.masterVaultTemplate,
-                _admin: upgradeExecutor,
-                _gatewayRouter: IGatewayRouter(l1Deployment.router)
-            });
+        IMasterVaultFactory(masterVaultFactory).initialize({
+            _masterVaultImplementation: ybbL1Templates.masterVaultTemplate,
+            _admin: upgradeExecutor,
+            _gatewayRouter: IGatewayRouter(l1Deployment.router)
+        });
     }
 
     // slither-disable-next-line arbitrary-send-eth
@@ -583,13 +591,19 @@ contract L1AtomicTokenBridgeCreator is Initializable, OwnableUpgradeable {
      * @dev    This is kept since its cheaper than accessing the mapping getter
      *         and is useful enough for most onchain purposes
      */
-    function getRouter(address inbox) public view returns (address) {
+    function getRouter(
+        address inbox
+    ) public view returns (address) {
         return inboxToL1Deployment[inbox].router;
     }
 
     // slither-disable-next-line arbitrary-send-eth
     // slither-disable-next-line out-of-order-retryable
-    function _deployL2Factory(address inbox, uint256 gasPriceBid, address feeToken) internal {
+    function _deployL2Factory(
+        address inbox,
+        uint256 gasPriceBid,
+        address feeToken
+    ) internal {
         // encode L2 factory bytecode
         bytes memory deploymentData =
             CreationCodeHelper.getCreationCodeFor(l2TokenBridgeFactoryTemplate.code);
@@ -632,7 +646,9 @@ contract L1AtomicTokenBridgeCreator is Initializable, OwnableUpgradeable {
         }
     }
 
-    function _predictL2ProxyAdminAddress(uint256 chainId) internal view returns (address) {
+    function _predictL2ProxyAdminAddress(
+        uint256 chainId
+    ) internal view returns (address) {
         return Create2.computeAddress(
             _getL2Salt(OrbitSalts.L2_PROXY_ADMIN, chainId),
             proxyAdminCreationCodeHash,
@@ -640,7 +656,9 @@ contract L1AtomicTokenBridgeCreator is Initializable, OwnableUpgradeable {
         );
     }
 
-    function _predictL2BeaconProxyFactoryAddress(uint256 chainId) internal view returns (address) {
+    function _predictL2BeaconProxyFactoryAddress(
+        uint256 chainId
+    ) internal view returns (address) {
         return Create2.computeAddress(
             _getL2Salt(OrbitSalts.BEACON_PROXY_FACTORY, chainId),
             beaconProxyFactoryCreationCodeHash,
@@ -648,7 +666,9 @@ contract L1AtomicTokenBridgeCreator is Initializable, OwnableUpgradeable {
         );
     }
 
-    function _predictL2Multicall(uint256 chainId) internal view returns (address) {
+    function _predictL2Multicall(
+        uint256 chainId
+    ) internal view returns (address) {
         return Create2.computeAddress(
             _getL2Salt(OrbitSalts.L2_MULTICALL, chainId),
             keccak256(CreationCodeHelper.getCreationCodeFor(l2MulticallTemplate.code)),
@@ -656,7 +676,9 @@ contract L1AtomicTokenBridgeCreator is Initializable, OwnableUpgradeable {
         );
     }
 
-    function _getFeeToken(address inbox) internal view returns (address) {
+    function _getFeeToken(
+        address inbox
+    ) internal view returns (address) {
         address bridge = address(IInbox(inbox).bridge());
         try IERC20Bridge(bridge).nativeToken() returns (address feeToken) {
             return feeToken;
@@ -679,7 +701,9 @@ contract L1AtomicTokenBridgeCreator is Initializable, OwnableUpgradeable {
      *      This function is an codesize optimized version to only calculate the address for nonce 0.
      * @return computed address
      */
-    function _computeAddressAtNonce0(address origin) internal pure returns (address) {
+    function _computeAddressAtNonce0(
+        address origin
+    ) internal pure returns (address) {
         return address(
             uint160(
                 uint256(
@@ -694,11 +718,10 @@ contract L1AtomicTokenBridgeCreator is Initializable, OwnableUpgradeable {
      *         us to upfront calculate the expected canonical addresses. This proxy should be upgraded to the
      *         intended logic implementation immediately.
      */
-    function _getProxyAddress(bytes memory prefix, uint256 chainId)
-        internal
-        view
-        returns (address)
-    {
+    function _getProxyAddress(
+        bytes memory prefix,
+        uint256 chainId
+    ) internal view returns (address) {
         return Create2.computeAddress(
             _getL2Salt(prefix, chainId),
             keccak256(
@@ -718,7 +741,10 @@ contract L1AtomicTokenBridgeCreator is Initializable, OwnableUpgradeable {
      *         reason we make rollup's inbox address part of the salt. It prevents deploying more than one
      *         token bridge.
      */
-    function _getL1Salt(bytes memory prefix, address inbox) internal pure returns (bytes32) {
+    function _getL1Salt(
+        bytes memory prefix,
+        address inbox
+    ) internal pure returns (bytes32) {
         return keccak256(abi.encodePacked(prefix, inbox));
     }
 
@@ -728,7 +754,10 @@ contract L1AtomicTokenBridgeCreator is Initializable, OwnableUpgradeable {
      *         means `retryableSender`'s alias will be used on L2 side to calculate the salt for deploying
      *         L2 contracts, in addition to chainId (_getL2Salt function in L2AtomicTokenBridgeFactory).
      */
-    function _getL2Salt(bytes memory prefix, uint256 chainId) internal view returns (bytes32) {
+    function _getL2Salt(
+        bytes memory prefix,
+        uint256 chainId
+    ) internal view returns (bytes32) {
         return keccak256(
             abi.encodePacked(
                 prefix, chainId, AddressAliasHelper.applyL1ToL2Alias(address(retryableSender))
@@ -739,10 +768,11 @@ contract L1AtomicTokenBridgeCreator is Initializable, OwnableUpgradeable {
     /**
      * @notice Internal method to deploy TransparentUpgradeableProxy with CREATE2 opcode.
      */
-    function _deployProxyWithSalt(bytes32 salt, address logic, address admin)
-        internal
-        returns (address)
-    {
+    function _deployProxyWithSalt(
+        bytes32 salt,
+        address logic,
+        address admin
+    ) internal returns (address) {
         return address(new TransparentUpgradeableProxy{salt: salt}(logic, admin, bytes("")));
     }
 
@@ -750,7 +780,10 @@ contract L1AtomicTokenBridgeCreator is Initializable, OwnableUpgradeable {
      * @notice Scale amount to the fee token's decimals. Ie. amount of 1e18 will be scaled to 1e6 if fee token has 6 decimals like USDC.
      */
     // slither-disable-next-line divide-before-multiply
-    function _getScaledAmount(address feeToken, uint256 amount) internal view returns (uint256) {
+    function _getScaledAmount(
+        address feeToken,
+        uint256 amount
+    ) internal view returns (uint256) {
         uint8 decimals = ERC20(feeToken).decimals();
         if (decimals == 18) {
             return amount;

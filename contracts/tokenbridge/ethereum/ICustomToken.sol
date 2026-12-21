@@ -51,13 +51,21 @@ interface ICustomToken is ArbitrumEnabledToken {
         uint256 amount
     ) external returns (bool);
 
-    function balanceOf(address account) external view returns (uint256);
+    function balanceOf(
+        address account
+    ) external view returns (uint256);
 }
 
 interface L1MintableToken is ICustomToken {
-    function bridgeMint(address account, uint256 amount) external;
+    function bridgeMint(
+        address account,
+        uint256 amount
+    ) external;
 }
 
 interface L1ReverseToken is L1MintableToken {
-    function bridgeBurn(address account, uint256 amount) external;
+    function bridgeBurn(
+        address account,
+        uint256 amount
+    ) external;
 }

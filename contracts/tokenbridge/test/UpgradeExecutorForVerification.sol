@@ -98,7 +98,9 @@ library Address {
      * constructor.
      * ====
      */
-    function isContract(address account) internal view returns (bool) {
+    function isContract(
+        address account
+    ) internal view returns (bool) {
         // This method relies on extcodesize/address.code.length, which returns 0
         // for contracts in construction, since the code is only stored at the end
         // of the constructor execution.
@@ -122,10 +124,13 @@ library Address {
      * {ReentrancyGuard} or the
      * https://solidity.readthedocs.io/en/v0.5.11/security-considerations.html#use-the-checks-effects-interactions-pattern[checks-effects-interactions pattern].
      */
-    function sendValue(address payable recipient, uint256 amount) internal {
+    function sendValue(
+        address payable recipient,
+        uint256 amount
+    ) internal {
         require(address(this).balance >= amount, "Address: insufficient balance");
 
-        (bool success, ) = recipient.call{value: amount}("");
+        (bool success,) = recipient.call{value: amount}("");
         require(success, "Address: unable to send value, recipient may have reverted");
     }
 
@@ -147,7 +152,10 @@ library Address {
      *
      * _Available since v3.1._
      */
-    function functionCall(address target, bytes memory data) internal returns (bytes memory) {
+    function functionCall(
+        address target,
+        bytes memory data
+    ) internal returns (bytes memory) {
         return functionCall(target, data, "Address: low-level call failed");
     }
 
@@ -181,7 +189,8 @@ library Address {
         bytes memory data,
         uint256 value
     ) internal returns (bytes memory) {
-        return functionCallWithValue(target, data, value, "Address: low-level call with value failed");
+        return
+            functionCallWithValue(target, data, value, "Address: low-level call with value failed");
     }
 
     /**
@@ -209,7 +218,10 @@ library Address {
      *
      * _Available since v3.3._
      */
-    function functionStaticCall(address target, bytes memory data) internal view returns (bytes memory) {
+    function functionStaticCall(
+        address target,
+        bytes memory data
+    ) internal view returns (bytes memory) {
         return functionStaticCall(target, data, "Address: low-level static call failed");
     }
 
@@ -236,7 +248,10 @@ library Address {
      *
      * _Available since v3.4._
      */
-    function functionDelegateCall(address target, bytes memory data) internal returns (bytes memory) {
+    function functionDelegateCall(
+        address target,
+        bytes memory data
+    ) internal returns (bytes memory) {
         return functionDelegateCall(target, data, "Address: low-level delegate call failed");
     }
 
@@ -302,7 +317,9 @@ interface IAccessControlUpgradeable {
      *
      * _Available since v3.1._
      */
-    event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole);
+    event RoleAdminChanged(
+        bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole
+    );
 
     /**
      * @dev Emitted when `account` is granted `role`.
@@ -324,7 +341,10 @@ interface IAccessControlUpgradeable {
     /**
      * @dev Returns `true` if `account` has been granted `role`.
      */
-    function hasRole(bytes32 role, address account) external view returns (bool);
+    function hasRole(
+        bytes32 role,
+        address account
+    ) external view returns (bool);
 
     /**
      * @dev Returns the admin role that controls `role`. See {grantRole} and
@@ -332,7 +352,9 @@ interface IAccessControlUpgradeable {
      *
      * To change a role's admin, use {AccessControl-_setRoleAdmin}.
      */
-    function getRoleAdmin(bytes32 role) external view returns (bytes32);
+    function getRoleAdmin(
+        bytes32 role
+    ) external view returns (bytes32);
 
     /**
      * @dev Grants `role` to `account`.
@@ -344,7 +366,10 @@ interface IAccessControlUpgradeable {
      *
      * - the caller must have ``role``'s admin role.
      */
-    function grantRole(bytes32 role, address account) external;
+    function grantRole(
+        bytes32 role,
+        address account
+    ) external;
 
     /**
      * @dev Revokes `role` from `account`.
@@ -355,7 +380,10 @@ interface IAccessControlUpgradeable {
      *
      * - the caller must have ``role``'s admin role.
      */
-    function revokeRole(bytes32 role, address account) external;
+    function revokeRole(
+        bytes32 role,
+        address account
+    ) external;
 
     /**
      * @dev Revokes `role` from the calling account.
@@ -371,7 +399,10 @@ interface IAccessControlUpgradeable {
      *
      * - the caller must be `account`.
      */
-    function renounceRole(bytes32 role, address account) external;
+    function renounceRole(
+        bytes32 role,
+        address account
+    ) external;
 }
 
 // node_modules/@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol
@@ -408,7 +439,9 @@ library AddressUpgradeable {
      * constructor.
      * ====
      */
-    function isContract(address account) internal view returns (bool) {
+    function isContract(
+        address account
+    ) internal view returns (bool) {
         // This method relies on extcodesize/address.code.length, which returns 0
         // for contracts in construction, since the code is only stored at the end
         // of the constructor execution.
@@ -432,10 +465,13 @@ library AddressUpgradeable {
      * {ReentrancyGuard} or the
      * https://solidity.readthedocs.io/en/v0.5.11/security-considerations.html#use-the-checks-effects-interactions-pattern[checks-effects-interactions pattern].
      */
-    function sendValue(address payable recipient, uint256 amount) internal {
+    function sendValue(
+        address payable recipient,
+        uint256 amount
+    ) internal {
         require(address(this).balance >= amount, "Address: insufficient balance");
 
-        (bool success, ) = recipient.call{value: amount}("");
+        (bool success,) = recipient.call{value: amount}("");
         require(success, "Address: unable to send value, recipient may have reverted");
     }
 
@@ -457,7 +493,10 @@ library AddressUpgradeable {
      *
      * _Available since v3.1._
      */
-    function functionCall(address target, bytes memory data) internal returns (bytes memory) {
+    function functionCall(
+        address target,
+        bytes memory data
+    ) internal returns (bytes memory) {
         return functionCall(target, data, "Address: low-level call failed");
     }
 
@@ -491,7 +530,8 @@ library AddressUpgradeable {
         bytes memory data,
         uint256 value
     ) internal returns (bytes memory) {
-        return functionCallWithValue(target, data, value, "Address: low-level call with value failed");
+        return
+            functionCallWithValue(target, data, value, "Address: low-level call with value failed");
     }
 
     /**
@@ -519,7 +559,10 @@ library AddressUpgradeable {
      *
      * _Available since v3.3._
      */
-    function functionStaticCall(address target, bytes memory data) internal view returns (bytes memory) {
+    function functionStaticCall(
+        address target,
+        bytes memory data
+    ) internal view returns (bytes memory) {
         return functionStaticCall(target, data, "Address: low-level static call failed");
     }
 
@@ -583,7 +626,9 @@ library StringsUpgradeable {
     /**
      * @dev Converts a `uint256` to its ASCII `string` decimal representation.
      */
-    function toString(uint256 value) internal pure returns (string memory) {
+    function toString(
+        uint256 value
+    ) internal pure returns (string memory) {
         // Inspired by OraclizeAPI's implementation - MIT licence
         // https://github.com/oraclize/ethereum-api/blob/b42146b063c7d6ee1358846c198246239e9360e8/oraclizeAPI_0.4.25.sol
 
@@ -608,7 +653,9 @@ library StringsUpgradeable {
     /**
      * @dev Converts a `uint256` to its ASCII `string` hexadecimal representation.
      */
-    function toHexString(uint256 value) internal pure returns (string memory) {
+    function toHexString(
+        uint256 value
+    ) internal pure returns (string memory) {
         if (value == 0) {
             return "0x00";
         }
@@ -624,7 +671,10 @@ library StringsUpgradeable {
     /**
      * @dev Converts a `uint256` to its ASCII `string` hexadecimal representation with fixed length.
      */
-    function toHexString(uint256 value, uint256 length) internal pure returns (string memory) {
+    function toHexString(
+        uint256 value,
+        uint256 length
+    ) internal pure returns (string memory) {
         bytes memory buffer = new bytes(2 * length + 2);
         buffer[0] = "0";
         buffer[1] = "x";
@@ -639,7 +689,9 @@ library StringsUpgradeable {
     /**
      * @dev Converts an `address` with fixed length of 20 bytes to its not checksummed ASCII `string` hexadecimal representation.
      */
-    function toHexString(address addr) internal pure returns (string memory) {
+    function toHexString(
+        address addr
+    ) internal pure returns (string memory) {
         return toHexString(uint256(uint160(addr)), _ADDRESS_LENGTH);
     }
 }
@@ -666,15 +718,26 @@ interface IERC165Upgradeable {
      *
      * This function call must use less than 30 000 gas.
      */
-    function supportsInterface(bytes4 interfaceId) external view returns (bool);
+    function supportsInterface(
+        bytes4 interfaceId
+    ) external view returns (bool);
 }
 
 // src/IUpgradeExecutor.sol
 
 interface IUpgradeExecutor {
-    function initialize(address admin, address[] memory executors) external;
-    function execute(address upgrade, bytes memory upgradeCallData) external payable;
-    function executeCall(address target, bytes memory targetCallData) external payable;
+    function initialize(
+        address admin,
+        address[] memory executors
+    ) external;
+    function execute(
+        address upgrade,
+        bytes memory upgradeCallData
+    ) external payable;
+    function executeCall(
+        address target,
+        bytes memory targetCallData
+    ) external payable;
 }
 
 // node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol
@@ -754,7 +817,8 @@ abstract contract Initializable {
     modifier initializer() {
         bool isTopLevelCall = !_initializing;
         require(
-            (isTopLevelCall && _initialized < 1) || (!AddressUpgradeable.isContract(address(this)) && _initialized == 1),
+            (isTopLevelCall && _initialized < 1)
+                || (!AddressUpgradeable.isContract(address(this)) && _initialized == 1),
             "Initializable: contract is already initialized"
         );
         _initialized = 1;
@@ -780,8 +844,13 @@ abstract contract Initializable {
      * Note that versions can jump in increments greater than 1; this implies that if multiple reinitializers coexist in
      * a contract, executing them in the right order is up to the developer or operator.
      */
-    modifier reinitializer(uint8 version) {
-        require(!_initializing && _initialized < version, "Initializable: contract is already initialized");
+    modifier reinitializer(
+        uint8 version
+    ) {
+        require(
+            !_initializing && _initialized < version,
+            "Initializable: contract is already initialized"
+        );
         _initialized = version;
         _initializing = true;
         _;
@@ -828,11 +897,10 @@ abstract contract Initializable {
  * This contract is only required for intermediate, library-like contracts.
  */
 abstract contract ContextUpgradeable is Initializable {
-    function __Context_init() internal onlyInitializing {
-    }
+    function __Context_init() internal onlyInitializing {}
 
-    function __Context_init_unchained() internal onlyInitializing {
-    }
+    function __Context_init_unchained() internal onlyInitializing {}
+
     function _msgSender() internal view virtual returns (address) {
         return msg.sender;
     }
@@ -868,15 +936,16 @@ abstract contract ContextUpgradeable is Initializable {
  * Alternatively, {ERC165Storage} provides an easier to use but more expensive implementation.
  */
 abstract contract ERC165Upgradeable is Initializable, IERC165Upgradeable {
-    function __ERC165_init() internal onlyInitializing {
-    }
+    function __ERC165_init() internal onlyInitializing {}
 
-    function __ERC165_init_unchained() internal onlyInitializing {
-    }
+    function __ERC165_init_unchained() internal onlyInitializing {}
+
     /**
      * @dev See {IERC165-supportsInterface}.
      */
-    function supportsInterface(bytes4 interfaceId) public view virtual override returns (bool) {
+    function supportsInterface(
+        bytes4 interfaceId
+    ) public view virtual override returns (bool) {
         return interfaceId == type(IERC165Upgradeable).interfaceId;
     }
 
@@ -930,12 +999,16 @@ abstract contract ERC165Upgradeable is Initializable, IERC165Upgradeable {
  * grant and revoke this role. Extra precautions should be taken to secure
  * accounts that have been granted it.
  */
-abstract contract AccessControlUpgradeable is Initializable, ContextUpgradeable, IAccessControlUpgradeable, ERC165Upgradeable {
-    function __AccessControl_init() internal onlyInitializing {
-    }
+abstract contract AccessControlUpgradeable is
+    Initializable,
+    ContextUpgradeable,
+    IAccessControlUpgradeable,
+    ERC165Upgradeable
+{
+    function __AccessControl_init() internal onlyInitializing {}
 
-    function __AccessControl_init_unchained() internal onlyInitializing {
-    }
+    function __AccessControl_init_unchained() internal onlyInitializing {}
+
     struct RoleData {
         mapping(address => bool) members;
         bytes32 adminRole;
@@ -955,7 +1028,9 @@ abstract contract AccessControlUpgradeable is Initializable, ContextUpgradeable,
      *
      * _Available since v4.1._
      */
-    modifier onlyRole(bytes32 role) {
+    modifier onlyRole(
+        bytes32 role
+    ) {
         _checkRole(role);
         _;
     }
@@ -963,14 +1038,20 @@ abstract contract AccessControlUpgradeable is Initializable, ContextUpgradeable,
     /**
      * @dev See {IERC165-supportsInterface}.
      */
-    function supportsInterface(bytes4 interfaceId) public view virtual override returns (bool) {
-        return interfaceId == type(IAccessControlUpgradeable).interfaceId || super.supportsInterface(interfaceId);
+    function supportsInterface(
+        bytes4 interfaceId
+    ) public view virtual override returns (bool) {
+        return interfaceId == type(IAccessControlUpgradeable).interfaceId
+            || super.supportsInterface(interfaceId);
     }
 
     /**
      * @dev Returns `true` if `account` has been granted `role`.
      */
-    function hasRole(bytes32 role, address account) public view virtual override returns (bool) {
+    function hasRole(
+        bytes32 role,
+        address account
+    ) public view virtual override returns (bool) {
         return _roles[role].members[account];
     }
 
@@ -982,7 +1063,9 @@ abstract contract AccessControlUpgradeable is Initializable, ContextUpgradeable,
      *
      * _Available since v4.6._
      */
-    function _checkRole(bytes32 role) internal view virtual {
+    function _checkRole(
+        bytes32 role
+    ) internal view virtual {
         _checkRole(role, _msgSender());
     }
 
@@ -993,7 +1076,10 @@ abstract contract AccessControlUpgradeable is Initializable, ContextUpgradeable,
      *
      *  /^AccessControl: account (0x[0-9a-f]{40}) is missing role (0x[0-9a-f]{64})$/
      */
-    function _checkRole(bytes32 role, address account) internal view virtual {
+    function _checkRole(
+        bytes32 role,
+        address account
+    ) internal view virtual {
         if (!hasRole(role, account)) {
             revert(
                 string(
@@ -1014,7 +1100,9 @@ abstract contract AccessControlUpgradeable is Initializable, ContextUpgradeable,
      *
      * To change a role's admin, use {_setRoleAdmin}.
      */
-    function getRoleAdmin(bytes32 role) public view virtual override returns (bytes32) {
+    function getRoleAdmin(
+        bytes32 role
+    ) public view virtual override returns (bytes32) {
         return _roles[role].adminRole;
     }
 
@@ -1030,7 +1118,10 @@ abstract contract AccessControlUpgradeable is Initializable, ContextUpgradeable,
      *
      * May emit a {RoleGranted} event.
      */
-    function grantRole(bytes32 role, address account) public virtual override onlyRole(getRoleAdmin(role)) {
+    function grantRole(
+        bytes32 role,
+        address account
+    ) public virtual override onlyRole(getRoleAdmin(role)) {
         _grantRole(role, account);
     }
 
@@ -1045,7 +1136,10 @@ abstract contract AccessControlUpgradeable is Initializable, ContextUpgradeable,
      *
      * May emit a {RoleRevoked} event.
      */
-    function revokeRole(bytes32 role, address account) public virtual override onlyRole(getRoleAdmin(role)) {
+    function revokeRole(
+        bytes32 role,
+        address account
+    ) public virtual override onlyRole(getRoleAdmin(role)) {
         _revokeRole(role, account);
     }
 
@@ -1065,7 +1159,10 @@ abstract contract AccessControlUpgradeable is Initializable, ContextUpgradeable,
      *
      * May emit a {RoleRevoked} event.
      */
-    function renounceRole(bytes32 role, address account) public virtual override {
+    function renounceRole(
+        bytes32 role,
+        address account
+    ) public virtual override {
         require(account == _msgSender(), "AccessControl: can only renounce roles for self");
 
         _revokeRole(role, account);
@@ -1091,7 +1188,10 @@ abstract contract AccessControlUpgradeable is Initializable, ContextUpgradeable,
      *
      * NOTE: This function is deprecated in favor of {_grantRole}.
      */
-    function _setupRole(bytes32 role, address account) internal virtual {
+    function _setupRole(
+        bytes32 role,
+        address account
+    ) internal virtual {
         _grantRole(role, account);
     }
 
@@ -1100,7 +1200,10 @@ abstract contract AccessControlUpgradeable is Initializable, ContextUpgradeable,
      *
      * Emits a {RoleAdminChanged} event.
      */
-    function _setRoleAdmin(bytes32 role, bytes32 adminRole) internal virtual {
+    function _setRoleAdmin(
+        bytes32 role,
+        bytes32 adminRole
+    ) internal virtual {
         bytes32 previousAdminRole = getRoleAdmin(role);
         _roles[role].adminRole = adminRole;
         emit RoleAdminChanged(role, previousAdminRole, adminRole);
@@ -1113,7 +1216,10 @@ abstract contract AccessControlUpgradeable is Initializable, ContextUpgradeable,
      *
      * May emit a {RoleGranted} event.
      */
-    function _grantRole(bytes32 role, address account) internal virtual {
+    function _grantRole(
+        bytes32 role,
+        address account
+    ) internal virtual {
         if (!hasRole(role, account)) {
             _roles[role].members[account] = true;
             emit RoleGranted(role, account, _msgSender());
@@ -1127,7 +1233,10 @@ abstract contract AccessControlUpgradeable is Initializable, ContextUpgradeable,
      *
      * May emit a {RoleRevoked} event.
      */
-    function _revokeRole(bytes32 role, address account) internal virtual {
+    function _revokeRole(
+        bytes32 role,
+        address account
+    ) internal virtual {
         if (hasRole(role, account)) {
             _roles[role].members[account] = false;
             emit RoleRevoked(role, account, _msgSender());
@@ -1173,7 +1282,10 @@ contract UpgradeExecutor is
     /// @notice Initialise the upgrade executor
     /// @param admin The admin who can update other roles, and itself - ADMIN_ROLE
     /// @param executors Can call the execute function - EXECUTOR_ROLE
-    function initialize(address admin, address[] memory executors) public initializer {
+    function initialize(
+        address admin,
+        address[] memory executors
+    ) public initializer {
         require(admin != address(0), "UpgradeExecutor: zero admin");
 
         __AccessControl_init();
@@ -1191,32 +1303,30 @@ contract UpgradeExecutor is
     /// @dev    Only executor can call this. Since we're using a delegatecall here the Upgrade contract
     ///         will have access to the state of this contract - including the roles. Only upgrade contracts
     ///         that do not touch local state should be used.
-    function execute(address upgrade, bytes memory upgradeCallData)
-        public
-        payable
-        onlyRole(EXECUTOR_ROLE)
-        nonReentrant
-    {
+    function execute(
+        address upgrade,
+        bytes memory upgradeCallData
+    ) public payable onlyRole(EXECUTOR_ROLE) nonReentrant {
         // OZ Address library check if the address is a contract and bubble up inner revert reason
-        address(upgrade).functionDelegateCall(
-            upgradeCallData, "UpgradeExecutor: inner delegate call failed without reason"
-        );
+        address(upgrade)
+            .functionDelegateCall(
+                upgradeCallData, "UpgradeExecutor: inner delegate call failed without reason"
+            );
 
         emit UpgradeExecuted(upgrade, msg.value, upgradeCallData);
     }
 
     /// @notice Execute an upgrade by directly calling target contract
     /// @dev    Only executor can call this.
-    function executeCall(address target, bytes memory targetCallData)
-        public
-        payable
-        onlyRole(EXECUTOR_ROLE)
-        nonReentrant
-    {
+    function executeCall(
+        address target,
+        bytes memory targetCallData
+    ) public payable onlyRole(EXECUTOR_ROLE) nonReentrant {
         // OZ Address library check if the address is a contract and bubble up inner revert reason
-        address(target).functionCallWithValue(
-            targetCallData, msg.value, "UpgradeExecutor: inner call failed without reason"
-        );
+        address(target)
+            .functionCallWithValue(
+                targetCallData, msg.value, "UpgradeExecutor: inner call failed without reason"
+            );
 
         emit TargetCallExecuted(target, msg.value, targetCallData);
     }

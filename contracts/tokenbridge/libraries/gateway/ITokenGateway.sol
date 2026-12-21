@@ -64,7 +64,9 @@ interface ITokenGateway {
      * @param l1ERC20 address of L1 token
      * @return L2 address of a bridged ERC20 token
      */
-    function calculateL2TokenAddress(address l1ERC20) external view returns (address);
+    function calculateL2TokenAddress(
+        address l1ERC20
+    ) external view returns (address);
 
     function getOutboundCalldata(
         address _token,

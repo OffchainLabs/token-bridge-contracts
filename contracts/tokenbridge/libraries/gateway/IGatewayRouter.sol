@@ -30,14 +30,13 @@ interface IGatewayRouter is ITokenGateway {
     function defaultGateway() external view returns (address gateway);
 
     event TransferRouted(
-        address indexed token,
-        address indexed _userFrom,
-        address indexed _userTo,
-        address gateway
+        address indexed token, address indexed _userFrom, address indexed _userTo, address gateway
     );
 
     event GatewaySet(address indexed l1Token, address indexed gateway);
     event DefaultGatewayUpdated(address newDefaultGateway);
 
-    function getGateway(address _token) external view returns (address gateway);
+    function getGateway(
+        address _token
+    ) external view returns (address gateway);
 }

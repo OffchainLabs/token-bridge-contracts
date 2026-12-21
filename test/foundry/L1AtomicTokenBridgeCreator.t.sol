@@ -953,7 +953,9 @@ contract L1AtomicTokenBridgeCreatorTest is Test {
         bridge.setDelayedInbox(address(inbox), true);
     }
 
-    function _createERC20Rollup(uint8 decimals)
+    function _createERC20Rollup(
+        uint8 decimals
+    )
         internal
         returns (
             RollupProxy rollup,
@@ -990,9 +992,11 @@ contract L1AtomicTokenBridgeCreatorTest is Test {
         bridge.setDelayedInbox(address(inbox), true);
     }
 
-    function _createTokenBridge(RollupProxy rollup, Inbox inbox, UpgradeExecutor upgExecutor)
-        internal
-    {
+    function _createTokenBridge(
+        RollupProxy rollup,
+        Inbox inbox,
+        UpgradeExecutor upgExecutor
+    ) internal {
         // mock owner() => upgExecutor
         vm.mockCall(
             address(rollup), abi.encodeWithSignature("owner()"), abi.encode(address(upgExecutor))
@@ -1077,7 +1081,9 @@ contract L1AtomicTokenBridgeCreatorTest is Test {
 contract USDC_Mock is ERC20PresetMinterPauser {
     uint8 private _decimals;
 
-    constructor(uint8 __decimals) ERC20PresetMinterPauser("USDC", "USDC") {
+    constructor(
+        uint8 __decimals
+    ) ERC20PresetMinterPauser("USDC", "USDC") {
         _decimals = __decimals;
     }
 

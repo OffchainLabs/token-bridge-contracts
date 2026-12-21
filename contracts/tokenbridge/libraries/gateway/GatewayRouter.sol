@@ -77,21 +77,13 @@ abstract contract GatewayRouter is TokenGateway, IGatewayRouter {
         // this function is kept instead of delegating to outboundTransferCustomRefund to allow
         // compatibility with older gateways that did not implement outboundTransferCustomRefund
         address gateway = getGateway(_token);
-        bytes memory gatewayData = GatewayMessageHandler.encodeFromRouterToGateway(
-            msg.sender,
-            _data
-        );
+        bytes memory gatewayData =
+            GatewayMessageHandler.encodeFromRouterToGateway(msg.sender, _data);
 
         emit TransferRouted(_token, msg.sender, _to, gateway);
-        return
-            ITokenGateway(gateway).outboundTransfer{ value: msg.value }(
-                _token,
-                _to,
-                _amount,
-                _maxGas,
-                _gasPriceBid,
-                gatewayData
-            );
+        return ITokenGateway(gateway).outboundTransfer{value: msg.value}(
+            _token, _to, _amount, _maxGas, _gasPriceBid, gatewayData
+        );
     }
 
     function getOutboundCalldata(
@@ -105,7 +97,9 @@ abstract contract GatewayRouter is TokenGateway, IGatewayRouter {
         return TokenGateway(gateway).getOutboundCalldata(_token, _from, _to, _amount, _data);
     }
 
-    function getGateway(address _token) public view virtual override returns (address gateway) {
+    function getGateway(
+        address _token
+    ) public view virtual override returns (address gateway) {
         gateway = l1TokenToGateway[_token];
 
         if (gateway == ZERO_ADDR) {
@@ -121,13 +115,9 @@ abstract contract GatewayRouter is TokenGateway, IGatewayRouter {
         return gateway;
     }
 
-    function calculateL2TokenAddress(address l1ERC20)
-        public
-        view
-        virtual
-        override(TokenGateway, ITokenGateway)
-        returns (address)
-    {
+    function calculateL2TokenAddress(
+        address l1ERC20
+    ) public view virtual override(TokenGateway, ITokenGateway) returns (address) {
         address gateway = getGateway(l1ERC20);
         if (gateway == ZERO_ADDR) {
             return ZERO_ADDR;

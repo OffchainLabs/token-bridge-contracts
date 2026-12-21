@@ -30,12 +30,18 @@ interface IArbToken {
     /**
      * @notice should increase token supply by amount, and should (probably) only be callable by the L1 bridge.
      */
-    function bridgeMint(address account, uint256 amount) external;
+    function bridgeMint(
+        address account,
+        uint256 amount
+    ) external;
 
     /**
      * @notice should decrease token supply by amount, and should (probably) only be callable by the L1 bridge.
      */
-    function bridgeBurn(address account, uint256 amount) external;
+    function bridgeBurn(
+        address account,
+        uint256 amount
+    ) external;
 
     /**
      * @return address of layer 1 token

@@ -4,7 +4,11 @@ pragma solidity ^0.8.0;
 import {MasterVaultCoreTest} from "./MasterVaultCore.t.sol";
 
 contract MasterVaultFirstDepositTest is MasterVaultCoreTest {
-    function testCannotRugFirstDepositWithDonationAttack(uint128 attackerDepositAmount, uint128 attackerDonationAmount, uint128 userDepositAmount) public {
+    function testCannotRugFirstDepositWithDonationAttack(
+        uint128 attackerDepositAmount,
+        uint128 attackerDonationAmount,
+        uint128 userDepositAmount
+    ) public {
         uint256 snapshot = vm.snapshot();
         uint256 sharesRecvBefore = _depositAs(userDepositAmount);
         vm.revertTo(snapshot);
@@ -20,6 +24,8 @@ contract MasterVaultFirstDepositTest is MasterVaultCoreTest {
         uint256 sharesRecvAfter = _depositAs(userDepositAmount);
 
         // make sure user does not lose
-        assertGe(sharesRecvAfter, sharesRecvBefore, "user received fewer shares after attacker donation");
+        assertGe(
+            sharesRecvAfter, sharesRecvBefore, "user received fewer shares after attacker donation"
+        );
     }
 }

@@ -30,16 +30,17 @@ contract L2USDCGatewayTest is L2ArbitrumGatewayTest {
         l2USDC = _deployUsdcProxy(bridgedUsdcLogic);
 
         vm.startPrank(usdcOwner);
-        IFiatToken(l2USDC).initialize(
-            "USDC token",
-            "USDC.e",
-            "USD",
-            uint8(6),
-            masterMinter,
-            makeAddr("newPauser"),
-            makeAddr("newBlacklister"),
-            usdcOwner
-        );
+        IFiatToken(l2USDC)
+            .initialize(
+                "USDC token",
+                "USDC.e",
+                "USD",
+                uint8(6),
+                masterMinter,
+                makeAddr("newPauser"),
+                makeAddr("newBlacklister"),
+                usdcOwner
+            );
         IFiatToken(l2USDC).initializeV2("USDC");
         IFiatToken(l2USDC).initializeV2_1(makeAddr("lostAndFound"));
         IFiatToken(l2USDC).initializeV2_2(new address[](0), "USDC.e");
@@ -422,7 +423,9 @@ contract L2USDCGatewayTest is L2ArbitrumGatewayTest {
         return bridgedUsdcToken;
     }
 
-    function _deployUsdcProxy(address logic) public returns (address) {
+    function _deployUsdcProxy(
+        address logic
+    ) public returns (address) {
         address proxyAddress = _deployBytecodeWithConstructorFromJSON(
             "/node_modules/@offchainlabs/stablecoin-evm/artifacts/hardhat/contracts/v1/FiatTokenProxy.sol/FiatTokenProxy.json",
             abi.encode(logic)
@@ -432,7 +435,9 @@ contract L2USDCGatewayTest is L2ArbitrumGatewayTest {
         return proxyAddress;
     }
 
-    function _deployBytecode(bytes memory bytecode) public returns (address) {
+    function _deployBytecode(
+        bytes memory bytecode
+    ) public returns (address) {
         address addr;
         assembly {
             addr := create(0, add(bytecode, 0x20), mload(bytecode))
@@ -441,28 +446,32 @@ contract L2USDCGatewayTest is L2ArbitrumGatewayTest {
         return addr;
     }
 
-    function _deployBytecodeWithConstructor(bytes memory bytecode, bytes memory abiencodedargs)
-        internal
-        returns (address)
-    {
+    function _deployBytecodeWithConstructor(
+        bytes memory bytecode,
+        bytes memory abiencodedargs
+    ) internal returns (address) {
         bytes memory bytecodeWithConstructor = bytes.concat(bytecode, abiencodedargs);
         return _deployBytecode(bytecodeWithConstructor);
     }
 
-    function _deployBytecodeFromJSON(bytes memory path) public returns (address) {
+    function _deployBytecodeFromJSON(
+        bytes memory path
+    ) public returns (address) {
         bytes memory bytecode = _getBytecode(path);
         return _deployBytecode(bytecode);
     }
 
-    function _deployBytecodeWithConstructorFromJSON(bytes memory path, bytes memory abiencodedargs)
-        internal
-        returns (address)
-    {
+    function _deployBytecodeWithConstructorFromJSON(
+        bytes memory path,
+        bytes memory abiencodedargs
+    ) internal returns (address) {
         bytes memory bytecode = _getBytecode(path);
         return _deployBytecodeWithConstructor(bytecode, abiencodedargs);
     }
 
-    function _getBytecode(bytes memory path) public returns (bytes memory) {
+    function _getBytecode(
+        bytes memory path
+    ) public returns (bytes memory) {
         string memory readerBytecodeFilePath = string(abi.encodePacked(vm.projectRoot(), path));
         string memory json = vm.readFile(readerBytecodeFilePath);
         try vm.parseJsonBytes(json, ".bytecode.object") returns (bytes memory bytecode) {

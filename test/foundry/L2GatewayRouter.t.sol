@@ -32,9 +32,8 @@ contract L2GatewayRouterTest is GatewayRouterTest {
         l2Router = L2GatewayRouter(address(router));
         l2Router.initialize(counterpartGateway, defaultGateway);
 
-        L2ERC20Gateway(defaultGateway).initialize(
-            counterpartGateway, address(l2Router), beaconProxyFactory
-        );
+        L2ERC20Gateway(defaultGateway)
+            .initialize(counterpartGateway, address(l2Router), beaconProxyFactory);
     }
 
     /* solhint-disable func-name-mixedcase */
@@ -55,12 +54,13 @@ contract L2GatewayRouterTest is GatewayRouterTest {
         bytes32 salt = keccak256(abi.encode(l1Token));
         vm.startPrank(defaultGateway);
         address l2Token = BeaconProxyFactory(beaconProxyFactory).createProxy(salt);
-        StandardArbERC20(l2Token).bridgeInit(
-            l1Token,
-            abi.encode(
-                abi.encode(bytes("Name")), abi.encode(bytes("Symbol")), abi.encode(uint256(18))
-            )
-        );
+        StandardArbERC20(l2Token)
+            .bridgeInit(
+                l1Token,
+                abi.encode(
+                    abi.encode(bytes("Name")), abi.encode(bytes("Symbol")), abi.encode(uint256(18))
+                )
+            );
         vm.stopPrank();
 
         // mint token to user

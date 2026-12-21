@@ -3,16 +3,12 @@ pragma solidity ^0.8.0;
 
 import {Test} from "forge-std/Test.sol";
 import {MasterVault} from "contracts/tokenbridge/libraries/vault/MasterVault.sol";
-import {
-    MasterVaultFactory
-} from "contracts/tokenbridge/libraries/vault/MasterVaultFactory.sol";
+import {MasterVaultFactory} from "contracts/tokenbridge/libraries/vault/MasterVaultFactory.sol";
 import {FuzzSubVault} from "contracts/tokenbridge/test/FuzzSubVault.sol";
 import {TestERC20} from "contracts/tokenbridge/test/TestERC20.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {IERC4626} from "@openzeppelin/contracts/interfaces/IERC4626.sol";
-import {
-    IGatewayRouter
-} from "contracts/tokenbridge/libraries/gateway/IGatewayRouter.sol";
+import {IGatewayRouter} from "contracts/tokenbridge/libraries/gateway/IGatewayRouter.sol";
 import {
     TransparentUpgradeableProxy
 } from "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol";
@@ -22,11 +18,15 @@ import {console2} from "forge-std/console2.sol";
 contract MockGatewayRouterInvariant {
     address public gateway;
 
-    constructor(address _gateway) {
+    constructor(
+        address _gateway
+    ) {
         gateway = _gateway;
     }
 
-    function getGateway(address) external view returns (address) {
+    function getGateway(
+        address
+    ) external view returns (address) {
         return gateway;
     }
 }
@@ -44,7 +44,6 @@ abstract contract BaseMasterVaultInvariant is Test {
     address public proxyAdmin = address(0xAA);
 
     uint256 public random;
-
 
     function setUp() public virtual {
         // Deploy factory behind a TransparentUpgradeableProxy
@@ -90,7 +89,9 @@ abstract contract BaseMasterVaultInvariant is Test {
         subVault.setPreviewRedeemErrorWad(0);
     }
 
-    function _revert(bytes memory reason) internal pure {
+    function _revert(
+        bytes memory reason
+    ) internal pure {
         assembly { revert(add(reason, 32), mload(reason)) }
     }
 
@@ -115,7 +116,9 @@ abstract contract BaseMasterVaultInvariant is Test {
         return true;
     }
 
-    function _errorSelector(bytes memory reason) internal pure returns (bytes4 sel) {
+    function _errorSelector(
+        bytes memory reason
+    ) internal pure returns (bytes4 sel) {
         if (reason.length >= 4) {
             assembly { sel := mload(add(reason, 32)) }
         }
@@ -163,7 +166,9 @@ abstract contract BaseMasterVaultInvariant is Test {
         assertEq(shareBalanceAfter, 0, "should have redeemed all shares after iterations");
     }
 
-    function _mintAndDeposit(uint256 amount) internal returns (uint256) {
+    function _mintAndDeposit(
+        uint256 amount
+    ) internal returns (uint256) {
         vm.startPrank(user);
         token.mintAmount(amount);
         token.approve(address(vault), amount);
@@ -191,19 +196,17 @@ abstract contract BaseMasterVaultInvariant is Test {
         vm.stopPrank();
     }
 
-    function _sliceMemoryBytes(bytes memory x, uint256 start)
-        internal
-        view
-        returns (bytes memory result)
-    {
+    function _sliceMemoryBytes(
+        bytes memory x,
+        uint256 start
+    ) internal view returns (bytes memory result) {
         return this.sliceCalldataBytes(x, start);
     }
 
-    function sliceCalldataBytes(bytes calldata x, uint256 start)
-        external
-        pure
-        returns (bytes memory)
-    {
+    function sliceCalldataBytes(
+        bytes calldata x,
+        uint256 start
+    ) external pure returns (bytes memory) {
         return x[start:];
     }
 
@@ -412,9 +415,7 @@ contract MasterVaultNoManipulationInvariant is BaseMasterVaultInvariant {
     /// @notice When no rounding errors injected, assets cover principal.
     /// @dev    Under normal operation, the vault should never become insolvent.
     function invariant_solvency() public {
-        assertGe(
-            vault.totalAssets(), vault.totalSupply(), "insolvent without manipulation"
-        );
+        assertGe(vault.totalAssets(), vault.totalSupply(), "insolvent without manipulation");
     }
 
     /// @notice Performance fees must never exceed reported profit.

@@ -18,7 +18,7 @@
 
 pragma solidity ^0.8.0;
 
-import { ArbitrumEnabledToken } from "../ICustomToken.sol";
+import {ArbitrumEnabledToken} from "../ICustomToken.sol";
 import "./L1ArbitrumExtendedGateway.sol";
 import "../../arbitrum/gateway/L2CustomGateway.sol";
 import "../../libraries/gateway/ICustomGateway.sol";
@@ -69,16 +69,9 @@ contract L1CustomGateway is L1ArbitrumExtendedGateway, ICustomGateway {
         uint256 _gasPriceBid,
         bytes calldata _data
     ) public payable override nonReentrant returns (bytes memory res) {
-        return
-            super.outboundTransferCustomRefund(
-                _l1Token,
-                _refundTo,
-                _to,
-                _amount,
-                _maxGas,
-                _gasPriceBid,
-                _data
-            );
+        return super.outboundTransferCustomRefund(
+            _l1Token, _refundTo, _to, _amount, _maxGas, _gasPriceBid, _data
+        );
     }
 
     function finalizeInboundTransfer(
@@ -113,12 +106,9 @@ contract L1CustomGateway is L1ArbitrumExtendedGateway, ICustomGateway {
      * @param l1ERC20 address of L1 token
      * @return L2 address of a bridged ERC20 token
      */
-    function calculateL2TokenAddress(address l1ERC20)
-        public
-        view
-        override(ITokenGateway, TokenGateway)
-        returns (address)
-    {
+    function calculateL2TokenAddress(
+        address l1ERC20
+    ) public view override(ITokenGateway, TokenGateway) returns (address) {
         return l1ToL2Token[l1ERC20];
     }
 
@@ -155,15 +145,9 @@ contract L1CustomGateway is L1ArbitrumExtendedGateway, ICustomGateway {
         uint256 _maxSubmissionCost,
         address _creditBackAddress
     ) public payable virtual returns (uint256) {
-        return
-            _registerTokenToL2(
-                _l2Address,
-                _maxGas,
-                _gasPriceBid,
-                _maxSubmissionCost,
-                _creditBackAddress,
-                msg.value
-            );
+        return _registerTokenToL2(
+            _l2Address, _maxGas, _gasPriceBid, _maxSubmissionCost, _creditBackAddress, msg.value
+        );
     }
 
     function _registerTokenToL2(
@@ -197,26 +181,25 @@ contract L1CustomGateway is L1ArbitrumExtendedGateway, ICustomGateway {
         emit TokenSet(l1Addresses[0], l2Addresses[0]);
 
         bytes memory _data = abi.encodeWithSelector(
-            L2CustomGateway.registerTokenFromL1.selector,
-            l1Addresses,
-            l2Addresses
+            L2CustomGateway.registerTokenFromL1.selector, l1Addresses, l2Addresses
         );
 
-        return
-            sendTxToL2(
-                inbox,
-                counterpartGateway,
-                _creditBackAddress,
-                _feeAmount,
-                0,
-                _maxSubmissionCost,
-                _maxGas,
-                _gasPriceBid,
-                _data
-            );
+        return sendTxToL2(
+            inbox,
+            counterpartGateway,
+            _creditBackAddress,
+            _feeAmount,
+            0,
+            _maxSubmissionCost,
+            _maxGas,
+            _gasPriceBid,
+            _data
+        );
     }
 
-    function setOwner(address newOwner) external onlyOwner {
+    function setOwner(
+        address newOwner
+    ) external onlyOwner {
         require(newOwner != address(0), "INVALID_OWNER");
         owner = newOwner;
     }
@@ -238,15 +221,9 @@ contract L1CustomGateway is L1ArbitrumExtendedGateway, ICustomGateway {
         uint256 _gasPriceBid,
         uint256 _maxSubmissionCost
     ) external payable virtual onlyOwner returns (uint256) {
-        return
-            _forceRegisterTokenToL2(
-                _l1Addresses,
-                _l2Addresses,
-                _maxGas,
-                _gasPriceBid,
-                _maxSubmissionCost,
-                msg.value
-            );
+        return _forceRegisterTokenToL2(
+            _l1Addresses, _l2Addresses, _maxGas, _gasPriceBid, _maxSubmissionCost, msg.value
+        );
     }
 
     function _forceRegisterTokenToL2(
@@ -267,22 +244,19 @@ contract L1CustomGateway is L1ArbitrumExtendedGateway, ICustomGateway {
         }
 
         bytes memory _data = abi.encodeWithSelector(
-            L2CustomGateway.registerTokenFromL1.selector,
-            _l1Addresses,
-            _l2Addresses
+            L2CustomGateway.registerTokenFromL1.selector, _l1Addresses, _l2Addresses
         );
 
-        return
-            sendTxToL2(
-                inbox,
-                counterpartGateway,
-                msg.sender,
-                _feeAmount,
-                0,
-                _maxSubmissionCost,
-                _maxGas,
-                _gasPriceBid,
-                _data
-            );
+        return sendTxToL2(
+            inbox,
+            counterpartGateway,
+            msg.sender,
+            _feeAmount,
+            0,
+            _maxSubmissionCost,
+            _maxGas,
+            _gasPriceBid,
+            _data
+        );
     }
 }

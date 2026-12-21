@@ -4,11 +4,10 @@ contract ArbSysMock {
     event ArbSysL2ToL1Tx(address from, address to, uint256 value, bytes data);
     uint256 counter;
 
-    function sendTxToL1(address destination, bytes calldata calldataForL1)
-        external
-        payable
-        returns (uint256 exitNum)
-    {
+    function sendTxToL1(
+        address destination,
+        bytes calldata calldataForL1
+    ) external payable returns (uint256 exitNum) {
         exitNum = counter;
         counter = exitNum + 1;
         emit ArbSysL2ToL1Tx(msg.sender, destination, msg.value, calldataForL1);

@@ -194,7 +194,9 @@ contract L1OrbitYbbERC20GatewayTest is Test {
             )
         );
 
-        assertEq(outboundCalldata, expectedCalldata, "Should apply prefix and suffix to name and symbol");
+        assertEq(
+            outboundCalldata, expectedCalldata, "Should apply prefix and suffix to name and symbol"
+        );
     }
 
     function test_setTokenPrefixSuffix_revertsForNonOwner() public {
@@ -281,11 +283,9 @@ contract L1OrbitYbbERC20GatewayTest is Test {
         );
     }
 
-    function _buildRouterEncodedData(bytes memory callHookData)
-        internal
-        view
-        returns (bytes memory)
-    {
+    function _buildRouterEncodedData(
+        bytes memory callHookData
+    ) internal view returns (bytes memory) {
         bytes memory userEncodedData =
             abi.encode(maxSubmissionCost, callHookData, nativeTokenTotalFee);
         return abi.encode(user, userEncodedData);

@@ -23,7 +23,9 @@ import "./BytesLib.sol";
 library BytesParser {
     using BytesLib for bytes;
 
-    function toUint8(bytes memory input) internal pure returns (bool success, uint8 res) {
+    function toUint8(
+        bytes memory input
+    ) internal pure returns (bool success, uint8 res) {
         if (input.length != 32) {
             return (false, 0);
         }
@@ -36,7 +38,9 @@ library BytesParser {
         success = true;
     }
 
-    function toString(bytes memory input) internal pure returns (bool success, string memory res) {
+    function toString(
+        bytes memory input
+    ) internal pure returns (bool success, string memory res) {
         if (input.length == 0) {
             success = false;
             // return default value of string
