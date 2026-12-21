@@ -38,7 +38,7 @@ jobs:
           submodules: recursive
 
       - name: Check if .only exists in integration test
-        run: fgrep .only -R test/ && exit 1 || exit 0
+        run: fgrep .only -R test/hardhat test/e2e && exit 1 || exit 0
 
   test-hardhat:
     name: Test hardhat
@@ -63,6 +63,9 @@ jobs:
 
       - name: Run integration tests
         run: yarn test
+
+      - name: Interface compatibility
+        run: yarn run test:compatibility
 
   test-contracts:
     name: Test storage layout, signatures and look for unused errors
@@ -138,7 +141,7 @@ jobs:
         run: yarn test:creation-code
 
       - name: Test e2e orbit token bridge actions
-        run: yarn hardhat test test-e2e/orbitTokenBridge.ts
+        run: yarn hardhat test test/e2e/orbitTokenBridge.ts
 
   test-e2e-custom-fee-token:
     name: Test e2e on custom fee token chain
@@ -179,7 +182,7 @@ jobs:
         run: yarn test:creation-code
 
       - name: Test e2e orbit token bridge actions
-        run: yarn hardhat test test-e2e/orbitTokenBridge.ts
+        run: yarn hardhat test test/e2e/orbitTokenBridge.ts
 
   test-e2e-ybb:
     name: Test e2e YBB
@@ -210,7 +213,7 @@ jobs:
         run: yarn build
 
       - name: Test e2e YBB token bridge
-        run: yarn hardhat test test-e2e/ybbBridge.ts
+        run: yarn hardhat test test/e2e/ybbBridge.ts
 
   test-e2e-ybb-custom-fee-token:
     name: Test e2e YBB on custom fee token chain
@@ -242,7 +245,7 @@ jobs:
         run: yarn build
 
       - name: Test e2e YBB token bridge on custom fee token chain
-        run: yarn hardhat test test-e2e/ybbBridge.ts
+        run: yarn hardhat test test/e2e/ybbBridge.ts
 
   test-e2e-6-decimals-fee-token:
     name: Test e2e on 6-decimals custom fee token chain
@@ -284,4 +287,4 @@ jobs:
         run: yarn test:creation-code
 
       - name: Test e2e orbit token bridge actions
-        run: yarn hardhat test test-e2e/orbitTokenBridge.ts
+        run: yarn hardhat test test/e2e/orbitTokenBridge.ts

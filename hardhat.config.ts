@@ -23,6 +23,7 @@ const config = {
   defaultNetwork: 'hardhat',
   paths: {
     artifacts: 'build/contracts',
+    tests: 'test/hardhat',
   },
   solidity: {
     compilers: [
