@@ -29,7 +29,7 @@ gambit summary
 
 Gambit can also take set of Solidity files as input in JSON format, ie:
 ```
-gambit mutate --json test-mutation/config.json
+gambit mutate --json test/mutation/config.json
 ```
 
 List of all configuration options for the JSON file can be found [here](https://docs.certora.com/en/latest/docs/gambit/gambit.html#configuration-files).  
@@ -38,16 +38,16 @@ Gambit only generates the mutants, it will not execute any tests. To check if mu
 
 ## Gambit integration with Foundry
 To get the most benefits from Gambit, we have integrated it with Foundry and automated testing and reporting process. This is how `gambitTester` script works:
-- generates mutants for files specified in test-mutation/config.json
+- generates mutants for files specified in test/mutation/config.json
 - for each mutant do in parallel (in batches):
     - replace original file with mutant
     - re-compile and run foundry suite
     - track results
 - report results
   
-Here are practical steps to run mutation test over the set of Arbitrum token bridge contracts. First we need to update `test-mutation/config.json` with the list of solidity files to be tested. In this case we use config file that was prepared in advance:
+Here are practical steps to run mutation test over the set of Arbitrum token bridge contracts. First we need to update `test/mutation/config.json` with the list of solidity files to be tested. In this case we use config file that was prepared in advance:
 ```
-cp test-mutation/all-configs/config.tokenbridge-ethereum.json test-mutation/config.json
+cp test/mutation/all-configs/config.tokenbridge-ethereum.json test/mutation/config.json
 ``` 
 
 Now run the script, it will generate mutants and start compiling/testing them in parallel:
@@ -62,7 +62,7 @@ Script output looks like this:
 ❯ yarn run test:mutation
 
 yarn run v1.22.19
-$ ts-node test-mutation/gambitTester.ts
+$ ts-node test/mutation/gambitTester.ts
 ====== Generating mutants
 Generated 209 mutants in gambit_out/
 
