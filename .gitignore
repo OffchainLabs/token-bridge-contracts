@@ -28,3 +28,7 @@ test-mutation/mutant_test_env/
 
 # bridged usdc deployment script
 registerUsdcGatewayTx.json
+
+# Coverage resources
+coverage
+lcov.info
