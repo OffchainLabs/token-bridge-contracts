@@ -465,7 +465,9 @@ contract MockUsdc is ERC20 {
         _mint(msg.sender, 1_000_000 ether);
     }
 
-    function burn(uint256 _amount) external {
+    function burn(
+        uint256 _amount
+    ) external {
         _burn(msg.sender, _amount);
     }
 }

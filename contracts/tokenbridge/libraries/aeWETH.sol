@@ -41,9 +41,12 @@ contract aeWETH is L2GatewayToken, IWETH9 {
         revert("NO_BRIDGE_MINT");
     }
 
-    function bridgeBurn(address account, uint256 amount) external virtual override onlyGateway {
+    function bridgeBurn(
+        address account,
+        uint256 amount
+    ) external virtual override onlyGateway {
         _burn(account, amount);
-        (bool success, ) = msg.sender.call{ value: amount }("");
+        (bool success,) = msg.sender.call{value: amount}("");
         require(success, "FAIL_TRANSFER");
     }
 
@@ -51,17 +54,24 @@ contract aeWETH is L2GatewayToken, IWETH9 {
         depositTo(msg.sender);
     }
 
-    function withdraw(uint256 amount) external override {
+    function withdraw(
+        uint256 amount
+    ) external override {
         withdrawTo(msg.sender, amount);
     }
 
-    function depositTo(address account) public payable {
+    function depositTo(
+        address account
+    ) public payable {
         _mint(account, msg.value);
     }
 
-    function withdrawTo(address account, uint256 amount) public {
+    function withdrawTo(
+        address account,
+        uint256 amount
+    ) public {
         _burn(msg.sender, amount);
-        (bool success, ) = account.call{ value: amount }("");
+        (bool success,) = account.call{value: amount}("");
         require(success, "FAIL_TRANSFER");
     }
 

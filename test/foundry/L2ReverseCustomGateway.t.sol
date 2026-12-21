@@ -3,8 +3,9 @@
 pragma solidity ^0.8.0;
 
 import "./L2CustomGateway.t.sol";
-import {L2ReverseCustomGateway} from
-    "contracts/tokenbridge/arbitrum/gateway/L2ReverseCustomGateway.sol";
+import {
+    L2ReverseCustomGateway
+} from "contracts/tokenbridge/arbitrum/gateway/L2ReverseCustomGateway.sol";
 import {ReverseTestCustomTokenL1} from "contracts/tokenbridge/test/TestCustomTokenL1.sol";
 import {ReverseTestArbCustomToken} from "contracts/tokenbridge/test/TestArbCustomToken.sol";
 

@@ -5,13 +5,18 @@ pragma solidity ^0.8.0;
 import {L1GatewayRouterTest} from "./L1GatewayRouter.t.sol";
 import {ERC20InboxMock} from "contracts/tokenbridge/test/InboxMock.sol";
 import {L1OrbitERC20Gateway} from "contracts/tokenbridge/ethereum/gateway/L1OrbitERC20Gateway.sol";
-import {L1OrbitGatewayRouter} from "contracts/tokenbridge/ethereum/gateway/L1OrbitGatewayRouter.sol";
+import {
+    L1OrbitGatewayRouter
+} from "contracts/tokenbridge/ethereum/gateway/L1OrbitGatewayRouter.sol";
 import {L2GatewayRouter} from "contracts/tokenbridge/arbitrum/gateway/L2GatewayRouter.sol";
 import {L1GatewayRouter} from "contracts/tokenbridge/ethereum/gateway/L1GatewayRouter.sol";
-import {L1OrbitCustomGateway} from "contracts/tokenbridge/ethereum/gateway/L1OrbitCustomGateway.sol";
+import {
+    L1OrbitCustomGateway
+} from "contracts/tokenbridge/ethereum/gateway/L1OrbitCustomGateway.sol";
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
-import {ERC20PresetMinterPauser} from
-    "@openzeppelin/contracts/token/ERC20/presets/ERC20PresetMinterPauser.sol";
+import {
+    ERC20PresetMinterPauser
+} from "@openzeppelin/contracts/token/ERC20/presets/ERC20PresetMinterPauser.sol";
 
 import "forge-std/console.sol";
 
@@ -80,13 +85,14 @@ contract L1OrbitGatewayRouterTest is L1GatewayRouterTest {
 
     function test_outboundTransfer() public override {
         // init default gateway
-        L1OrbitERC20Gateway(defaultGateway).initialize(
-            makeAddr("defaultGatewayCounterpart"),
-            address(l1Router),
-            inbox,
-            0x0000000000000000000000000000000000000000000000000000000000000001,
-            makeAddr("l2BeaconProxyFactory")
-        );
+        L1OrbitERC20Gateway(defaultGateway)
+            .initialize(
+                makeAddr("defaultGatewayCounterpart"),
+                address(l1Router),
+                inbox,
+                0x0000000000000000000000000000000000000000000000000000000000000001,
+                makeAddr("l2BeaconProxyFactory")
+            );
 
         // set default gateway
         vm.startPrank(owner);
@@ -145,13 +151,14 @@ contract L1OrbitGatewayRouterTest is L1GatewayRouterTest {
 
     function test_outboundTransfer_revert_NotAllowedToBridgeFeeToken() public {
         // init default gateway
-        L1OrbitERC20Gateway(defaultGateway).initialize(
-            makeAddr("defaultGatewayCounterpart"),
-            address(l1Router),
-            inbox,
-            0x0000000000000000000000000000000000000000000000000000000000000001,
-            makeAddr("l2BeaconProxyFactory")
-        );
+        L1OrbitERC20Gateway(defaultGateway)
+            .initialize(
+                makeAddr("defaultGatewayCounterpart"),
+                address(l1Router),
+                inbox,
+                0x0000000000000000000000000000000000000000000000000000000000000001,
+                makeAddr("l2BeaconProxyFactory")
+            );
 
         // set default gateway
         vm.startPrank(owner);
@@ -169,13 +176,14 @@ contract L1OrbitGatewayRouterTest is L1GatewayRouterTest {
 
     function test_outboundTransferCustomRefund() public override {
         // init default gateway
-        L1OrbitERC20Gateway(defaultGateway).initialize(
-            makeAddr("defaultGatewayCounterpart"),
-            address(l1Router),
-            inbox,
-            0x0000000000000000000000000000000000000000000000000000000000000001,
-            makeAddr("l2BeaconProxyFactory")
-        );
+        L1OrbitERC20Gateway(defaultGateway)
+            .initialize(
+                makeAddr("defaultGatewayCounterpart"),
+                address(l1Router),
+                inbox,
+                0x0000000000000000000000000000000000000000000000000000000000000001,
+                makeAddr("l2BeaconProxyFactory")
+            );
 
         // set default gateway
         vm.startPrank(owner);
@@ -237,13 +245,14 @@ contract L1OrbitGatewayRouterTest is L1GatewayRouterTest {
 
     function test_outboundTransferCustomRefund_revert_NotAllowedToBridgeFeeToken() public {
         // init default gateway
-        L1OrbitERC20Gateway(defaultGateway).initialize(
-            makeAddr("defaultGatewayCounterpart"),
-            address(l1Router),
-            inbox,
-            0x0000000000000000000000000000000000000000000000000000000000000001,
-            makeAddr("l2BeaconProxyFactory")
-        );
+        L1OrbitERC20Gateway(defaultGateway)
+            .initialize(
+                makeAddr("defaultGatewayCounterpart"),
+                address(l1Router),
+                inbox,
+                0x0000000000000000000000000000000000000000000000000000000000000001,
+                makeAddr("l2BeaconProxyFactory")
+            );
 
         // set default gateway
         vm.startPrank(owner);
@@ -523,9 +532,8 @@ contract L1OrbitGatewayRouterTest is L1GatewayRouterTest {
         vm.deal(address(customToken), 100 ether);
 
         // approve fees
-        ERC20PresetMinterPauser(address(nativeToken)).mint(
-            address(customToken), nativeTokenTotalFee
-        );
+        ERC20PresetMinterPauser(address(nativeToken))
+            .mint(address(customToken), nativeTokenTotalFee);
         vm.prank(address(customToken));
         nativeToken.approve(address(customGateway), nativeTokenTotalFee);
 
@@ -545,9 +553,8 @@ contract L1OrbitGatewayRouterTest is L1GatewayRouterTest {
             nativeTokenTotalFee
         );
 
-        ERC20PresetMinterPauser(address(nativeToken)).mint(
-            address(customToken), nativeTokenTotalFee
-        );
+        ERC20PresetMinterPauser(address(nativeToken))
+            .mint(address(customToken), nativeTokenTotalFee);
 
         // snapshot state before
         uint256 senderNativeTokenBalanceBefore = nativeToken.balanceOf(address(customToken));
@@ -616,9 +623,8 @@ contract L1OrbitGatewayRouterTest is L1GatewayRouterTest {
         vm.deal(address(customToken), 100 ether);
 
         // register token to gateway
-        ERC20PresetMinterPauser(address(nativeToken)).mint(
-            address(customToken), nativeTokenTotalFee
-        );
+        ERC20PresetMinterPauser(address(nativeToken))
+            .mint(address(customToken), nativeTokenTotalFee);
         vm.prank(address(customToken));
         nativeToken.approve(address(customGateway), nativeTokenTotalFee);
 
@@ -638,9 +644,8 @@ contract L1OrbitGatewayRouterTest is L1GatewayRouterTest {
         );
 
         // approve fees
-        ERC20PresetMinterPauser(address(nativeToken)).mint(
-            address(customToken), nativeTokenTotalFee
-        );
+        ERC20PresetMinterPauser(address(nativeToken))
+            .mint(address(customToken), nativeTokenTotalFee);
         vm.prank(address(customToken));
         nativeToken.approve(address(l1OrbitRouter), nativeTokenTotalFee);
 
@@ -695,9 +700,8 @@ contract L1OrbitGatewayRouterTest is L1GatewayRouterTest {
         // create gateway
         address initialGateway = address(new L1OrbitCustomGateway());
         address l2Counterpart = makeAddr("l2Counterpart");
-        L1OrbitCustomGateway(initialGateway).initialize(
-            l2Counterpart, address(l1Router), address(inbox), owner
-        );
+        L1OrbitCustomGateway(initialGateway)
+            .initialize(l2Counterpart, address(l1Router), address(inbox), owner);
 
         // create token
         address token = address(new ERC20("X", "Y"));
@@ -712,14 +716,15 @@ contract L1OrbitGatewayRouterTest is L1GatewayRouterTest {
             address(token), abi.encodeWithSignature("isArbitrumEnabled()"), abi.encode(uint8(0xb1))
         );
         vm.prank(token);
-        L1OrbitCustomGateway(initialGateway).registerTokenToL2(
-            makeAddr("tokenL2Address"),
-            maxGas,
-            gasPriceBid,
-            maxSubmissionCost,
-            creditBackAddress,
-            nativeTokenTotalFee
-        );
+        L1OrbitCustomGateway(initialGateway)
+            .registerTokenToL2(
+                makeAddr("tokenL2Address"),
+                maxGas,
+                gasPriceBid,
+                maxSubmissionCost,
+                creditBackAddress,
+                nativeTokenTotalFee
+            );
 
         // initially set gateway for token
         ERC20PresetMinterPauser(address(nativeToken)).mint(address(token), nativeTokenTotalFee);
@@ -833,9 +838,8 @@ contract L1OrbitGatewayRouterTest is L1GatewayRouterTest {
 
         /// init all
         for (uint256 i = 0; i < 2; i++) {
-            L1OrbitCustomGateway(gateways[i]).initialize(
-                l2Counterpart, address(l1Router), address(inbox), owner
-            );
+            L1OrbitCustomGateway(gateways[i])
+                .initialize(l2Counterpart, address(l1Router), address(inbox), owner);
 
             vm.mockCall(
                 tokens[i], abi.encodeWithSignature("isArbitrumEnabled()"), abi.encode(uint8(0xb1))
@@ -848,14 +852,15 @@ contract L1OrbitGatewayRouterTest is L1GatewayRouterTest {
 
             vm.deal(tokens[i], 100 ether);
             vm.prank(tokens[i]);
-            L1OrbitCustomGateway(gateways[i]).registerTokenToL2(
-                makeAddr("tokenL2Address"),
-                maxGas,
-                gasPriceBid,
-                maxSubmissionCost,
-                creditBackAddress,
-                nativeTokenTotalFee
-            );
+            L1OrbitCustomGateway(gateways[i])
+                .registerTokenToL2(
+                    makeAddr("tokenL2Address"),
+                    maxGas,
+                    gasPriceBid,
+                    maxSubmissionCost,
+                    creditBackAddress,
+                    nativeTokenTotalFee
+                );
         }
 
         // approve fees
@@ -905,9 +910,8 @@ contract L1OrbitGatewayRouterTest is L1GatewayRouterTest {
         // create gateway
         address initialGateway = address(new L1OrbitCustomGateway());
         address l2Counterpart = makeAddr("l2Counterpart");
-        L1OrbitCustomGateway(initialGateway).initialize(
-            l2Counterpart, address(l1Router), address(inbox), owner
-        );
+        L1OrbitCustomGateway(initialGateway)
+            .initialize(l2Counterpart, address(l1Router), address(inbox), owner);
 
         // create token
         address token = address(new ERC20("X", "Y"));
@@ -922,14 +926,15 @@ contract L1OrbitGatewayRouterTest is L1GatewayRouterTest {
             address(token), abi.encodeWithSignature("isArbitrumEnabled()"), abi.encode(uint8(0xb1))
         );
         vm.prank(token);
-        L1OrbitCustomGateway(initialGateway).registerTokenToL2(
-            makeAddr("tokenL2Address"),
-            maxGas,
-            gasPriceBid,
-            maxSubmissionCost,
-            creditBackAddress,
-            nativeTokenTotalFee
-        );
+        L1OrbitCustomGateway(initialGateway)
+            .registerTokenToL2(
+                makeAddr("tokenL2Address"),
+                maxGas,
+                gasPriceBid,
+                maxSubmissionCost,
+                creditBackAddress,
+                nativeTokenTotalFee
+            );
 
         // initially set gateway for token
         ERC20PresetMinterPauser(address(nativeToken)).mint(address(token), nativeTokenTotalFee);

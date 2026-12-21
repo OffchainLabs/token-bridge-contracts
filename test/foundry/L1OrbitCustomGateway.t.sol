@@ -3,10 +3,13 @@
 pragma solidity ^0.8.0;
 
 import "./L1CustomGateway.t.sol";
-import {L1OrbitCustomGateway} from "contracts/tokenbridge/ethereum/gateway/L1OrbitCustomGateway.sol";
+import {
+    L1OrbitCustomGateway
+} from "contracts/tokenbridge/ethereum/gateway/L1OrbitCustomGateway.sol";
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
-import {ERC20PresetMinterPauser} from
-    "@openzeppelin/contracts/token/ERC20/presets/ERC20PresetMinterPauser.sol";
+import {
+    ERC20PresetMinterPauser
+} from "@openzeppelin/contracts/token/ERC20/presets/ERC20PresetMinterPauser.sol";
 import {TestERC20} from "contracts/tokenbridge/test/TestERC20.sol";
 import {ERC20InboxMock, IBridge} from "contracts/tokenbridge/test/InboxMock.sol";
 
@@ -46,13 +49,17 @@ contract L1OrbitCustomGatewayTest is L1CustomGatewayTest {
         vm.prank(owner);
         nativeToken.approve(address(l1Gateway), nativeTokenTotalFee);
         vm.prank(owner);
-        L1OrbitCustomGateway(address(l1Gateway)).forceRegisterTokenToL2(
-            l1Tokens, l2Tokens, maxGas, gasPriceBid, maxSubmissionCost, nativeTokenTotalFee
-        );
+        L1OrbitCustomGateway(address(l1Gateway))
+            .forceRegisterTokenToL2(
+                l1Tokens, l2Tokens, maxGas, gasPriceBid, maxSubmissionCost, nativeTokenTotalFee
+            );
         return address(token);
     }
 
-    function test_calculateL2TokenAddress(address l1Token, address l2Token) public override {
+    function test_calculateL2TokenAddress(
+        address l1Token,
+        address l2Token
+    ) public override {
         vm.assume(
             l1Token != FOUNDRY_CHEATCODE_ADDRESS && l2Token != FOUNDRY_CHEATCODE_ADDRESS
                 && l1Token != address(0) && l1Token != router
@@ -71,9 +78,15 @@ contract L1OrbitCustomGatewayTest is L1CustomGatewayTest {
             abi.encode(uint8(0xb1))
         );
         vm.prank(address(l1Token));
-        L1OrbitCustomGateway(address(l1Gateway)).registerTokenToL2(
-            l2Token, maxGas, gasPriceBid, maxSubmissionCost, creditBackAddress, nativeTokenTotalFee
-        );
+        L1OrbitCustomGateway(address(l1Gateway))
+            .registerTokenToL2(
+                l2Token,
+                maxGas,
+                gasPriceBid,
+                maxSubmissionCost,
+                creditBackAddress,
+                nativeTokenTotalFee
+            );
 
         assertEq(l1Gateway.calculateL2TokenAddress(l1Token), l2Token, "Invalid L2 token address");
     }
@@ -116,9 +129,10 @@ contract L1OrbitCustomGatewayTest is L1CustomGatewayTest {
 
         // register token to gateway
         vm.prank(owner);
-        uint256 seqNum = L1OrbitCustomGateway(address(l1Gateway)).forceRegisterTokenToL2(
-            l1Tokens, l2Tokens, maxGas, gasPriceBid, maxSubmissionCost, nativeTokenTotalFee
-        );
+        uint256 seqNum = L1OrbitCustomGateway(address(l1Gateway))
+            .forceRegisterTokenToL2(
+                l1Tokens, l2Tokens, maxGas, gasPriceBid, maxSubmissionCost, nativeTokenTotalFee
+            );
 
         ///// checks
         assertEq(
@@ -139,23 +153,25 @@ contract L1OrbitCustomGatewayTest is L1CustomGatewayTest {
     function test_forceRegisterTokenToL2_revert_InvalidLength() public override {
         vm.prank(owner);
         vm.expectRevert("INVALID_LENGTHS");
-        L1OrbitCustomGateway(address(l1Gateway)).forceRegisterTokenToL2(
-            new address[](1),
-            new address[](2),
-            maxGas,
-            gasPriceBid,
-            maxSubmissionCost,
-            nativeTokenTotalFee
-        );
+        L1OrbitCustomGateway(address(l1Gateway))
+            .forceRegisterTokenToL2(
+                new address[](1),
+                new address[](2),
+                maxGas,
+                gasPriceBid,
+                maxSubmissionCost,
+                nativeTokenTotalFee
+            );
     }
 
     function test_forceRegisterTokenToL2_revert_NotSupportedInOrbit() public {
         // register token to gateway
         vm.prank(owner);
         vm.expectRevert("NOT_SUPPORTED_IN_ORBIT");
-        L1OrbitCustomGateway(address(l1Gateway)).forceRegisterTokenToL2(
-            new address[](1), new address[](1), maxGas, gasPriceBid, maxSubmissionCost
-        );
+        L1OrbitCustomGateway(address(l1Gateway))
+            .forceRegisterTokenToL2(
+                new address[](1), new address[](1), maxGas, gasPriceBid, maxSubmissionCost
+            );
     }
 
     function test_outboundTransfer() public virtual override {
@@ -176,14 +192,15 @@ contract L1OrbitCustomGatewayTest is L1CustomGatewayTest {
             address(token), abi.encodeWithSignature("isArbitrumEnabled()"), abi.encode(uint8(0xb1))
         );
         vm.prank(address(token));
-        uint256 seqNum0 = L1OrbitCustomGateway(address(l1Gateway)).registerTokenToL2(
-            makeAddr("tokenL2Address"),
-            maxGas,
-            gasPriceBid,
-            maxSubmissionCost,
-            creditBackAddress,
-            nativeTokenTotalFee
-        );
+        uint256 seqNum0 = L1OrbitCustomGateway(address(l1Gateway))
+            .registerTokenToL2(
+                makeAddr("tokenL2Address"),
+                maxGas,
+                gasPriceBid,
+                maxSubmissionCost,
+                creditBackAddress,
+                nativeTokenTotalFee
+            );
 
         // approve token
         vm.prank(user);
@@ -253,14 +270,15 @@ contract L1OrbitCustomGatewayTest is L1CustomGatewayTest {
             address(token), abi.encodeWithSignature("isArbitrumEnabled()"), abi.encode(uint8(0xb1))
         );
         vm.prank(address(token));
-        uint256 seqNum0 = L1OrbitCustomGateway(address(l1Gateway)).registerTokenToL2(
-            makeAddr("tokenL2Address"),
-            maxGas,
-            gasPriceBid,
-            maxSubmissionCost,
-            creditBackAddress,
-            nativeTokenTotalFee
-        );
+        uint256 seqNum0 = L1OrbitCustomGateway(address(l1Gateway))
+            .registerTokenToL2(
+                makeAddr("tokenL2Address"),
+                maxGas,
+                gasPriceBid,
+                maxSubmissionCost,
+                creditBackAddress,
+                nativeTokenTotalFee
+            );
 
         // approve token
         vm.prank(user);
@@ -334,14 +352,15 @@ contract L1OrbitCustomGatewayTest is L1CustomGatewayTest {
             address(token), abi.encodeWithSignature("isArbitrumEnabled()"), abi.encode(uint8(0xb1))
         );
         vm.prank(address(token));
-        L1OrbitCustomGateway(address(l1Gateway)).registerTokenToL2(
-            makeAddr("tokenL2Address"),
-            maxGas,
-            gasPriceBid,
-            maxSubmissionCost,
-            creditBackAddress,
-            nativeTokenTotalFee
-        );
+        L1OrbitCustomGateway(address(l1Gateway))
+            .registerTokenToL2(
+                makeAddr("tokenL2Address"),
+                maxGas,
+                gasPriceBid,
+                maxSubmissionCost,
+                creditBackAddress,
+                nativeTokenTotalFee
+            );
 
         vm.prank(router);
         vm.expectRevert("ERC20: insufficient allowance");
@@ -370,14 +389,15 @@ contract L1OrbitCustomGatewayTest is L1CustomGatewayTest {
             address(token), abi.encodeWithSignature("isArbitrumEnabled()"), abi.encode(uint8(0xb1))
         );
         vm.prank(address(token));
-        L1OrbitCustomGateway(address(l1Gateway)).registerTokenToL2(
-            makeAddr("tokenL2Address"),
-            maxGas,
-            gasPriceBid,
-            maxSubmissionCost,
-            creditBackAddress,
-            nativeTokenTotalFee
-        );
+        L1OrbitCustomGateway(address(l1Gateway))
+            .registerTokenToL2(
+                makeAddr("tokenL2Address"),
+                maxGas,
+                gasPriceBid,
+                maxSubmissionCost,
+                creditBackAddress,
+                nativeTokenTotalFee
+            );
 
         // approve token
         uint256 depositAmount = 5;
@@ -401,7 +421,10 @@ contract L1OrbitCustomGatewayTest is L1CustomGatewayTest {
         );
     }
 
-    function test_registerTokenToL2(address l1Token, address l2Token) public override {
+    function test_registerTokenToL2(
+        address l1Token,
+        address l2Token
+    ) public override {
         vm.assume(
             l1Token != FOUNDRY_CHEATCODE_ADDRESS && l2Token != FOUNDRY_CHEATCODE_ADDRESS
                 && l1Token != address(0)
@@ -445,9 +468,8 @@ contract L1OrbitCustomGatewayTest is L1CustomGatewayTest {
             abi.encode(uint8(0xb1))
         );
         vm.prank(address(l1Token));
-        L1OrbitCustomGateway(address(l1Gateway)).registerTokenToL2(
-            l2Token, maxGas, gasPriceBid, maxSubmissionCost, nativeTokenTotalFee
-        );
+        L1OrbitCustomGateway(address(l1Gateway))
+            .registerTokenToL2(l2Token, maxGas, gasPriceBid, maxSubmissionCost, nativeTokenTotalFee);
 
         assertEq(
             L1OrbitCustomGateway(address(l1Gateway)).l1ToL2Token(l1Token),
@@ -456,7 +478,10 @@ contract L1OrbitCustomGatewayTest is L1CustomGatewayTest {
         );
     }
 
-    function test_registerTokenToL2_InboxPrefunded(address l1Token, address l2Token) public {
+    function test_registerTokenToL2_InboxPrefunded(
+        address l1Token,
+        address l2Token
+    ) public {
         vm.assume(
             l1Token != FOUNDRY_CHEATCODE_ADDRESS && l2Token != FOUNDRY_CHEATCODE_ADDRESS
                 && l1Token != address(0)
@@ -499,9 +524,8 @@ contract L1OrbitCustomGatewayTest is L1CustomGatewayTest {
             abi.encode(uint8(0xb1))
         );
         vm.prank(address(l1Token));
-        L1OrbitCustomGateway(address(l1Gateway)).registerTokenToL2(
-            l2Token, maxGas, gasPriceBid, maxSubmissionCost, nativeTokenTotalFee
-        );
+        L1OrbitCustomGateway(address(l1Gateway))
+            .registerTokenToL2(l2Token, maxGas, gasPriceBid, maxSubmissionCost, nativeTokenTotalFee);
 
         assertEq(
             L1OrbitCustomGateway(address(l1Gateway)).l1ToL2Token(l1Token),
@@ -510,9 +534,7 @@ contract L1OrbitCustomGatewayTest is L1CustomGatewayTest {
         );
     }
 
-    function test_registerTokenToL2_InboxPartiallyPrefunded()
-        public
-    {
+    function test_registerTokenToL2_InboxPartiallyPrefunded() public {
         address l1Token = makeAddr("l1Token");
         address l2Token = makeAddr("l2Token");
         vm.deal(l1Token, 100 ether);
@@ -562,9 +584,8 @@ contract L1OrbitCustomGatewayTest is L1CustomGatewayTest {
             abi.encode(uint8(0xb1))
         );
         vm.prank(address(l1Token));
-        L1OrbitCustomGateway(address(l1Gateway)).registerTokenToL2(
-            l2Token, maxGas, gasPriceBid, maxSubmissionCost, nativeTokenTotalFee
-        );
+        L1OrbitCustomGateway(address(l1Gateway))
+            .registerTokenToL2(l2Token, maxGas, gasPriceBid, maxSubmissionCost, nativeTokenTotalFee);
 
         assertEq(
             L1OrbitCustomGateway(address(l1Gateway)).l1ToL2Token(l1Token),
@@ -579,10 +600,10 @@ contract L1OrbitCustomGatewayTest is L1CustomGatewayTest {
         );
     }
 
-    function test_registerTokenToL2_CustomRefund(address l1Token, address l2Token)
-        public
-        override
-    {
+    function test_registerTokenToL2_CustomRefund(
+        address l1Token,
+        address l2Token
+    ) public override {
         vm.assume(
             l1Token != FOUNDRY_CHEATCODE_ADDRESS && l2Token != FOUNDRY_CHEATCODE_ADDRESS
                 && l1Token != address(0) && l1Token != router && l1Token != creditBackAddress
@@ -626,9 +647,15 @@ contract L1OrbitCustomGatewayTest is L1CustomGatewayTest {
             abi.encode(uint8(0xb1))
         );
         vm.prank(address(l1Token));
-        L1OrbitCustomGateway(address(l1Gateway)).registerTokenToL2(
-            l2Token, maxGas, gasPriceBid, maxSubmissionCost, creditBackAddress, nativeTokenTotalFee
-        );
+        L1OrbitCustomGateway(address(l1Gateway))
+            .registerTokenToL2(
+                l2Token,
+                maxGas,
+                gasPriceBid,
+                maxSubmissionCost,
+                creditBackAddress,
+                nativeTokenTotalFee
+            );
 
         assertEq(
             L1OrbitCustomGateway(address(l1Gateway)).l1ToL2Token(l1Token),
@@ -637,11 +664,10 @@ contract L1OrbitCustomGatewayTest is L1CustomGatewayTest {
         );
     }
 
-    function test_registerTokenToL2_UpdateToSameAddress(address l1Token, address l2Token)
-        public
-        virtual
-        override
-    {
+    function test_registerTokenToL2_UpdateToSameAddress(
+        address l1Token,
+        address l2Token
+    ) public virtual override {
         vm.assume(
             l1Token != FOUNDRY_CHEATCODE_ADDRESS && l2Token != FOUNDRY_CHEATCODE_ADDRESS
                 && l1Token != address(0) && l1Token != inbox
@@ -649,9 +675,8 @@ contract L1OrbitCustomGatewayTest is L1CustomGatewayTest {
         vm.deal(l1Token, 100 ether);
 
         // approve fees
-        ERC20PresetMinterPauser(address(nativeToken)).mint(
-            address(l1Token), nativeTokenTotalFee * 4
-        );
+        ERC20PresetMinterPauser(address(nativeToken))
+            .mint(address(l1Token), nativeTokenTotalFee * 4);
         vm.prank(address(l1Token));
         nativeToken.approve(address(l1Gateway), nativeTokenTotalFee * 4);
 
@@ -667,9 +692,8 @@ contract L1OrbitCustomGatewayTest is L1CustomGatewayTest {
             abi.encode(uint8(0xb1))
         );
         vm.prank(address(l1Token));
-        L1OrbitCustomGateway(address(l1Gateway)).registerTokenToL2(
-            l2Token, maxGas, gasPriceBid, maxSubmissionCost, nativeTokenTotalFee
-        );
+        L1OrbitCustomGateway(address(l1Gateway))
+            .registerTokenToL2(l2Token, maxGas, gasPriceBid, maxSubmissionCost, nativeTokenTotalFee);
 
         // re-register
         vm.mockCall(
@@ -678,9 +702,8 @@ contract L1OrbitCustomGatewayTest is L1CustomGatewayTest {
             abi.encode(uint8(0xb1))
         );
         vm.prank(address(l1Token));
-        L1OrbitCustomGateway(address(l1Gateway)).registerTokenToL2(
-            l2Token, maxGas, gasPriceBid, maxSubmissionCost, nativeTokenTotalFee
-        );
+        L1OrbitCustomGateway(address(l1Gateway))
+            .registerTokenToL2(l2Token, maxGas, gasPriceBid, maxSubmissionCost, nativeTokenTotalFee);
 
         assertEq(
             L1OrbitCustomGateway(address(l1Gateway)).l1ToL2Token(l1Token),
@@ -697,14 +720,15 @@ contract L1OrbitCustomGatewayTest is L1CustomGatewayTest {
 
         vm.prank(address(token));
         vm.expectRevert("NOT_ARB_ENABLED");
-        L1OrbitCustomGateway(address(l1Gateway)).registerTokenToL2(
-            address(102),
-            maxGas,
-            gasPriceBid,
-            maxSubmissionCost,
-            creditBackAddress,
-            nativeTokenTotalFee
-        );
+        L1OrbitCustomGateway(address(l1Gateway))
+            .registerTokenToL2(
+                address(102),
+                maxGas,
+                gasPriceBid,
+                maxSubmissionCost,
+                creditBackAddress,
+                nativeTokenTotalFee
+            );
     }
 
     function test_registerTokenToL2_revert_NoUpdateToDifferentAddress() public override {
@@ -719,9 +743,10 @@ contract L1OrbitCustomGatewayTest is L1CustomGatewayTest {
         address initialL2TokenAddress = makeAddr("initial");
         vm.startPrank(address(token));
         nativeToken.approve(address(l1Gateway), nativeTokenTotalFee);
-        L1OrbitCustomGateway(address(l1Gateway)).registerTokenToL2(
-            initialL2TokenAddress, maxGas, gasPriceBid, maxSubmissionCost, nativeTokenTotalFee
-        );
+        L1OrbitCustomGateway(address(l1Gateway))
+            .registerTokenToL2(
+                initialL2TokenAddress, maxGas, gasPriceBid, maxSubmissionCost, nativeTokenTotalFee
+            );
         vm.stopPrank();
         assertEq(
             L1OrbitCustomGateway(address(l1Gateway)).l1ToL2Token(address(token)),
@@ -734,34 +759,32 @@ contract L1OrbitCustomGatewayTest is L1CustomGatewayTest {
         nativeToken.approve(address(l1Gateway), nativeTokenTotalFee);
 
         vm.expectRevert("NO_UPDATE_TO_DIFFERENT_ADDR");
-        L1OrbitCustomGateway(address(l1Gateway)).registerTokenToL2(
-            differentL2TokenAddress, maxGas, gasPriceBid, maxSubmissionCost, nativeTokenTotalFee
-        );
+        L1OrbitCustomGateway(address(l1Gateway))
+            .registerTokenToL2(
+                differentL2TokenAddress, maxGas, gasPriceBid, maxSubmissionCost, nativeTokenTotalFee
+            );
     }
 
     function test_registerTokenToL2_revert_NotSupportedInOrbit() public {
         vm.expectRevert("NOT_SUPPORTED_IN_ORBIT");
-        L1OrbitCustomGateway(address(l1Gateway)).registerTokenToL2(
-            address(100), maxGas, gasPriceBid, maxSubmissionCost
-        );
+        L1OrbitCustomGateway(address(l1Gateway))
+            .registerTokenToL2(address(100), maxGas, gasPriceBid, maxSubmissionCost);
     }
 
     function test_registerTokenToL2_revert_CustomRefund_NotSupportedInOrbit() public {
         vm.expectRevert("NOT_SUPPORTED_IN_ORBIT");
-        L1OrbitCustomGateway(address(l1Gateway)).registerTokenToL2(
-            address(100), maxGas, gasPriceBid, maxSubmissionCost, creditBackAddress
-        );
+        L1OrbitCustomGateway(address(l1Gateway))
+            .registerTokenToL2(
+                address(100), maxGas, gasPriceBid, maxSubmissionCost, creditBackAddress
+            );
     }
 
     ///
     // Helper functions
     ///
-    function buildRouterEncodedData(bytes memory callHookData)
-        internal
-        view
-        override
-        returns (bytes memory)
-    {
+    function buildRouterEncodedData(
+        bytes memory callHookData
+    ) internal view override returns (bytes memory) {
         bytes memory userEncodedData =
             abi.encode(maxSubmissionCost, callHookData, nativeTokenTotalFee);
         bytes memory routerEncodedData = abi.encode(user, userEncodedData);

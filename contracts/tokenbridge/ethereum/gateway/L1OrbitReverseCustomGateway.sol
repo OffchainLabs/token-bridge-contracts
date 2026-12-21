@@ -2,8 +2,8 @@
 
 pragma solidity ^0.8.0;
 
-import { L1OrbitCustomGateway } from "./L1OrbitCustomGateway.sol";
-import { IArbToken } from "../../arbitrum/IArbToken.sol";
+import {L1OrbitCustomGateway} from "./L1OrbitCustomGateway.sol";
+import {IArbToken} from "../../arbitrum/IArbToken.sol";
 
 /**
  * @title   L1 Gateway for reverse "custom" bridging functionality in an ERC20-based rollup.

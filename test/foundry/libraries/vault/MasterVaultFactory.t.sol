@@ -2,13 +2,9 @@
 pragma solidity ^0.8.0;
 
 import {Test} from "forge-std/Test.sol";
-import {
-    MasterVaultFactory
-} from "contracts/tokenbridge/libraries/vault/MasterVaultFactory.sol";
+import {MasterVaultFactory} from "contracts/tokenbridge/libraries/vault/MasterVaultFactory.sol";
 import {BeaconProxyFactory} from "contracts/tokenbridge/libraries/ClonableBeaconProxy.sol";
-import {
-    MasterVaultRoles
-} from "contracts/tokenbridge/libraries/vault/MasterVaultRoles.sol";
+import {MasterVaultRoles} from "contracts/tokenbridge/libraries/vault/MasterVaultRoles.sol";
 import {MasterVault} from "contracts/tokenbridge/libraries/vault/MasterVault.sol";
 import {TestERC20} from "contracts/tokenbridge/test/TestERC20.sol";
 import {UpgradeableBeacon} from "@openzeppelin/contracts/proxy/beacon/UpgradeableBeacon.sol";
@@ -28,7 +24,9 @@ contract MasterVaultFactoryTest is Test {
         return factory.rolesRegistry().getRoleMember(adminRole, 0);
     }
 
-    function vaultOwner(MasterVault vault) internal view returns (address) {
+    function vaultOwner(
+        MasterVault vault
+    ) internal view returns (address) {
         bytes32 adminRole = vault.ADMIN_ROLE();
         return vault.rolesRegistry().getRoleMember(adminRole, 0);
     }

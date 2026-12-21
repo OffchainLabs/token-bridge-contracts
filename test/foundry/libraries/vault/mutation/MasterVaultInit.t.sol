@@ -18,23 +18,38 @@ abstract contract BadTokenBase is IERC20Metadata {
         return "BAD";
     }
 
-    function balanceOf(address) external pure returns (uint256) {
+    function balanceOf(
+        address
+    ) external pure returns (uint256) {
         return 0;
     }
 
-    function transfer(address, uint256) external pure returns (bool) {
+    function transfer(
+        address,
+        uint256
+    ) external pure returns (bool) {
         return true;
     }
 
-    function approve(address, uint256) external pure returns (bool) {
+    function approve(
+        address,
+        uint256
+    ) external pure returns (bool) {
         return true;
     }
 
-    function transferFrom(address, address, uint256) external pure returns (bool) {
+    function transferFrom(
+        address,
+        address,
+        uint256
+    ) external pure returns (bool) {
         return true;
     }
 
-    function allowance(address, address) external pure returns (uint256) {
+    function allowance(
+        address,
+        address
+    ) external pure returns (uint256) {
         return 0;
     }
 

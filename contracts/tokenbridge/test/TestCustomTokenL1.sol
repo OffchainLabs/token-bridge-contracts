@@ -6,7 +6,7 @@ import "../libraries/aeERC20.sol";
 import "../ethereum/ICustomToken.sol";
 import "../ethereum/gateway/L1CustomGateway.sol";
 import "../ethereum/gateway/L1GatewayRouter.sol";
-import { IERC20Bridge } from "../libraries/IERC20Bridge.sol";
+import {IERC20Bridge} from "../libraries/IERC20Bridge.sol";
 import "@openzeppelin/contracts/utils/Context.sol";
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
@@ -60,7 +60,10 @@ contract TestCustomTokenL1 is aeERC20, ICustomToken {
     address public router;
     bool internal shouldRegisterGateway;
 
-    constructor(address _gateway, address _router) {
+    constructor(
+        address _gateway,
+        address _router
+    ) {
         gateway = _gateway;
         router = _router;
         aeERC20._initialize("TestCustomToken", "CARB", uint8(18));
@@ -111,7 +114,7 @@ contract TestCustomTokenL1 is aeERC20, ICustomToken {
         bool prev = shouldRegisterGateway;
         shouldRegisterGateway = true;
 
-        IL1CustomGateway(gateway).registerTokenToL2{ value: valueForGateway }(
+        IL1CustomGateway(gateway).registerTokenToL2{value: valueForGateway}(
             l2CustomTokenAddress,
             maxGasForCustomGateway,
             gasPriceBid,
@@ -119,12 +122,8 @@ contract TestCustomTokenL1 is aeERC20, ICustomToken {
             creditBackAddress
         );
 
-        IGatewayRouter2(router).setGateway{ value: valueForRouter }(
-            gateway,
-            maxGasForRouter,
-            gasPriceBid,
-            maxSubmissionCostForRouter,
-            creditBackAddress
+        IGatewayRouter2(router).setGateway{value: valueForRouter}(
+            gateway, maxGasForRouter, gasPriceBid, maxSubmissionCostForRouter, creditBackAddress
         );
 
         shouldRegisterGateway = prev;
@@ -134,7 +133,10 @@ contract TestCustomTokenL1 is aeERC20, ICustomToken {
 contract TestOrbitCustomTokenL1 is TestCustomTokenL1 {
     using SafeERC20 for IERC20;
 
-    constructor(address _gateway, address _router) TestCustomTokenL1(_gateway, _router) {}
+    constructor(
+        address _gateway,
+        address _router
+    ) TestCustomTokenL1(_gateway, _router) {}
 
     function registerTokenOnL2(
         address l2CustomTokenAddress,
@@ -158,32 +160,31 @@ contract TestOrbitCustomTokenL1 is TestCustomTokenL1 {
         {
             address nativeToken = IERC20Bridge(bridge).nativeToken();
 
-            IERC20(nativeToken).safeTransferFrom(
-                msg.sender,
-                address(this),
-                valueForGateway + valueForRouter
-            );
+            IERC20(nativeToken)
+                .safeTransferFrom(msg.sender, address(this), valueForGateway + valueForRouter);
             IERC20(nativeToken).approve(router, valueForRouter);
             IERC20(nativeToken).approve(gateway, valueForGateway);
         }
 
-        IL1OrbitCustomGateway(gateway).registerTokenToL2(
-            l2CustomTokenAddress,
-            maxGasForCustomGateway,
-            gasPriceBid,
-            maxSubmissionCostForCustomGateway,
-            creditBackAddress,
-            valueForGateway
-        );
+        IL1OrbitCustomGateway(gateway)
+            .registerTokenToL2(
+                l2CustomTokenAddress,
+                maxGasForCustomGateway,
+                gasPriceBid,
+                maxSubmissionCostForCustomGateway,
+                creditBackAddress,
+                valueForGateway
+            );
 
-        IOrbitGatewayRouter(router).setGateway(
-            gateway,
-            maxGasForRouter,
-            gasPriceBid,
-            maxSubmissionCostForRouter,
-            creditBackAddress,
-            valueForRouter
-        );
+        IOrbitGatewayRouter(router)
+            .setGateway(
+                gateway,
+                maxGasForRouter,
+                gasPriceBid,
+                maxSubmissionCostForRouter,
+                creditBackAddress,
+                valueForRouter
+            );
 
         // reset allowance back to 0 in case not all approved native tokens are spent
         {
@@ -198,7 +199,10 @@ contract TestOrbitCustomTokenL1 is TestCustomTokenL1 {
 }
 
 contract MintableTestCustomTokenL1 is L1MintableToken, TestCustomTokenL1 {
-    constructor(address _gateway, address _router) TestCustomTokenL1(_gateway, _router) {}
+    constructor(
+        address _gateway,
+        address _router
+    ) TestCustomTokenL1(_gateway, _router) {}
 
     modifier onlyGateway() {
         require(msg.sender == gateway, "ONLY_l1GATEWAY");
@@ -228,7 +232,10 @@ contract MintableTestCustomTokenL1 is L1MintableToken, TestCustomTokenL1 {
 }
 
 contract ReverseTestCustomTokenL1 is L1ReverseToken, MintableTestCustomTokenL1 {
-    constructor(address _gateway, address _router) MintableTestCustomTokenL1(_gateway, _router) {}
+    constructor(
+        address _gateway,
+        address _router
+    ) MintableTestCustomTokenL1(_gateway, _router) {}
 
     function bridgeBurn(
         address account,

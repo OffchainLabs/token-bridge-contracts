@@ -6,17 +6,4 @@ module.exports = {
   tabWidth: 2,
   arrowParens: 'avoid',
   bracketSpacing: true,
-  overrides: [
-    {
-      files: '*.sol',
-      options: {
-        printWidth: 100,
-        tabWidth: 4,
-        useTabs: false,
-        singleQuote: false,
-        bracketSpacing: true,
-        explicitTypes: 'always',
-      },
-    },
-  ],
 }

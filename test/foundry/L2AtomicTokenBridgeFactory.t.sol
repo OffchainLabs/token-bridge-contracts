@@ -496,7 +496,10 @@ contract L2AtomicTokenBridgeFactoryTest is Test {
         );
     }
 
-    function _computeAddress(bytes32 salt, address proxyAdmin) internal view returns (address) {
+    function _computeAddress(
+        bytes32 salt,
+        address proxyAdmin
+    ) internal view returns (address) {
         return Create2.computeAddress(
             salt,
             keccak256(

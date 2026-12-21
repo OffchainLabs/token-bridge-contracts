@@ -38,10 +38,7 @@ abstract contract L2ArbitrumGateway is L2ArbitrumMessenger, TokenGateway {
     uint256 public exitNum;
 
     event DepositFinalized(
-        address indexed l1Token,
-        address indexed _from,
-        address indexed _to,
-        uint256 _amount
+        address indexed l1Token, address indexed _from, address indexed _to, uint256 _amount
     );
 
     event WithdrawalInitiated(
@@ -69,7 +66,10 @@ abstract contract L2ArbitrumGateway is L2ArbitrumMessenger, TokenGateway {
         // this has no other logic since the current upgrade doesn't require this logic
     }
 
-    function _initialize(address _l1Counterpart, address _router) internal override {
+    function _initialize(
+        address _l1Counterpart,
+        address _router
+    ) internal override {
         TokenGateway._initialize(_l1Counterpart, _router);
         // L1 gateway must have a router
         require(_router != address(0), "BAD_ROUTER");
@@ -85,14 +85,13 @@ abstract contract L2ArbitrumGateway is L2ArbitrumMessenger, TokenGateway {
 
         // exitNum incremented after being included in _outboundCalldata
         exitNum++;
-        return
-            sendTxToL1(
-                // default to sending no callvalue to the L1
-                0,
-                _from,
-                counterpartGateway,
-                _outboundCalldata
-            );
+        return sendTxToL1(
+            // default to sending no callvalue to the L1
+            0,
+            _from,
+            counterpartGateway,
+            _outboundCalldata
+        );
     }
 
     function getOutboundCalldata(
@@ -182,9 +181,7 @@ abstract contract L2ArbitrumGateway is L2ArbitrumMessenger, TokenGateway {
         uint256 currExitNum = exitNum;
         // unique id used to identify the L2 to L1 tx
         uint256 id = createOutboundTx(
-            _from,
-            _amount,
-            getOutboundCalldata(_l1Token, _from, _to, _amount, _data)
+            _from, _amount, getOutboundCalldata(_l1Token, _from, _to, _amount, _data)
         );
         emit WithdrawalInitiated(_l1Token, _from, _to, id, currExitNum, _amount);
         return id;
@@ -231,8 +228,8 @@ abstract contract L2ArbitrumGateway is L2ArbitrumMessenger, TokenGateway {
         uint256 _amount,
         bytes calldata _data
     ) external payable override onlyCounterpartGateway {
-        (bytes memory gatewayData, bytes memory callHookData) = GatewayMessageHandler
-            .parseFromL1GatewayMsg(_data);
+        (bytes memory gatewayData, bytes memory callHookData) =
+            GatewayMessageHandler.parseFromL1GatewayMsg(_data);
 
         if (callHookData.length != 0) {
             // callHookData should always be 0 since inboundEscrowAndCall is disabled
@@ -242,14 +239,8 @@ abstract contract L2ArbitrumGateway is L2ArbitrumMessenger, TokenGateway {
         address expectedAddress = calculateL2TokenAddress(_token);
 
         if (!expectedAddress.isContract()) {
-            bool shouldHalt = handleNoContract(
-                _token,
-                expectedAddress,
-                _from,
-                _to,
-                _amount,
-                gatewayData
-            );
+            bool shouldHalt =
+                handleNoContract(_token, expectedAddress, _from, _to, _amount, gatewayData);
             if (shouldHalt) return;
         }
 
@@ -284,12 +275,10 @@ abstract contract L2ArbitrumGateway is L2ArbitrumMessenger, TokenGateway {
      * @param _expectedL2Address address of L2 gateway expects
      * @return true if addresses match, false otherwise
      */
-    function _isValidTokenAddress(address _l1Address, address _expectedL2Address)
-        internal
-        view
-        virtual
-        returns (bool)
-    {
+    function _isValidTokenAddress(
+        address _l1Address,
+        address _expectedL2Address
+    ) internal view virtual returns (bool) {
         (bool success, bytes memory _l1AddressData) =
             _expectedL2Address.staticcall(abi.encodeWithSelector(IArbToken.l1Address.selector));
 

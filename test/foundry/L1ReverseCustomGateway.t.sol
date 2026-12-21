@@ -3,14 +3,16 @@
 pragma solidity ^0.8.0;
 
 import "./L1CustomGateway.t.sol";
-import {L1ReverseCustomGateway} from
-    "contracts/tokenbridge/ethereum/gateway/L1ReverseCustomGateway.sol";
+import {
+    L1ReverseCustomGateway
+} from "contracts/tokenbridge/ethereum/gateway/L1ReverseCustomGateway.sol";
 import {
     MintableTestCustomTokenL1,
     ReverseTestCustomTokenL1
 } from "contracts/tokenbridge/test/TestCustomTokenL1.sol";
-import {ERC20PresetMinterPauser} from
-    "@openzeppelin/contracts/token/ERC20/presets/ERC20PresetMinterPauser.sol";
+import {
+    ERC20PresetMinterPauser
+} from "@openzeppelin/contracts/token/ERC20/presets/ERC20PresetMinterPauser.sol";
 
 contract L1ReverseCustomGatewayTest is L1CustomGatewayTest {
     function setUp() public virtual override {
@@ -83,9 +85,10 @@ contract L1ReverseCustomGatewayTest is L1CustomGatewayTest {
         );
         vm.deal(address(bridgedToken), 100 ether);
         vm.prank(address(bridgedToken));
-        uint256 seqNum0 = L1ReverseCustomGateway(address(l1Gateway)).registerTokenToL2{
-            value: retryableCost
-        }(makeAddr("tokenL2Address"), maxGas, gasPriceBid, maxSubmissionCost, creditBackAddress);
+        uint256 seqNum0 = L1ReverseCustomGateway(address(l1Gateway))
+        .registerTokenToL2{value: retryableCost}(
+            makeAddr("tokenL2Address"), maxGas, gasPriceBid, maxSubmissionCost, creditBackAddress
+        );
 
         // approve token
         vm.prank(user);
@@ -146,9 +149,10 @@ contract L1ReverseCustomGatewayTest is L1CustomGatewayTest {
         );
         vm.deal(address(bridgedToken), 100 ether);
         vm.prank(address(bridgedToken));
-        uint256 seqNum0 = L1ReverseCustomGateway(address(l1Gateway)).registerTokenToL2{
-            value: retryableCost
-        }(makeAddr("tokenL2Address"), maxGas, gasPriceBid, maxSubmissionCost, creditBackAddress);
+        uint256 seqNum0 = L1ReverseCustomGateway(address(l1Gateway))
+        .registerTokenToL2{value: retryableCost}(
+            makeAddr("tokenL2Address"), maxGas, gasPriceBid, maxSubmissionCost, creditBackAddress
+        );
 
         // approve token
         vm.prank(user);

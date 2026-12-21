@@ -26,7 +26,9 @@ contract L2Called is ITransferAndCallReceiver {
     constructor() {}
 
     // This function can be anything
-    function postDepositHook(uint256 num) public {
+    function postDepositHook(
+        uint256 num
+    ) public {
         emit Called(num);
     }
 

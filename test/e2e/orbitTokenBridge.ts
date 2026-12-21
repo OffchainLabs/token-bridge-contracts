@@ -3,7 +3,7 @@ import {
   ParentToChildMessageStatus,
   ParentTransactionReceipt,
   ArbitrumNetwork,
-  ChildTransactionReceipt
+  ChildTransactionReceipt,
 } from '@arbitrum/sdk'
 import { getBaseFee } from '@arbitrum/sdk/dist/lib/utils/lib'
 import { JsonRpcProvider } from '@ethersproject/providers'
@@ -71,7 +71,7 @@ let deployerL2Wallet: Wallet
 let userL1Wallet: Wallet
 let userL2Wallet: Wallet
 
-let _l2Network: ArbitrumNetwork & {tokenBridge: TokenBridge}
+let _l2Network: ArbitrumNetwork & { tokenBridge: TokenBridge }
 
 let token: TestERC20
 let l2Token: ERC20
@@ -112,7 +112,7 @@ describe('orbitTokenBridge', () => {
     if (!l2Network.tokenBridge) {
       throw new Error('L2 network does not have token bridge configured')
     }
-    _l2Network = l2Network as ArbitrumNetwork & {tokenBridge: TokenBridge}
+    _l2Network = l2Network as ArbitrumNetwork & { tokenBridge: TokenBridge }
 
     // create user wallets and fund it
     const userKey = ethers.utils.sha256(ethers.utils.toUtf8Bytes('user_wallet'))
@@ -197,7 +197,10 @@ describe('orbitTokenBridge', () => {
     // approve token
     const depositAmount = 120
     await (
-      await token.approve(_l2Network.tokenBridge.parentErc20Gateway, depositAmount)
+      await token.approve(
+        _l2Network.tokenBridge.parentErc20Gateway,
+        depositAmount
+      )
     ).wait()
 
     // calculate retryable params
@@ -1442,7 +1445,9 @@ const getFeeToken = async (inbox: string, parentProvider: any) => {
       bridge,
       parentProvider
     ).nativeToken()
-  } catch {}
+  } catch {
+    // ETH-based chains have no nativeToken()
+  }
 
   return feeToken
 }

@@ -8,9 +8,7 @@ contract MasterVaultRedeemTest is MasterVaultCoreTest {
     function test_redeem_minAssets_reverts() public {
         uint256 shares = _depositAs(1e18);
         vm.prank(user);
-        vm.expectRevert(
-            abi.encodeWithSelector(MasterVault.InsufficientAssets.selector, 1e18, 2e18)
-        );
+        vm.expectRevert(abi.encodeWithSelector(MasterVault.InsufficientAssets.selector, 1e18, 2e18));
         vault.redeem(shares, 2e18);
     }
 }

@@ -6,8 +6,9 @@ import "./L1USDCGateway.t.sol";
 import {L1OrbitUSDCGateway} from "contracts/tokenbridge/ethereum/gateway/L1OrbitUSDCGateway.sol";
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import {ERC20InboxMock} from "contracts/tokenbridge/test/InboxMock.sol";
-import {ERC20PresetMinterPauser} from
-    "@openzeppelin/contracts/token/ERC20/presets/ERC20PresetMinterPauser.sol";
+import {
+    ERC20PresetMinterPauser
+} from "@openzeppelin/contracts/token/ERC20/presets/ERC20PresetMinterPauser.sol";
 
 contract L1OrbitUSDCGatewayTest is L1USDCGatewayTest {
     ERC20 public nativeToken;
@@ -25,9 +26,8 @@ contract L1OrbitUSDCGatewayTest is L1USDCGatewayTest {
         usdcGateway = new L1OrbitUSDCGateway();
         l1Gateway = IL1ArbitrumGateway(address(usdcGateway));
 
-        L1OrbitUSDCGateway(address(l1Gateway)).initialize(
-            l2Gateway, router, inbox, L1_USDC, L2_USDC, owner
-        );
+        L1OrbitUSDCGateway(address(l1Gateway))
+            .initialize(l2Gateway, router, inbox, L1_USDC, L2_USDC, owner);
 
         maxSubmissionCost = 0;
         nativeTokenTotalFee = maxGas * gasPriceBid;
@@ -319,12 +319,9 @@ contract L1OrbitUSDCGatewayTest is L1USDCGatewayTest {
     ///
     // Helper functions
     ///
-    function buildRouterEncodedData(bytes memory callHookData)
-        internal
-        view
-        override
-        returns (bytes memory)
-    {
+    function buildRouterEncodedData(
+        bytes memory callHookData
+    ) internal view override returns (bytes memory) {
         bytes memory userEncodedData =
             abi.encode(maxSubmissionCost, callHookData, nativeTokenTotalFee);
         bytes memory routerEncodedData = abi.encode(user, userEncodedData);

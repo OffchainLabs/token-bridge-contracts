@@ -41,7 +41,9 @@ abstract contract TransferAndCallToken is ERC20Upgradeable, ITransferAndCall {
         receiver.onTokenTransfer(msg.sender, _value, _data);
     }
 
-    function isContract(address _addr) private view returns (bool hasCode) {
+    function isContract(
+        address _addr
+    ) private view returns (bool hasCode) {
         uint256 length;
         assembly {
             length := extcodesize(_addr)

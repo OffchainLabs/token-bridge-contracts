@@ -267,13 +267,10 @@ describe('YBB Token Bridge', () => {
       rollupOwnerWallet
     )
 
-    const setPrefixSuffixCalldata =
-      gateway.interface.encodeFunctionData('setTokenPrefixSuffix', [
-        'Bridged ',
-        ' (YBB)',
-        'brg',
-        '.ybb',
-      ])
+    const setPrefixSuffixCalldata = gateway.interface.encodeFunctionData(
+      'setTokenPrefixSuffix',
+      ['Bridged ', ' (YBB)', 'brg', '.ybb']
+    )
     await (
       await upgradeExecutor.executeCall(gatewayAddress, setPrefixSuffixCalldata)
     ).wait()
@@ -289,9 +286,7 @@ describe('YBB Token Bridge', () => {
     ).deployed()
     await (await token.mint()).wait()
 
-    await (
-      await token.approve(gatewayAddress, DEPOSIT_AMOUNT)
-    ).wait()
+    await (await token.approve(gatewayAddress, DEPOSIT_AMOUNT)).wait()
 
     const { router } = await deposit({
       tokenAddress: token.address,
@@ -627,10 +622,7 @@ async function deposit(opts: {
         ['uint256', 'bytes', 'uint256'],
         [maxSubmissionCost, '0x', tokenTotalFeeAmount]
       )
-    : defaultAbiCoder.encode(
-        ['uint256', 'bytes'],
-        [maxSubmissionCost, '0x']
-      )
+    : defaultAbiCoder.encode(['uint256', 'bytes'], [maxSubmissionCost, '0x'])
 
   const router = connectRouter(userL1Wallet)
 
@@ -841,7 +833,9 @@ const getFeeToken = async (inbox: string, parentProvider: any) => {
       bridge,
       parentProvider
     ).nativeToken()
-  } catch {}
+  } catch {
+    // ETH-based chains have no nativeToken()
+  }
 
   return feeToken
 }

@@ -44,26 +44,21 @@ contract L2ERC20Gateway is L2ArbitrumGateway {
      * @param l1ERC20 address of L1 token
      * @return L2 address of a bridged ERC20 token
      */
-    function calculateL2TokenAddress(address l1ERC20)
-        public
-        view
-        virtual
-        override
-        returns (address)
-    {
+    function calculateL2TokenAddress(
+        address l1ERC20
+    ) public view virtual override returns (address) {
         // this method is marked virtual to be overriden in subclasses used in testing
-        return
-            BeaconProxyFactory(beaconProxyFactory).calculateExpectedAddress(
-                address(this),
-                getUserSalt(l1ERC20)
-            );
+        return BeaconProxyFactory(beaconProxyFactory)
+            .calculateExpectedAddress(address(this), getUserSalt(l1ERC20));
     }
 
     function cloneableProxyHash() public view returns (bytes32) {
         return BeaconProxyFactory(beaconProxyFactory).cloneableProxyHash();
     }
 
-    function getUserSalt(address l1ERC20) public pure returns (bytes32) {
+    function getUserSalt(
+        address l1ERC20
+    ) public pure returns (bytes32) {
         return keccak256(abi.encode(l1ERC20));
     }
 

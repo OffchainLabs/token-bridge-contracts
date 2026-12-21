@@ -45,7 +45,7 @@ import {
   ParentToChildMessageGasEstimator,
   ParentToChildMessageStatus,
   ParentTransactionReceipt,
-  ArbitrumNetwork
+  ArbitrumNetwork,
 } from '@arbitrum/sdk'
 import { RollupAdminLogic__factory } from '@arbitrum/sdk/dist/lib/abi/factories/RollupAdminLogic__factory'
 import { getBaseFee } from '@arbitrum/sdk/dist/lib/utils/lib'
@@ -450,7 +450,9 @@ async function _registerGateway(
       [[l1UsdcAddress], [l1UsdcGatewayAddress]]
     )
 
-  const l1ToL2MessageGasEstimate = new ParentToChildMessageGasEstimator(childProvider)
+  const l1ToL2MessageGasEstimate = new ParentToChildMessageGasEstimator(
+    childProvider
+  )
   const retryableParams = await l1ToL2MessageGasEstimate.estimateAll(
     {
       from: l1RouterAddress,

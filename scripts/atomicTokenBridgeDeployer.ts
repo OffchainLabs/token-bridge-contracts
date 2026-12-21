@@ -50,7 +50,7 @@ import {
   ParentToChildMessageGasEstimator,
   ParentToChildMessageStatus,
   ParentTransactionReceipt,
-  ParentContractCallTransactionReceipt
+  ParentContractCallTransactionReceipt,
 } from '@arbitrum/sdk'
 import { exit } from 'process'
 import { getBaseFee } from '@arbitrum/sdk/dist/lib/utils/lib'
@@ -267,10 +267,18 @@ export const createTokenBridge = async (
   const receipt = await (
     await (isYbb
       ? l1TokenBridgeCreator.createYbbTokenBridge(
-          inbox, rollupOwnerAddress, maxGasForContracts, gasPrice, { value }
+          inbox,
+          rollupOwnerAddress,
+          maxGasForContracts,
+          gasPrice,
+          { value }
         )
       : l1TokenBridgeCreator.createTokenBridge(
-          inbox, rollupOwnerAddress, maxGasForContracts, gasPrice, { value }
+          inbox,
+          rollupOwnerAddress,
+          maxGasForContracts,
+          gasPrice,
+          { value }
         ))
   ).wait()
 
@@ -744,7 +752,9 @@ export const registerGateway = async (
 
   const executorAddress = await l1Executor.getAddress()
 
-  const buildCall = (params: OmitTyped<ParentToChildMessageGasParams, 'deposit'>) => {
+  const buildCall = (
+    params: OmitTyped<ParentToChildMessageGasParams, 'deposit'>
+  ) => {
     const routerCalldata =
       L1GatewayRouter__factory.createInterface().encodeFunctionData(
         'setGateways',

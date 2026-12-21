@@ -24,7 +24,8 @@ abstract contract L1ArbitrumGatewayTest is Test {
     address public creditBackAddress = makeAddr("creditBackAddress");
 
     // fuzzer behaves weirdly when it picks up this address which is used internally for issuing cheatcodes
-    address internal constant FOUNDRY_CHEATCODE_ADDRESS = 0x7109709ECfa91a80626fF3989D68f67F5b1DD12D;
+    address internal constant FOUNDRY_CHEATCODE_ADDRESS =
+        0x7109709ECfa91a80626fF3989D68f67F5b1DD12D;
 
     /* solhint-disable func-name-mixedcase */
 
@@ -205,12 +206,9 @@ abstract contract L1ArbitrumGatewayTest is Test {
     ////
     // Helper functions
     ////
-    function buildRouterEncodedData(bytes memory callHookData)
-        internal
-        view
-        virtual
-        returns (bytes memory)
-    {
+    function buildRouterEncodedData(
+        bytes memory callHookData
+    ) internal view virtual returns (bytes memory) {
         bytes memory userEncodedData = abi.encode(maxSubmissionCost, callHookData);
         bytes memory routerEncodedData = abi.encode(user, userEncodedData);
 
@@ -219,12 +217,9 @@ abstract contract L1ArbitrumGatewayTest is Test {
 }
 
 contract L1ArbitrumGatewayMock is L1ArbitrumGateway {
-    function calculateL2TokenAddress(address x)
-        public
-        view
-        override(ITokenGateway, TokenGateway)
-        returns (address)
-    {
+    function calculateL2TokenAddress(
+        address x
+    ) public view override(ITokenGateway, TokenGateway) returns (address) {
         return x;
     }
 }
@@ -248,18 +243,25 @@ contract MockReentrantInbox {
 }
 
 contract MockReentrantERC20 {
-    function balanceOf(address) external returns (uint256) {
+    function balanceOf(
+        address
+    ) external returns (uint256) {
         // re-enter
-        L1ArbitrumGateway(msg.sender).outboundTransferCustomRefund(
-            address(100), address(100), address(100), 2, 2, 3, bytes("")
-        );
+        L1ArbitrumGateway(msg.sender)
+            .outboundTransferCustomRefund(
+                address(100), address(100), address(100), 2, 2, 3, bytes("")
+            );
         return 5;
     }
 
-    function bridgeBurn(address, uint256) external {
+    function bridgeBurn(
+        address,
+        uint256
+    ) external {
         // re-enter
-        L1ArbitrumGateway(msg.sender).outboundTransferCustomRefund(
-            address(100), address(100), address(100), 2, 2, 3, bytes("")
-        );
+        L1ArbitrumGateway(msg.sender)
+            .outboundTransferCustomRefund(
+                address(100), address(100), address(100), 2, 2, 3, bytes("")
+            );
     }
 }

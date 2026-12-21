@@ -11,7 +11,13 @@ interface IMasterVaultFactory {
         address _admin,
         IGatewayRouter _gatewayRouter
     ) external;
-    function deployVault(address token) external returns (address vault);
-    function calculateVaultAddress(address token) external view returns (address);
-    function getVault(address token) external returns (address);
+    function deployVault(
+        address token
+    ) external returns (address vault);
+    function calculateVaultAddress(
+        address token
+    ) external view returns (address);
+    function getVault(
+        address token
+    ) external returns (address);
 }

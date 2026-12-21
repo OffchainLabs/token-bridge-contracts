@@ -3,23 +3,24 @@
 pragma solidity ^0.8.0;
 
 import "./L1ReverseCustomGateway.t.sol";
-import {L1ForceOnlyReverseCustomGateway} from
-    "contracts/tokenbridge/ethereum/gateway/L1ForceOnlyReverseCustomGateway.sol";
+import {
+    L1ForceOnlyReverseCustomGateway
+} from "contracts/tokenbridge/ethereum/gateway/L1ForceOnlyReverseCustomGateway.sol";
 import {
     MintableTestCustomTokenL1,
     ReverseTestCustomTokenL1
 } from "contracts/tokenbridge/test/TestCustomTokenL1.sol";
-import {ERC20PresetMinterPauser} from
-    "@openzeppelin/contracts/token/ERC20/presets/ERC20PresetMinterPauser.sol";
+import {
+    ERC20PresetMinterPauser
+} from "@openzeppelin/contracts/token/ERC20/presets/ERC20PresetMinterPauser.sol";
 
 contract L1ForceOnlyReverseCustomGatewayTest is L1ReverseCustomGatewayTest {
     function setUp() public virtual override {
         inbox = address(new InboxMock());
 
         l1Gateway = new L1ForceOnlyReverseCustomGateway();
-        L1ForceOnlyReverseCustomGateway(address(l1Gateway)).initialize(
-            l2Gateway, router, inbox, owner
-        );
+        L1ForceOnlyReverseCustomGateway(address(l1Gateway))
+            .initialize(l2Gateway, router, inbox, owner);
 
         token = IERC20(address(new TestERC20()));
 
@@ -35,11 +36,10 @@ contract L1ForceOnlyReverseCustomGatewayTest is L1ReverseCustomGatewayTest {
     }
 
     /* solhint-disable func-name-mixedcase */
-    function test_calculateL2TokenAddress(address l1Token, address l2Token)
-        public
-        virtual
-        override
-    {
+    function test_calculateL2TokenAddress(
+        address l1Token,
+        address l2Token
+    ) public virtual override {
         vm.assume(l1Token != FOUNDRY_CHEATCODE_ADDRESS && l2Token != FOUNDRY_CHEATCODE_ADDRESS);
         vm.deal(l1Token, 100 ether);
 
@@ -51,9 +51,10 @@ contract L1ForceOnlyReverseCustomGatewayTest is L1ReverseCustomGatewayTest {
         l2Tokens[0] = l2Token;
 
         vm.prank(owner);
-        uint256 seqNum0 = L1CustomGateway(address(l1Gateway)).forceRegisterTokenToL2{
-            value: retryableCost
-        }(l1Tokens, l2Tokens, maxGas, gasPriceBid, maxSubmissionCost);
+        uint256 seqNum0 = L1CustomGateway(address(l1Gateway))
+        .forceRegisterTokenToL2{value: retryableCost}(
+            l1Tokens, l2Tokens, maxGas, gasPriceBid, maxSubmissionCost
+        );
 
         assertEq(l1Gateway.calculateL2TokenAddress(l1Token), l2Token, "Invalid L2 token address");
     }
@@ -79,9 +80,10 @@ contract L1ForceOnlyReverseCustomGatewayTest is L1ReverseCustomGatewayTest {
         l2Tokens[0] = makeAddr("tokenL2Address");
 
         vm.prank(owner);
-        uint256 seqNum0 = L1CustomGateway(address(l1Gateway)).forceRegisterTokenToL2{
-            value: retryableCost
-        }(l1Tokens, l2Tokens, maxGas, gasPriceBid, maxSubmissionCost);
+        uint256 seqNum0 = L1CustomGateway(address(l1Gateway))
+        .forceRegisterTokenToL2{value: retryableCost}(
+            l1Tokens, l2Tokens, maxGas, gasPriceBid, maxSubmissionCost
+        );
 
         // approve token
         vm.prank(user);
@@ -141,9 +143,10 @@ contract L1ForceOnlyReverseCustomGatewayTest is L1ReverseCustomGatewayTest {
         l2Tokens[0] = makeAddr("tokenL2Address");
 
         vm.prank(owner);
-        uint256 seqNum0 = L1CustomGateway(address(l1Gateway)).forceRegisterTokenToL2{
-            value: retryableCost
-        }(l1Tokens, l2Tokens, maxGas, gasPriceBid, maxSubmissionCost);
+        uint256 seqNum0 = L1CustomGateway(address(l1Gateway))
+        .forceRegisterTokenToL2{value: retryableCost}(
+            l1Tokens, l2Tokens, maxGas, gasPriceBid, maxSubmissionCost
+        );
 
         // approve token
         vm.prank(user);
@@ -204,9 +207,10 @@ contract L1ForceOnlyReverseCustomGatewayTest is L1ReverseCustomGatewayTest {
         l2Tokens[0] = makeAddr("tokenL2Address");
 
         vm.prank(owner);
-        uint256 seqNum0 = L1CustomGateway(address(l1Gateway)).forceRegisterTokenToL2{
-            value: retryableCost
-        }(l1Tokens, l2Tokens, maxGas, gasPriceBid, maxSubmissionCost);
+        uint256 seqNum0 = L1CustomGateway(address(l1Gateway))
+        .forceRegisterTokenToL2{value: retryableCost}(
+            l1Tokens, l2Tokens, maxGas, gasPriceBid, maxSubmissionCost
+        );
 
         vm.prank(router);
         vm.expectRevert("ERC20: burn amount exceeds balance");
@@ -288,18 +292,27 @@ contract L1ForceOnlyReverseCustomGatewayTest is L1ReverseCustomGatewayTest {
         );
     }
 
-    function test_registerTokenToL2(address, address l2Token) public virtual override {
+    function test_registerTokenToL2(
+        address,
+        address l2Token
+    ) public virtual override {
         vm.expectRevert("REGISTER_TOKEN_ON_L2_DISABLED");
         L1CustomGateway(address(l1Gateway)).registerTokenToL2{value: retryableCost}(
             l2Token, maxGas, gasPriceBid, maxSubmissionCost
         );
     }
 
-    function test_registerTokenToL2_CustomRefund(address, address) public virtual override {
+    function test_registerTokenToL2_CustomRefund(
+        address,
+        address
+    ) public virtual override {
         0; // N/A
     }
 
-    function test_registerTokenToL2_UpdateToSameAddress(address, address) public virtual override {
+    function test_registerTokenToL2_UpdateToSameAddress(
+        address,
+        address
+    ) public virtual override {
         0; // N/A
     }
 

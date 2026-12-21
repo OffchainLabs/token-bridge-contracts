@@ -12,7 +12,9 @@ library CreationCodeHelper {
      * @param runtimeCode Deployed bytecode to which constructor bytecode will be prepended
      * @return Creation code of a new contract
      */
-    function getCreationCodeFor(bytes memory runtimeCode) internal pure returns (bytes memory) {
+    function getCreationCodeFor(
+        bytes memory runtimeCode
+    ) internal pure returns (bytes memory) {
         return abi.encodePacked(
             hex"608060405234801561001057600080fd5b50",
             hex"61",

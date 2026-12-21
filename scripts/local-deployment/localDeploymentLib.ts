@@ -59,7 +59,9 @@ export const deployCreate2Factory = async (
  * @param l2Url
  * @returns
  */
-export const setupTokenBridgeInLocalEnv = async (opts?: { isYbb?: boolean }) => {
+export const setupTokenBridgeInLocalEnv = async (opts?: {
+  isYbb?: boolean
+}) => {
   // set RPCs either from env vars or use defaults
   let parentRpc = process.env['PARENT_RPC'] as string
   let childRpc = process.env['CHILD_RPC'] as string
@@ -274,9 +276,11 @@ export const getLocalNetwork = async (
 
   let nativeToken: string | undefined = undefined
   try {
-    nativeToken = await IERC20Bridge__factory.connect(data.bridge, l1Provider).nativeToken()
-  }
-  catch {}
+    nativeToken = await IERC20Bridge__factory.connect(
+      data.bridge,
+      l1Provider
+    ).nativeToken()
+  } catch {}
 
   const l2Network: ArbitrumNetwork = {
     nativeToken,
@@ -293,7 +297,7 @@ export const getLocalNetwork = async (
     isCustom: true,
     name: 'OrbitLocal',
     retryableLifetimeSeconds: 7 * 24 * 60 * 60,
-    isTestnet: true
+    isTestnet: true,
   }
   return {
     l2Network,

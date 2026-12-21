@@ -33,7 +33,9 @@ contract Cloneable is ICloneable {
         return isMasterCopy;
     }
 
-    function safeSelfDestruct(address payable dest) internal {
+    function safeSelfDestruct(
+        address payable dest
+    ) internal {
         require(!isMasterCopy, NOT_CLONE);
         selfdestruct(dest);
     }

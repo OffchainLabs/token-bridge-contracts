@@ -55,7 +55,9 @@ contract MasterVaultFeesTest is MasterVaultCoreTest {
         vault.distributePerformanceFee();
         uint256 vaultBalAfter = token.balanceOf(address(vault));
         assertEq(token.balanceOf(beneficiaryAddr), 10e18, "beneficiary should receive profit");
-        assertEq(vaultBalBefore - vaultBalAfter, 10e18, "vault should lose exactly the profit amount");
+        assertEq(
+            vaultBalBefore - vaultBalAfter, 10e18, "vault should lose exactly the profit amount"
+        );
     }
 
     function test_distributePerformanceFee_allProfitInSubVault() public {
@@ -73,7 +75,11 @@ contract MasterVaultFeesTest is MasterVaultCoreTest {
         // This would still succeed, so this is more about ensuring overall correctness.
         assertEq(token.balanceOf(beneficiaryAddr), profit, "beneficiary receives full profit");
         assertEq(token.balanceOf(address(vault)), 0, "should take all idle from vault");
-        assertEq(token.balanceOf(address(vault.subVault())), 100e18, "should withdraw only profit from subvault");
+        assertEq(
+            token.balanceOf(address(vault.subVault())),
+            100e18,
+            "should withdraw only profit from subvault"
+        );
     }
 
     function test_distributePerformanceFee_allProfitIdle_noSubVaultWithdraw() public {

@@ -27,9 +27,8 @@ contract L1WethGatewayTest is L1ArbitrumExtendedGatewayTest {
         inbox = address(new InboxMock());
 
         l1Gateway = new L1WethGateway();
-        L1WethGateway(payable(address(l1Gateway))).initialize(
-            l2Gateway, router, inbox, L1_WETH, L2_WETH
-        );
+        L1WethGateway(payable(address(l1Gateway)))
+            .initialize(l2Gateway, router, inbox, L1_WETH, L2_WETH);
 
         maxSubmissionCost = 20;
         retryableCost = maxSubmissionCost + gasPriceBid * maxGas;
@@ -75,21 +74,27 @@ contract L1WethGatewayTest is L1ArbitrumExtendedGatewayTest {
         );
     }
 
-    function test_getExternalCall_Redirected(uint256 exitNum, address initialDest, address newDest)
-        public
-        override
-    {
+    function test_getExternalCall_Redirected(
+        uint256 exitNum,
+        address initialDest,
+        address newDest
+    ) public override {
         // N/A
     }
 
-    function test_transferExitAndCall(uint256, address, address) public override {
+    function test_transferExitAndCall(
+        uint256,
+        address,
+        address
+    ) public override {
         // do it
         address initialDestination = makeAddr("initialDestination");
         vm.prank(initialDestination);
         vm.expectRevert("TRADABLE_EXIT_TEMP_DISABLED");
-        L1ArbitrumExtendedGateway(address(l1Gateway)).transferExitAndCall(
-            1, initialDestination, makeAddr("newDestination"), bytes(""), bytes("")
-        );
+        L1ArbitrumExtendedGateway(address(l1Gateway))
+            .transferExitAndCall(
+                1, initialDestination, makeAddr("newDestination"), bytes(""), bytes("")
+            );
     }
 
     function test_transferExitAndCall_EmptyData_Redirected(
@@ -99,44 +104,49 @@ contract L1WethGatewayTest is L1ArbitrumExtendedGatewayTest {
         // N/A
     }
 
-    function test_transferExitAndCall_NonEmptyData(uint256 exitNum, address initialDestination)
-        public
-        override
-    {
+    function test_transferExitAndCall_NonEmptyData(
+        uint256 exitNum,
+        address initialDestination
+    ) public override {
         bytes memory data = abi.encode("fun()");
         vm.prank(initialDestination);
         vm.expectRevert("TRADABLE_EXIT_TEMP_DISABLED");
-        L1ArbitrumExtendedGateway(address(l1Gateway)).transferExitAndCall(
-            exitNum, initialDestination, makeAddr("newDestination"), bytes(""), data
-        );
+        L1ArbitrumExtendedGateway(address(l1Gateway))
+            .transferExitAndCall(
+                exitNum, initialDestination, makeAddr("newDestination"), bytes(""), data
+            );
     }
 
-    function test_transferExitAndCall_NonEmptyData_Redirected(uint256, address) public override {
+    function test_transferExitAndCall_NonEmptyData_Redirected(
+        uint256,
+        address
+    ) public override {
         // N/A
     }
 
-    function test_transferExitAndCall_revert_ToNotContract(address initialDestination)
-        public
-        override
-    {
+    function test_transferExitAndCall_revert_ToNotContract(
+        address initialDestination
+    ) public override {
         bytes memory data = abi.encode("execute()");
         address nonContractNewDestination = address(15);
 
         vm.prank(initialDestination);
         vm.expectRevert("TRADABLE_EXIT_TEMP_DISABLED");
-        L1ArbitrumExtendedGateway(address(l1Gateway)).transferExitAndCall(
-            4, initialDestination, nonContractNewDestination, "", data
-        );
+        L1ArbitrumExtendedGateway(address(l1Gateway))
+            .transferExitAndCall(4, initialDestination, nonContractNewDestination, "", data);
     }
 
-    function test_transferExitAndCall_revert_TransferHookFail(uint256, address) public override {
+    function test_transferExitAndCall_revert_TransferHookFail(
+        uint256,
+        address
+    ) public override {
         // N/A
     }
 
-    function test_transferExitAndCall_revert_TransferHookFail_Redirected(uint256, address)
-        public
-        override
-    {
+    function test_transferExitAndCall_revert_TransferHookFail_Redirected(
+        uint256,
+        address
+    ) public override {
         // N/A
     }
 
@@ -144,7 +154,9 @@ contract L1WethGatewayTest is L1ArbitrumExtendedGatewayTest {
         assertEq(l1Gateway.calculateL2TokenAddress(L1_WETH), L2_WETH, "Invalid L2 token address");
     }
 
-    function test_calculateL2TokenAddress(address l1Token) public virtual {
+    function test_calculateL2TokenAddress(
+        address l1Token
+    ) public virtual {
         vm.assume(l1Token != L1_WETH);
         assertEq(l1Gateway.calculateL2TokenAddress(l1Token), address(0), "Invalid L2 token address");
     }

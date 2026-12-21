@@ -21,12 +21,7 @@ module.exports = {
   },
   overrides: [
     {
-      files: [
-        'test/**/*.ts',
-        'test/**/*.tsx',
-        'scripts/**/*.ts',
-        'scripts/**/*.tsx',
-      ],
+      files: ['test/**/*.ts'],
       parser: '@typescript-eslint/parser',
       parserOptions: {
         project: 'tsconfig.json',
@@ -60,6 +55,7 @@ module.exports = {
           },
         ],
         'no-implicit-coercion': 'error',
+        '@typescript-eslint/no-floating-promises': 'error',
       },
     },
   ],

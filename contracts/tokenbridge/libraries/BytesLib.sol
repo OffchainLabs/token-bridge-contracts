@@ -12,7 +12,10 @@ pragma solidity ^0.8.0;
 
 /* solhint-disable no-inline-assembly */
 library BytesLib {
-    function toAddress(bytes memory _bytes, uint256 _start) internal pure returns (address) {
+    function toAddress(
+        bytes memory _bytes,
+        uint256 _start
+    ) internal pure returns (address) {
         require(_bytes.length >= (_start + 20), "Read out of bounds");
         address tempAddress;
 
@@ -23,7 +26,10 @@ library BytesLib {
         return tempAddress;
     }
 
-    function toUint8(bytes memory _bytes, uint256 _start) internal pure returns (uint8) {
+    function toUint8(
+        bytes memory _bytes,
+        uint256 _start
+    ) internal pure returns (uint8) {
         require(_bytes.length >= (_start + 1), "Read out of bounds");
         uint8 tempUint;
 
@@ -34,7 +40,10 @@ library BytesLib {
         return tempUint;
     }
 
-    function toUint(bytes memory _bytes, uint256 _start) internal pure returns (uint256) {
+    function toUint(
+        bytes memory _bytes,
+        uint256 _start
+    ) internal pure returns (uint256) {
         require(_bytes.length >= (_start + 32), "Read out of bounds");
         uint256 tempUint;
 
@@ -45,7 +54,10 @@ library BytesLib {
         return tempUint;
     }
 
-    function toBytes32(bytes memory _bytes, uint256 _start) internal pure returns (bytes32) {
+    function toBytes32(
+        bytes memory _bytes,
+        uint256 _start
+    ) internal pure returns (bytes32) {
         require(_bytes.length >= (_start + 32), "Read out of bounds");
         bytes32 tempBytes32;
 

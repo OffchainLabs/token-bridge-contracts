@@ -32,7 +32,9 @@ import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol
 contract L1OrbitUSDCGateway is L1USDCGateway {
     using SafeERC20 for IERC20;
 
-    function _parseUserEncodedData(bytes memory data)
+    function _parseUserEncodedData(
+        bytes memory data
+    )
         internal
         pure
         override
@@ -60,9 +62,7 @@ contract L1OrbitUSDCGateway is L1USDCGateway {
             tokenTotalFeeAmount,
             0,
             L2GasParams({
-                _maxSubmissionCost: _maxSubmissionCost,
-                _maxGas: _maxGas,
-                _gasPriceBid: _gasPriceBid
+                _maxSubmissionCost: _maxSubmissionCost, _maxGas: _maxGas, _gasPriceBid: _gasPriceBid
             }),
             _data
         );
@@ -88,22 +88,24 @@ contract L1OrbitUSDCGateway is L1USDCGateway {
             uint256 inboxNativeTokenBalance = IERC20(nativeFeeToken).balanceOf(_inbox);
             if (inboxNativeTokenBalance < _totalFeeAmount) {
                 address transferFrom = isRouter(msg.sender) ? _user : msg.sender;
-                IERC20(nativeFeeToken).safeTransferFrom(
-                    transferFrom, _inbox, _totalFeeAmount - inboxNativeTokenBalance
-                );
+                IERC20(nativeFeeToken)
+                    .safeTransferFrom(
+                        transferFrom, _inbox, _totalFeeAmount - inboxNativeTokenBalance
+                    );
             }
         }
 
-        return IERC20Inbox(_inbox).createRetryableTicket(
-            _to,
-            _l2CallValue,
-            _maxSubmissionCost,
-            _refundTo,
-            _user,
-            _maxGas,
-            _gasPriceBid,
-            _totalFeeAmount,
-            _data
-        );
+        return IERC20Inbox(_inbox)
+            .createRetryableTicket(
+                _to,
+                _l2CallValue,
+                _maxSubmissionCost,
+                _refundTo,
+                _user,
+                _maxGas,
+                _gasPriceBid,
+                _totalFeeAmount,
+                _data
+            );
     }
 }

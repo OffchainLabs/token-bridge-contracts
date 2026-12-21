@@ -65,7 +65,9 @@ contract MasterVaultHandler is Test {
 
     /// @notice Deposit assets into the MasterVault via the gateway user
     /// @dev    Bounds amount to [1, 1e30] to stay within reasonable range
-    function deposit(uint256 amount) external updateRandom {
+    function deposit(
+        uint256 amount
+    ) external updateRandom {
         amount = bound(amount, 1, 1e30);
 
         vm.prank(user);
@@ -81,7 +83,9 @@ contract MasterVaultHandler is Test {
 
     /// @notice Redeem shares from the MasterVault as user
     /// @dev    Bounds shares to [1, user balance]
-    function redeem(uint256 shares) external updateRandom {
+    function redeem(
+        uint256 shares
+    ) external updateRandom {
         uint256 bal = vault.balanceOf(user);
         if (bal == 0) return;
         shares = bound(shares, 1, bal);
@@ -134,28 +138,36 @@ contract MasterVaultHandler is Test {
     // --- Manager actions ---
 
     /// @notice Set target allocation (bounded 0 to 1e18)
-    function setTargetAllocation(uint256 seed) external updateRandom {
+    function setTargetAllocation(
+        uint256 seed
+    ) external updateRandom {
         uint64 alloc = uint64(bound(seed, 0, 1e18));
         vault.setTargetAllocationWad(alloc);
         ghost_callCount[this.setTargetAllocation.selector]++;
     }
 
     /// @notice Set maxWithdraw limit on the subvault
-    function capSubVaultMaxWithdraw(uint256 lim) external updateRandom {
+    function capSubVaultMaxWithdraw(
+        uint256 lim
+    ) external updateRandom {
         lim = bound(lim, 1, type(uint128).max);
         subVault.setMaxWithdrawLimit(lim);
         ghost_callCount[this.capSubVaultMaxWithdraw.selector]++;
     }
 
     /// @notice Set maxDeposit limit on the subvault
-    function capSubVaultMaxDeposit(uint256 lim) external updateRandom {
+    function capSubVaultMaxDeposit(
+        uint256 lim
+    ) external updateRandom {
         lim = bound(lim, 1, type(uint128).max);
         subVault.setMaxDepositLimit(lim);
         ghost_callCount[this.capSubVaultMaxDeposit.selector]++;
     }
 
     /// @notice Set maxRedeem limit on the subvault
-    function capSubVaultMaxRedeem(uint256 lim) external updateRandom {
+    function capSubVaultMaxRedeem(
+        uint256 lim
+    ) external updateRandom {
         lim = bound(lim, 1, type(uint128).max);
         subVault.setMaxRedeemLimit(lim);
         ghost_callCount[this.capSubVaultMaxRedeem.selector]++;
@@ -174,7 +186,9 @@ contract MasterVaultWithManipulationHandler is MasterVaultHandler {
     // --- Environment manipulation ---
 
     /// @notice Send tokens directly to the subvault (simulates yield / A increases)
-    function simulateSubVaultProfit(uint256 amt) external updateRandom {
+    function simulateSubVaultProfit(
+        uint256 amt
+    ) external updateRandom {
         amt = bound(amt, 1, 1e24);
         token.mintAmount(amt);
         token.transfer(address(subVault), amt);
@@ -183,7 +197,9 @@ contract MasterVaultWithManipulationHandler is MasterVaultHandler {
     }
 
     /// @notice Remove tokens from the subvault (simulates loss / A decreases)
-    function simulateSubVaultLoss(uint256 amt) external updateRandom {
+    function simulateSubVaultLoss(
+        uint256 amt
+    ) external updateRandom {
         uint256 subBal = token.balanceOf(address(subVault));
         if (subBal == 0) return;
         amt = bound(amt, 1, subBal);
@@ -195,14 +211,18 @@ contract MasterVaultWithManipulationHandler is MasterVaultHandler {
     }
 
     /// @notice Mint shares without backing assets on FuzzSubVault (T increases, A < T)
-    function inflateSubVaultShares(uint256 amt) external updateRandom {
+    function inflateSubVaultShares(
+        uint256 amt
+    ) external updateRandom {
         amt = bound(amt, 1, 1e24);
         subVault.adminMint(address(vault), amt);
         ghost_callCount[this.inflateSubVaultShares.selector]++;
     }
 
     /// @notice Burn shares without withdrawing assets on FuzzSubVault (T decreases, A > T)
-    function deflateSubVaultShares(uint256 amt) external updateRandom {
+    function deflateSubVaultShares(
+        uint256 amt
+    ) external updateRandom {
         uint256 vaultShares = subVault.balanceOf(address(vault));
         if (vaultShares == 0) return;
         amt = bound(amt, 1, vaultShares);
@@ -213,35 +233,45 @@ contract MasterVaultWithManipulationHandler is MasterVaultHandler {
     // --- Rounding error manipulation ---
 
     /// @notice Set deposit rounding error on the subvault (0–10% in wad)
-    function setDepositError(uint256 seed) external updateRandom {
+    function setDepositError(
+        uint256 seed
+    ) external updateRandom {
         uint256 wad = bound(seed, 0, 1e17);
         subVault.setDepositErrorWad(wad);
         ghost_callCount[this.setDepositError.selector]++;
     }
 
     /// @notice Set withdraw rounding error on the subvault (0–10% in wad)
-    function setWithdrawError(uint256 seed) external updateRandom {
+    function setWithdrawError(
+        uint256 seed
+    ) external updateRandom {
         uint256 wad = bound(seed, 0, 1e17);
         subVault.setWithdrawErrorWad(wad);
         ghost_callCount[this.setWithdrawError.selector]++;
     }
 
     /// @notice Set redeem rounding error on the subvault (0–10% in wad)
-    function setRedeemError(uint256 seed) external updateRandom {
+    function setRedeemError(
+        uint256 seed
+    ) external updateRandom {
         uint256 wad = bound(seed, 0, 1e17);
         subVault.setRedeemErrorWad(wad);
         ghost_callCount[this.setRedeemError.selector]++;
     }
 
     /// @notice Set previewMint rounding error on the subvault (0–10% in wad)
-    function setPreviewMintError(uint256 seed) external updateRandom {
+    function setPreviewMintError(
+        uint256 seed
+    ) external updateRandom {
         uint256 wad = bound(seed, 0, 1e17);
         subVault.setPreviewMintErrorWad(wad);
         ghost_callCount[this.setPreviewMintError.selector]++;
     }
 
     /// @notice Set previewRedeem rounding error on the subvault (0–10% in wad)
-    function setPreviewRedeemError(uint256 seed) external updateRandom {
+    function setPreviewRedeemError(
+        uint256 seed
+    ) external updateRandom {
         uint256 wad = bound(seed, 0, 1e17);
         subVault.setPreviewRedeemErrorWad(wad);
         ghost_callCount[this.setPreviewRedeemError.selector]++;

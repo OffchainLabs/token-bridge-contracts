@@ -9,8 +9,9 @@ import {L2GatewayToken} from "contracts/tokenbridge/libraries/L2GatewayToken.sol
 import {aeWETH} from "contracts/tokenbridge/libraries/aeWETH.sol";
 import {AddressAliasHelper} from "contracts/tokenbridge/libraries/AddressAliasHelper.sol";
 import {ProxyAdmin} from "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol";
-import {TransparentUpgradeableProxy} from
-    "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol";
+import {
+    TransparentUpgradeableProxy
+} from "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol";
 
 contract L2WethGatewayTest is L2ArbitrumGatewayTest {
     L2WethGateway public l2WethGateway;

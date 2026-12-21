@@ -2,9 +2,7 @@
 pragma solidity ^0.8.0;
 
 import {MasterVaultCoreTest} from "../MasterVaultCore.t.sol";
-import {
-    DefaultSubVault
-} from "contracts/tokenbridge/libraries/vault/MasterVaultFactory.sol";
+import {DefaultSubVault} from "contracts/tokenbridge/libraries/vault/MasterVaultFactory.sol";
 
 contract MasterVaultDefaultSubVaultTest is MasterVaultCoreTest {
     function test_defaultSubVault_withdraw_onlyMasterVault() public {

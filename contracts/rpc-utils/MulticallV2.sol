@@ -17,15 +17,15 @@ contract Multicall2 {
         address target;
         bytes callData;
     }
+
     struct Result {
         bool success;
         bytes returnData;
     }
 
-    function aggregate(Call[] memory calls)
-        public
-        returns (uint256 blockNumber, bytes[] memory returnData)
-    {
+    function aggregate(
+        Call[] memory calls
+    ) public returns (uint256 blockNumber, bytes[] memory returnData) {
         blockNumber = block.number;
         returnData = new bytes[](calls.length);
         for (uint256 i = 0; i < calls.length; i++) {
@@ -35,18 +35,15 @@ contract Multicall2 {
         }
     }
 
-    function blockAndAggregate(Call[] memory calls)
-        public
-        returns (
-            uint256 blockNumber,
-            bytes32 blockHash,
-            Result[] memory returnData
-        )
-    {
+    function blockAndAggregate(
+        Call[] memory calls
+    ) public returns (uint256 blockNumber, bytes32 blockHash, Result[] memory returnData) {
         (blockNumber, blockHash, returnData) = tryBlockAndAggregate(true, calls);
     }
 
-    function getBlockHash(uint256 blockNumber) public view returns (bytes32 blockHash) {
+    function getBlockHash(
+        uint256 blockNumber
+    ) public view returns (bytes32 blockHash) {
         blockHash = blockhash(blockNumber);
     }
 
@@ -70,7 +67,9 @@ contract Multicall2 {
         timestamp = block.timestamp;
     }
 
-    function getEthBalance(address addr) public view returns (uint256 balance) {
+    function getEthBalance(
+        address addr
+    ) public view returns (uint256 balance) {
         balance = addr.balance;
     }
 
@@ -78,16 +77,17 @@ contract Multicall2 {
         blockHash = blockhash(block.number - 1);
     }
 
-    function tryAggregateGasRation(bool requireSuccess, Call[] memory calls)
-        public
-        returns (Result[] memory returnData)
-    {
+    function tryAggregateGasRation(
+        bool requireSuccess,
+        Call[] memory calls
+    ) public returns (Result[] memory returnData) {
         returnData = new Result[](calls.length);
         uint256 gasPerCall = gasleft() / calls.length;
         for (uint256 i = 0; i < calls.length; i++) {
-            (bool success, bytes memory ret) = calls[i].target.call{
-                gas: gasleft() > gasPerCall ? gasPerCall : gasleft()
-            }(calls[i].callData);
+            (bool success, bytes memory ret) = calls[i].target
+            .call{gas: gasleft() > gasPerCall ? gasPerCall : gasleft()}(
+                calls[i].callData
+            );
 
             if (requireSuccess) {
                 require(success, "Multicall2 aggregate: call failed");
@@ -97,10 +97,10 @@ contract Multicall2 {
         }
     }
 
-    function tryAggregate(bool requireSuccess, Call[] memory calls)
-        public
-        returns (Result[] memory returnData)
-    {
+    function tryAggregate(
+        bool requireSuccess,
+        Call[] memory calls
+    ) public returns (Result[] memory returnData) {
         returnData = new Result[](calls.length);
         for (uint256 i = 0; i < calls.length; i++) {
             (bool success, bytes memory ret) = calls[i].target.call(calls[i].callData);
@@ -113,14 +113,10 @@ contract Multicall2 {
         }
     }
 
-    function tryBlockAndAggregate(bool requireSuccess, Call[] memory calls)
-        public
-        returns (
-            uint256 blockNumber,
-            bytes32 blockHash,
-            Result[] memory returnData
-        )
-    {
+    function tryBlockAndAggregate(
+        bool requireSuccess,
+        Call[] memory calls
+    ) public returns (uint256 blockNumber, bytes32 blockHash, Result[] memory returnData) {
         blockNumber = block.number;
         blockHash = blockhash(block.number);
         returnData = tryAggregate(requireSuccess, calls);
@@ -133,15 +129,15 @@ contract ArbMulticall2 {
         address target;
         bytes callData;
     }
+
     struct Result {
         bool success;
         bytes returnData;
     }
 
-    function aggregate(Call[] memory calls)
-        public
-        returns (uint256 blockNumber, bytes[] memory returnData)
-    {
+    function aggregate(
+        Call[] memory calls
+    ) public returns (uint256 blockNumber, bytes[] memory returnData) {
         blockNumber = ArbSys(address(100)).arbBlockNumber();
         returnData = new bytes[](calls.length);
         for (uint256 i = 0; i < calls.length; i++) {
@@ -151,18 +147,15 @@ contract ArbMulticall2 {
         }
     }
 
-    function blockAndAggregate(Call[] memory calls)
-        public
-        returns (
-            uint256 blockNumber,
-            bytes32 blockHash,
-            Result[] memory returnData
-        )
-    {
+    function blockAndAggregate(
+        Call[] memory calls
+    ) public returns (uint256 blockNumber, bytes32 blockHash, Result[] memory returnData) {
         (blockNumber, blockHash, returnData) = tryBlockAndAggregate(true, calls);
     }
 
-    function getBlockHash(uint256 blockNumber) public view returns (bytes32 blockHash) {
+    function getBlockHash(
+        uint256 blockNumber
+    ) public view returns (bytes32 blockHash) {
         blockHash = blockhash(blockNumber);
     }
 
@@ -190,7 +183,9 @@ contract ArbMulticall2 {
         timestamp = block.timestamp;
     }
 
-    function getEthBalance(address addr) public view returns (uint256 balance) {
+    function getEthBalance(
+        address addr
+    ) public view returns (uint256 balance) {
         balance = addr.balance;
     }
 
@@ -198,16 +193,17 @@ contract ArbMulticall2 {
         blockHash = blockhash(block.number - 1);
     }
 
-    function tryAggregateGasRation(bool requireSuccess, Call[] memory calls)
-        public
-        returns (Result[] memory returnData)
-    {
+    function tryAggregateGasRation(
+        bool requireSuccess,
+        Call[] memory calls
+    ) public returns (Result[] memory returnData) {
         returnData = new Result[](calls.length);
         uint256 gasPerCall = gasleft() / calls.length;
         for (uint256 i = 0; i < calls.length; i++) {
-            (bool success, bytes memory ret) = calls[i].target.call{
-                gas: gasleft() > gasPerCall ? gasPerCall : gasleft()
-            }(calls[i].callData);
+            (bool success, bytes memory ret) = calls[i].target
+            .call{gas: gasleft() > gasPerCall ? gasPerCall : gasleft()}(
+                calls[i].callData
+            );
 
             if (requireSuccess) {
                 require(success, "Multicall2 aggregate: call failed");
@@ -217,10 +213,10 @@ contract ArbMulticall2 {
         }
     }
 
-    function tryAggregate(bool requireSuccess, Call[] memory calls)
-        public
-        returns (Result[] memory returnData)
-    {
+    function tryAggregate(
+        bool requireSuccess,
+        Call[] memory calls
+    ) public returns (Result[] memory returnData) {
         returnData = new Result[](calls.length);
         for (uint256 i = 0; i < calls.length; i++) {
             (bool success, bytes memory ret) = calls[i].target.call(calls[i].callData);
@@ -233,14 +229,10 @@ contract ArbMulticall2 {
         }
     }
 
-    function tryBlockAndAggregate(bool requireSuccess, Call[] memory calls)
-        public
-        returns (
-            uint256 blockNumber,
-            bytes32 blockHash,
-            Result[] memory returnData
-        )
-    {
+    function tryBlockAndAggregate(
+        bool requireSuccess,
+        Call[] memory calls
+    ) public returns (uint256 blockNumber, bytes32 blockHash, Result[] memory returnData) {
         blockNumber = ArbSys(address(100)).arbBlockNumber();
         blockHash = blockhash(block.number);
         returnData = tryAggregate(requireSuccess, calls);

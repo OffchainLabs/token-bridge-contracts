@@ -21,15 +21,15 @@ pragma solidity ^0.8.0;
 import "../libraries/BytesParser.sol";
 
 contract TestBytesParser {
-    function bytesToString(bytes memory input)
-        public
-        pure
-        returns (bool success, string memory res)
-    {
+    function bytesToString(
+        bytes memory input
+    ) public pure returns (bool success, string memory res) {
         return BytesParser.toString(input);
     }
 
-    function bytesToUint8(bytes memory input) public pure returns (bool, uint8) {
+    function bytesToUint8(
+        bytes memory input
+    ) public pure returns (bool, uint8) {
         return BytesParser.toUint8(input);
     }
 }

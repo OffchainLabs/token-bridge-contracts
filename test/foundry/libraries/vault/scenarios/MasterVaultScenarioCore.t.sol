@@ -19,14 +19,20 @@ contract MasterVaultScenarioCoreTest is MasterVaultCoreTest {
         vault.setBeneficiary(beneficiaryAddress);
     }
 
-    function _mintTokens(address _user, uint256 _amount) internal {
+    function _mintTokens(
+        address _user,
+        uint256 _amount
+    ) internal {
         vm.prank(_user);
         token.mintAmount(_amount);
         if (_user == userA) userAInitialBalance = token.balanceOf(userA);
         if (_user == userB) userBInitialBalance = token.balanceOf(userB);
     }
 
-    function _deposit(address _user, uint256 _amount) internal returns (uint256) {
+    function _deposit(
+        address _user,
+        uint256 _amount
+    ) internal returns (uint256) {
         vm.prank(_user);
         token.transfer(user, _amount);
 
@@ -39,7 +45,10 @@ contract MasterVaultScenarioCoreTest is MasterVaultCoreTest {
         return shares;
     }
 
-    function _redeem(address _user, uint256 _shares) internal returns (uint256) {
+    function _redeem(
+        address _user,
+        uint256 _shares
+    ) internal returns (uint256) {
         vm.prank(_user);
         vault.transfer(user, _shares);
 
@@ -51,7 +60,9 @@ contract MasterVaultScenarioCoreTest is MasterVaultCoreTest {
         return assets;
     }
 
-    function _simulateProfit(uint256 _amount) internal {
+    function _simulateProfit(
+        uint256 _amount
+    ) internal {
         token.mintAmount(_amount);
         if (vault.targetAllocationWad() > 0) {
             token.transfer(address(vault.subVault()), _amount);
@@ -60,7 +71,9 @@ contract MasterVaultScenarioCoreTest is MasterVaultCoreTest {
         }
     }
 
-    function _simulateLoss(uint256 _amount) internal {
+    function _simulateLoss(
+        uint256 _amount
+    ) internal {
         if (vault.targetAllocationWad() > 0) {
             vm.prank(address(vault.subVault()));
         } else {
@@ -73,9 +86,11 @@ contract MasterVaultScenarioCoreTest is MasterVaultCoreTest {
         vault.distributePerformanceFee();
     }
 
-    function _checkHoldings(uint256 _expectedA, uint256 _expectedB, uint256 _expectedBeneficiary)
-        internal
-    {
+    function _checkHoldings(
+        uint256 _expectedA,
+        uint256 _expectedB,
+        uint256 _expectedBeneficiary
+    ) internal {
         assertEq(token.balanceOf(userA), _expectedA, "User A balance mismatch");
         assertEq(token.balanceOf(userB), _expectedB, "User B balance mismatch");
         assertEq(

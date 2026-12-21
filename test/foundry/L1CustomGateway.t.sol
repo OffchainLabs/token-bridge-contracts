@@ -51,7 +51,10 @@ contract L1CustomGatewayTest is L1ArbitrumExtendedGatewayTest {
         return address(token);
     }
 
-    function test_calculateL2TokenAddress(address l1Token, address l2Token) public virtual {
+    function test_calculateL2TokenAddress(
+        address l1Token,
+        address l2Token
+    ) public virtual {
         vm.assume(l1Token != FOUNDRY_CHEATCODE_ADDRESS && l2Token != FOUNDRY_CHEATCODE_ADDRESS);
         vm.deal(l1Token, 100 ether);
 
@@ -101,9 +104,10 @@ contract L1CustomGatewayTest is L1ArbitrumExtendedGatewayTest {
 
         // register token to gateway
         vm.prank(owner);
-        uint256 seqNum = L1CustomGateway(address(l1Gateway)).forceRegisterTokenToL2{
-            value: retryableCost
-        }(l1Tokens, l2Tokens, maxGas, gasPriceBid, maxSubmissionCost);
+        uint256 seqNum = L1CustomGateway(address(l1Gateway))
+        .forceRegisterTokenToL2{value: retryableCost}(
+            l1Tokens, l2Tokens, maxGas, gasPriceBid, maxSubmissionCost
+        );
 
         ///// checks
         assertEq(
@@ -177,9 +181,10 @@ contract L1CustomGatewayTest is L1ArbitrumExtendedGatewayTest {
             address(token), abi.encodeWithSignature("isArbitrumEnabled()"), abi.encode(uint8(0xb1))
         );
         vm.prank(address(token));
-        uint256 seqNum0 = L1CustomGateway(address(l1Gateway)).registerTokenToL2{
-            value: retryableCost
-        }(makeAddr("tokenL2Address"), maxGas, gasPriceBid, maxSubmissionCost, creditBackAddress);
+        uint256 seqNum0 = L1CustomGateway(address(l1Gateway))
+        .registerTokenToL2{value: retryableCost}(
+            makeAddr("tokenL2Address"), maxGas, gasPriceBid, maxSubmissionCost, creditBackAddress
+        );
 
         // approve token
         vm.prank(user);
@@ -239,9 +244,10 @@ contract L1CustomGatewayTest is L1ArbitrumExtendedGatewayTest {
             address(token), abi.encodeWithSignature("isArbitrumEnabled()"), abi.encode(uint8(0xb1))
         );
         vm.prank(address(token));
-        uint256 seqNum0 = L1CustomGateway(address(l1Gateway)).registerTokenToL2{
-            value: retryableCost
-        }(makeAddr("tokenL2Address"), maxGas, gasPriceBid, maxSubmissionCost, creditBackAddress);
+        uint256 seqNum0 = L1CustomGateway(address(l1Gateway))
+        .registerTokenToL2{value: retryableCost}(
+            makeAddr("tokenL2Address"), maxGas, gasPriceBid, maxSubmissionCost, creditBackAddress
+        );
 
         // approve token
         vm.prank(user);
@@ -379,7 +385,10 @@ contract L1CustomGatewayTest is L1ArbitrumExtendedGatewayTest {
         );
     }
 
-    function test_registerTokenToL2(address l1Token, address l2Token) public virtual {
+    function test_registerTokenToL2(
+        address l1Token,
+        address l2Token
+    ) public virtual {
         vm.assume(l1Token != FOUNDRY_CHEATCODE_ADDRESS && l2Token != FOUNDRY_CHEATCODE_ADDRESS);
         vm.deal(l1Token, 100 ether);
 
@@ -422,7 +431,10 @@ contract L1CustomGatewayTest is L1ArbitrumExtendedGatewayTest {
         );
     }
 
-    function test_registerTokenToL2_CustomRefund(address l1Token, address l2Token) public virtual {
+    function test_registerTokenToL2_CustomRefund(
+        address l1Token,
+        address l2Token
+    ) public virtual {
         vm.assume(l1Token != FOUNDRY_CHEATCODE_ADDRESS && l2Token != FOUNDRY_CHEATCODE_ADDRESS);
         vm.deal(l1Token, 100 ether);
 
@@ -465,10 +477,10 @@ contract L1CustomGatewayTest is L1ArbitrumExtendedGatewayTest {
         );
     }
 
-    function test_registerTokenToL2_UpdateToSameAddress(address l1Token, address l2Token)
-        public
-        virtual
-    {
+    function test_registerTokenToL2_UpdateToSameAddress(
+        address l1Token,
+        address l2Token
+    ) public virtual {
         vm.assume(l1Token != FOUNDRY_CHEATCODE_ADDRESS && l2Token != FOUNDRY_CHEATCODE_ADDRESS);
         vm.deal(l1Token, 100 ether);
 
@@ -542,7 +554,9 @@ contract L1CustomGatewayTest is L1ArbitrumExtendedGatewayTest {
         );
     }
 
-    function test_setOwner(address newOwner) public {
+    function test_setOwner(
+        address newOwner
+    ) public {
         vm.assume(newOwner != address(0));
 
         vm.prank(owner);

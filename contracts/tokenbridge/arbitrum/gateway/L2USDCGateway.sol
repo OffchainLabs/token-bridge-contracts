@@ -105,7 +105,9 @@ contract L2USDCGateway is L2ArbitrumGateway {
     /**
      * @notice Sets a new owner.
      */
-    function setOwner(address newOwner) external onlyOwner {
+    function setOwner(
+        address newOwner
+    ) external onlyOwner {
         if (newOwner == address(0)) {
             revert L2USDCGateway_InvalidOwner();
         }
@@ -116,7 +118,9 @@ contract L2USDCGateway is L2ArbitrumGateway {
     /**
      * @notice Sets the account which is able to transfer USDC role away from the gateway to some other account.
      */
-    function setUsdcOwnershipTransferrer(address _usdcOwnershipTransferrer) external onlyOwner {
+    function setUsdcOwnershipTransferrer(
+        address _usdcOwnershipTransferrer
+    ) external onlyOwner {
         usdcOwnershipTransferrer = _usdcOwnershipTransferrer;
         emit USDCOwnershipTransferrerSet(_usdcOwnershipTransferrer);
     }
@@ -126,7 +130,9 @@ contract L2USDCGateway is L2ArbitrumGateway {
      *         to the new owner, and the proxy admin is transferred to the caller (usdcOwnershipTransferrer).
      * @dev    For transfer to be successful, this gateway should be both the owner and the proxy admin of L2 USDC token.
      */
-    function transferUSDCRoles(address _owner) external {
+    function transferUSDCRoles(
+        address _owner
+    ) external {
         if (msg.sender != usdcOwnershipTransferrer) {
             revert L2USDCGateway_NotUSDCOwnershipTransferrer();
         }
@@ -157,7 +163,9 @@ contract L2USDCGateway is L2ArbitrumGateway {
     /**
      * @notice Only parent chain - child chain USDC token pair is supported
      */
-    function calculateL2TokenAddress(address l1ERC20) public view override returns (address) {
+    function calculateL2TokenAddress(
+        address l1ERC20
+    ) public view override returns (address) {
         if (l1ERC20 != l1USDC) {
             // invalid L1 usdc address
             return address(0);
@@ -165,18 +173,19 @@ contract L2USDCGateway is L2ArbitrumGateway {
         return l2USDC;
     }
 
-    function inboundEscrowTransfer(address _l2Address, address _dest, uint256 _amount)
-        internal
-        override
-    {
+    function inboundEscrowTransfer(
+        address _l2Address,
+        address _dest,
+        uint256 _amount
+    ) internal override {
         IFiatToken(_l2Address).mint(_dest, _amount);
     }
 
-    function outboundEscrowTransfer(address _l2Token, address _from, uint256 _amount)
-        internal
-        override
-        returns (uint256)
-    {
+    function outboundEscrowTransfer(
+        address _l2Token,
+        address _from,
+        uint256 _amount
+    ) internal override returns (uint256) {
         // fetch the USDC tokens from the user and then burn them
         IERC20(_l2Token).safeTransferFrom(_from, address(this), _amount);
         IFiatToken(_l2Token).burn(_amount);
@@ -205,12 +214,10 @@ contract L2USDCGateway is L2ArbitrumGateway {
      *         `l1Address()` function from IArbToken interface. In the case of USDC gateway IArbToken logic is
      *         part of this contract, so we just check that addresses match the expected L1 and L2 USDC address.
      */
-    function _isValidTokenAddress(address _l1Address, address _expectedL2Address)
-        internal
-        view
-        override
-        returns (bool)
-    {
+    function _isValidTokenAddress(
+        address _l1Address,
+        address _expectedL2Address
+    ) internal view override returns (bool) {
         return _l1Address == l1USDC && _expectedL2Address == l2USDC;
     }
 }

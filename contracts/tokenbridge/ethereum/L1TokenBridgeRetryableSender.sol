@@ -13,8 +13,9 @@ import {
     OwnableUpgradeable
 } from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 import {Create2} from "@openzeppelin/contracts/utils/Create2.sol";
-import {TransparentUpgradeableProxy} from
-    "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol";
+import {
+    TransparentUpgradeableProxy
+} from "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol";
 import {IERC20, ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 
@@ -175,17 +176,18 @@ contract L1TokenBridgeRetryableSender is Initializable, OwnableUpgradeable {
         RetryableParams calldata retryableParams,
         bytes memory data
     ) internal {
-        IERC20Inbox(retryableParams.inbox).createRetryableTicket(
-            retryableParams.target,
-            0,
-            0,
-            retryableParams.excessFeeRefundAddress,
-            retryableParams.callValueRefundAddress,
-            retryableParams.maxGas,
-            retryableParams.gasPriceBid,
-            retryableParams.feeTokenTotalFeeAmount,
-            data
-        );
+        IERC20Inbox(retryableParams.inbox)
+            .createRetryableTicket(
+                retryableParams.target,
+                0,
+                0,
+                retryableParams.excessFeeRefundAddress,
+                retryableParams.callValueRefundAddress,
+                retryableParams.maxGas,
+                retryableParams.gasPriceBid,
+                retryableParams.feeTokenTotalFeeAmount,
+                data
+            );
     }
 }
 

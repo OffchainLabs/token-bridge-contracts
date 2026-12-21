@@ -28,7 +28,10 @@ abstract contract AbsYbbERC20Gateway is AbsYbbGateway {
         _;
     }
 
-    function __AbsYbbERC20Gateway_init(address _masterVaultFactory, address _owner) internal {
+    function __AbsYbbERC20Gateway_init(
+        address _masterVaultFactory,
+        address _owner
+    ) internal {
         __AbsYbbGateway_init(_masterVaultFactory);
         require(_owner != address(0), "AbsYbbERC20Gateway: ZERO_OWNER");
         require(owner == address(0), "AbsYbbERC20Gateway: ALREADY_INITIALIZED");
@@ -58,7 +61,7 @@ abstract contract AbsYbbERC20Gateway is AbsYbbGateway {
         address _to,
         uint256 _amount,
         bytes memory _data
-    ) public virtual view returns (bytes memory outboundCalldata) {
+    ) public view virtual returns (bytes memory outboundCalldata) {
         address vault = IMasterVaultFactory(masterVaultFactory).calculateVaultAddress(_token);
 
         bytes memory nameBytes = _applyPrefixSuffix(
@@ -68,11 +71,8 @@ abstract contract AbsYbbERC20Gateway is AbsYbbGateway {
             callStatic(_token, ERC20.symbol.selector), tokenSymbolPrefix, tokenSymbolSuffix
         );
 
-        bytes memory deployData = abi.encode(
-            nameBytes,
-            symbolBytes,
-            callStatic(vault, ERC20.decimals.selector)
-        );
+        bytes memory deployData =
+            abi.encode(nameBytes, symbolBytes, callStatic(vault, ERC20.decimals.selector));
 
         outboundCalldata = abi.encodeWithSelector(
             ITokenGateway.finalizeInboundTransfer.selector,
@@ -84,21 +84,20 @@ abstract contract AbsYbbERC20Gateway is AbsYbbGateway {
         );
     }
 
-    function callStatic(address targetContract, bytes4 targetFunction)
-        internal
-        virtual
-        view
-        returns (bytes memory);
+    function callStatic(
+        address targetContract,
+        bytes4 targetFunction
+    ) internal view virtual returns (bytes memory);
 
     /// @dev If BytesParser.toString returns success=false (empty returndata from a failed
     ///      name()/symbol() call, or a non-null-terminated bytes32 return), the original
     ///      bytes pass through unchanged and the configured prefix/suffix is silently
     ///      skipped.
-    function _applyPrefixSuffix(bytes memory data, string memory prefix, string memory suffix)
-        private
-        pure
-        returns (bytes memory)
-    {
+    function _applyPrefixSuffix(
+        bytes memory data,
+        string memory prefix,
+        string memory suffix
+    ) private pure returns (bytes memory) {
         if (bytes(prefix).length == 0 && bytes(suffix).length == 0) {
             return data;
         }

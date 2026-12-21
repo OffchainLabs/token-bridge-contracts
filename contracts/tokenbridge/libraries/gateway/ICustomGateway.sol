@@ -22,7 +22,9 @@ pragma solidity >=0.6.9 <0.9.0;
 // import "./ITokenGateway.sol";
 
 interface ICustomGateway {
-    function l1ToL2Token(address _l1Token) external view returns (address _l2Token);
+    function l1ToL2Token(
+        address _l1Token
+    ) external view returns (address _l2Token);
 
     event TokenSet(address indexed l1Address, address indexed l2Address);
 }

@@ -5,6 +5,37 @@ on:
   pull_request:
 
 jobs:
+  lint:
+    name: Lint and format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Install Foundry
+        uses: ./.github/actions/install-foundry
+
+      - name: Setup node/yarn
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+          cache: 'yarn'
+          cache-dependency-path: '**/yarn.lock'
+
+      - name: Install packages
+        run: yarn
+
+      - name: Compile contracts
+        run: yarn build
+
+      - name: Check format
+        run: yarn format:check
+
+      - name: Lint contracts
+        run: yarn lint:solidity
+
+      - name: Lint tests
+        run: yarn lint:js
+
   test-unit:
     name: Test unit
     runs-on: ubuntu-latest

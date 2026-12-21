@@ -54,23 +54,20 @@ contract L1WethGateway is L1ArbitrumExtendedGateway {
         uint256 _maxSubmissionCost,
         bytes memory _outboundCalldata
     ) internal override returns (uint256) {
-        return
-            sendTxToL2CustomRefund(
-                inbox,
-                counterpartGateway,
-                _refundTo,
-                _from,
-                // msg.value does not include weth withdrawn from user, we need to add in that amount
-                msg.value + _tokenAmount,
-                // send token amount to L2 as call value
-                _tokenAmount,
-                L2GasParams({
-                    _maxSubmissionCost: _maxSubmissionCost,
-                    _maxGas: _maxGas,
-                    _gasPriceBid: _gasPriceBid
-                }),
-                _outboundCalldata
-            );
+        return sendTxToL2CustomRefund(
+            inbox,
+            counterpartGateway,
+            _refundTo,
+            _from,
+            // msg.value does not include weth withdrawn from user, we need to add in that amount
+            msg.value + _tokenAmount,
+            // send token amount to L2 as call value
+            _tokenAmount,
+            L2GasParams({
+                _maxSubmissionCost: _maxSubmissionCost, _maxGas: _maxGas, _gasPriceBid: _gasPriceBid
+            }),
+            _outboundCalldata
+        );
     }
 
     function outboundEscrowTransfer(
@@ -92,7 +89,7 @@ contract L1WethGateway is L1ArbitrumExtendedGateway {
         uint256 _amount
     ) internal override {
         // slither-disable-next-line arbitrary-send-eth
-        IWETH9(_l1Token).deposit{ value: _amount }();
+        IWETH9(_l1Token).deposit{value: _amount}();
         IERC20(_l1Token).safeTransfer(_dest, _amount);
     }
 
@@ -103,12 +100,9 @@ contract L1WethGateway is L1ArbitrumExtendedGateway {
      * @param l1ERC20 address of L1 token
      * @return L2 address of a bridged ERC20 token
      */
-    function calculateL2TokenAddress(address l1ERC20)
-        public
-        view
-        override(ITokenGateway, TokenGateway)
-        returns (address)
-    {
+    function calculateL2TokenAddress(
+        address l1ERC20
+    ) public view override(ITokenGateway, TokenGateway) returns (address) {
         if (l1ERC20 != l1Weth) {
             // invalid L1 weth address
             return address(0);

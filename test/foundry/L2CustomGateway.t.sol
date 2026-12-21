@@ -8,8 +8,9 @@ import {L2GatewayToken} from "contracts/tokenbridge/libraries/L2GatewayToken.sol
 import {UpgradeableBeacon} from "@openzeppelin/contracts/proxy/beacon/UpgradeableBeacon.sol";
 import {AddressAliasHelper} from "contracts/tokenbridge/libraries/AddressAliasHelper.sol";
 import {ProxyAdmin} from "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol";
-import {TransparentUpgradeableProxy} from
-    "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol";
+import {
+    TransparentUpgradeableProxy
+} from "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol";
 
 contract L2CustomGatewayTest is L2ArbitrumGatewayTest {
     L2CustomGateway public l2CustomGateway;
@@ -334,7 +335,10 @@ contract L2CustomGatewayTest is L2ArbitrumGatewayTest {
 }
 
 contract L2CustomToken is L2GatewayToken {
-    constructor(address _l2CustomGateway, address _l1CustomToken) {
+    constructor(
+        address _l2CustomGateway,
+        address _l1CustomToken
+    ) {
         L2GatewayToken._initialize("L2 token", "L2", 18, _l2CustomGateway, _l1CustomToken);
     }
 }
